@@ -39,24 +39,32 @@
   </script>
 </head>
 <body>
-<header class="fn-header">
-  <div class="fn-wrap fn-header-inner">
-    <a href="../index.html" class="fn-brand"><span class="fn-logo">FN</span><span>FaultNotes</span></a>
-    <nav class="fn-nav" aria-label="주요 카테고리">
-      <a href="../appliance/index.html">생활가전 코드</a><a href="../system/index.html">시스템·OS 오류</a><a href="../network/index.html">네트워크·통신</a><a href="../obd/index.html">차량 OBD-II</a>
-      <a href="../about.html">소개</a>
-    </nav>
-  </div>
-</header>
-<main class="fn-main">
-  <div class="fn-wrap">
-    <article class="fn-article">
-      <div class="fn-breadcrumb"><a href="../index.html">홈</a> / <a href="./index.html">네트워크·통신</a></div>
-      <span class="fn-badge">NXDOMAIN</span>
-      <h1>DNS_PROBE_FINISHED_NXDOMAIN 오류 원인과 공유기·OS DNS 캐시 초기화 절차</h1>
-      <div class="fn-meta">최종 검수일: 2026-12-31 · 분류: 네트워크·통신 · 문서 유형: 표준 원인·점검 매뉴얼</div>
-      <div class="fn-lead">특정 웹사이트 또는 전체 도메인 접속 시 도메인 이름 해석이 존재하지 않음(Non-Existent Domain)으로 반환될 때 브라우저·OS·공유기 계층별 격리 진단 순서를 정리합니다.</div>
-      <figure class="fn-diagram" aria-label="오류 발생 및 진단 흐름도">
+<a class="fn-skip" href="#content">본문으로 이동</a>
+<header class="fn-header"><div class="fn-wrap fn-header-inner">
+	<a class="fn-brand" href="/"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 34 34"><rect width="34" height="34" rx="9" fill="#10253a"/><path d="M5 18h6l3-9 5 16 4-11 2 4h4" stroke="#47e4c6" stroke-width="2.4" stroke-linejoin="round" fill="none"/></svg>FaultNotes</a>
+	<nav class="fn-nav" aria-label="주 메뉴"><a href="/appliance/">생활가전 코드</a>
+<a href="/system/">시스템·OS 오류</a>
+<a href="/network/">네트워크·통신</a>
+<a href="/obd/">차량 OBD-II</a>
+<a href="/sitemap.html">전체 목차</a>
+<a href="/about.html">소개</a>
+<a href="/contact.html">문의</a></nav>
+</div></header>
+<main class="fn-main" id="content" data-fn-build="101">
+<div class="fn-wrap" data-cat="network">
+<article class="fn-article" id="note">
+	<div class="fn-intro">
+		<div class="fn-breadcrumb"><a href="/">홈</a> / <a href="/network/">네트워크·통신</a></div>
+		<span class="fn-badge">NXDOMAIN</span><h1>DNS_PROBE_FINISHED_NXDOMAIN 오류 원인과 공유기·OS DNS 캐시 초기화 절차</h1><div class="fn-meta"><span>최초 작성 <time datetime="2026-12-31">2026-12-31</time></span><span>최종 검수 <time datetime="2026-12-31">2026-12-31</time></span></div>
+		<div class="fn-lead">특정 웹사이트 또는 전체 도메인 접속 시 도메인 이름 해석이 존재하지 않음(Non-Existent Domain)으로 반환될 때 브라우저·OS·공유기 계층별 격리 진단 순서를 정리합니다.</div>
+	</div>
+	<aside class="fn-rail"><div class="fn-pin">
+		<details class="fn-panel fn-toc" open><summary>문서 목차</summary><ol><li><a href="#step-1">핵심 코드·증상별 원인 및 1차 조치 요약표</a></li><li><a href="#step-2">NXDOMAIN 응답이 일반 인터넷 끊김과 다른 점</a></li><li><a href="#step-3">3분 만에 원인 계층을 좁히는 교차 격리 테스트</a></li><li><a href="#step-4">단일 PC에서 발생할 때의 OS·브라우저 복구 절차</a></li><li><a href="#step-5">자주 묻는 질문</a></li></ol></details>
+		<section class="fn-panel fn-spec"><h2>진단 스펙 요약</h2><dl><div><dt>대상 계통</dt><dd>DNS 이름 해석</dd></div><div><dt>자가 점검 난이도</dt><dd>기본</dd></div><div><dt>분해 필요 여부</dt><dd>비분해 외부점검</dd></div><div><dt>전원·안전 주의사항</dt><dd>업무용 기기의 DNS를 임의로 변경하면 내부 서비스에 접속하지 못할 수 있습니다.</dd></div></dl></section>
+	</div></aside>
+	<div class="fn-copy-body">
+		<div class="fn-callout" role="note"><strong>⚠️ 점검 전 주의사항</strong>업무용 기기의 DNS를 임의로 변경하면 내부 서비스에 접속하지 못할 수 있습니다. 기존 설정과 네트워크를 먼저 기록하세요.</div>
+		<figure class="fn-diagram" tabindex="0" aria-label="오류 발생 및 진단 흐름도">
   <svg viewBox="0 0 760 110" role="img" xmlns="http://www.w3.org/2000/svg">
     <rect x="8" y="22" width="166" height="64" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
     <text x="91" y="50" text-anchor="middle" font-size="12" fill="#64748b" font-weight="600">STEP 01</text>
@@ -81,8 +89,8 @@
     <text x="677" y="70" text-anchor="middle" font-size="13" fill="#064e3b" font-weight="700">IP 변환 또는 NXDOMAIN</text>
   </svg>
 </figure>
-      <h2>핵심 코드·증상별 원인 및 1차 조치 요약표</h2>
-      <div class="fn-table-wrap">
+      <h2 id="step-1">핵심 코드·증상별 원인 및 1차 조치 요약표</h2>
+      <div class="fn-table-wrap" tabindex="0" role="region" aria-label="점검 요약">
         <table class="fn-table">
           <thead>
             <tr>
@@ -103,7 +111,7 @@
   <td><strong>동일 와이파이 전 기기 발생</strong></td>
   <td>공유기 내부 DNS 포워더 응답 불능 또는 통신사 기본 DNS 장애</td>
   <td>공유기 장기 무재부팅으로 인한 세션 테이블 포화</td>
-  <td>공유기 재부팅 및 WAN DNS를 공용 DNS(1.1.1.1 / 8.8.8.8)로 지정</td>
+  <td>공유기 상태 확인 후 네트워크 관리자와 DNS 설정 대조</td>
 </tr>
 <tr>
   <td><strong>특정 PC 브라우저만 발생</strong></td>
@@ -114,47 +122,33 @@
           </tbody>
         </table>
       </div>
-      <h2>1. NXDOMAIN 응답이 일반 인터넷 끊김과 다른 점</h2>
+      <h2 id="step-2">1. NXDOMAIN 응답이 일반 인터넷 끊김과 다른 점</h2>
 <p>인터넷 물리 회선이 끊어졌을 때는 ERR_INTERNET_DISCONNECTED가 뜨고, DNS 서버 자체와 통신이 안 될 때는 DNS_PROBE_FINISHED_NO_INTERNET이나 시간 초과 오류가 표시됩니다. 반면 DNS_PROBE_FINISHED_NXDOMAIN에서 NXDOMAIN(Non-Existent Domain)은 DNS 서버와 통신은 성공했지만 &#x27;요청한 도메인 이름에 해당하는 IP 레코드가 등록되어 있지 않다&#x27;는 공식 부정 응답(RCODE 3)을 돌려받았다는 뜻입니다.</p>
 <p>정상 운영 중인 포털이나 업무용 사이트인데도 이 코드가 뜬다면 실제 도메인이 사라진 것이 아니라, 내 브라우저·운영체제·VPN 가상 어댑터·공유기 중 어느 한 계층이 잘못된 네임서버에 질의했거나 오염된 부정 캐시(Negative Cache)를 쥐고 놓지 않는 상태입니다.</p>
-<h2>2. 3분 만에 원인 계층을 좁히는 교차 격리 테스트</h2>
+<h2 id="step-3">2. 3분 만에 원인 계층을 좁히는 교차 격리 테스트</h2>
+<ul class="fn-checklist" aria-label="점검 체크리스트"><li>오류가 난 호스트의 철자를 확인합니다.</li><li>같은 이름을 다른 허용 회선과 비교합니다.</li><li>한 사이트만 실패하는지 확인합니다.</li></ul><pre class="fn-code" tabindex="0"><code>nslookup example.com</code></pre><p class="fn-caption">명령 프롬프트에서 예시 이름을 문제가 난 공개 도메인으로 바꿉니다. 응답한 DNS 서버와 결과를 구분하세요.</p>
 <p>설정을 무작정 건드리기 전에 스마트폰 와이파이를 끄고 모바일 데이터(LTE/5G)로 같은 주소에 접속해 봅니다. 모바일 데이터에서도 똑같이 열리지 않는다면 내 PC나 공유기 문제가 아니라 상대 사이트의 도메인 연장 누락이나 네임서버 설정 사고이므로 사용자 측에서 조치할 대상이 아닙니다.</p>
-<p>모바일 데이터에서는 잘 열리는데 같은 공유기에 물린 스마트폰과 노트북 모두에서 안 열린다면 원인은 100% 공유기 또는 인터넷 회선(ISP) DNS입니다. 공유기 전원을 뽑아 30초 뒤 재연결하고, 공유기 관리자 페이지의 인터넷 연결 설정에서 기본 DNS를 공용 리졸버(예: 1.1.1.1 또는 8.8.8.8)로 수동 지정하면 즉시 해소됩니다.</p>
-<h2>3. 단일 PC에서 발생할 때의 OS·브라우저 복구 절차</h2>
+<p>같은 와이파이에 연결한 스마트폰과 노트북에서만 실패한다면 공유기의 이름 해석 경로나 네트워크 정책을 확인합니다. 정상적으로 열리는 다른 주소와 비교하고, 관리형 네트워크에서는 DNS를 변경하기 전에 관리자에게 문의하세요. 같은 도메인이라도 사내 네트워크에서만 올바른 주소를 돌려주는 경우가 있습니다.</p>
+<h2 id="step-4">3. 단일 PC에서 발생할 때의 OS·브라우저 복구 절차</h2>
 <p>다른 기기는 정상인데 특정 PC에서만 NXDOMAIN이 뜬다면 먼저 VPN 클라이언트나 프록시 확장 프로그램을 완전히 종료합니다. 사내망 VPN을 썼던 PC는 연결 해제 뒤에도 네트워크 어댑터 속성(IPv4)에 사내 전용 사설 DNS 주소가 남아 외부 도메인을 찾지 못하는 경우가 흔하므로, IPv4 DNS 설정을 [자동으로 받기] 또는 공용 DNS로 되돌려야 합니다.</p>
 <p>이어서 Windows는 명령 프롬프트에서 ipconfig /flushdns를, macOS는 터미널에서 sudo dscacheutil -flushcache와 sudo killall -HUP mDNSResponder를 실행해 OS 리졸버 캐시를 비웁니다. 마지막으로 크롬·엣지 주소창의 net-internals DNS 메뉴에서 호스트 캐시를 비우고, 시스템의 hosts 파일(Windows는 drivers\etc\hosts, macOS는 /etc/hosts)에 해당 도메인이 수동으로 묶여 있지 않은지 확인하면 재발 없이 복구됩니다.</p>
-
-    
-      <section class="fn-related" aria-label="관련 에러코드 진단 노트">
-        <h2>같은 분야(네트워크·통신) 연관 에러코드 진단 노트</h2>
-        <ul class="fn-related-list">
-          <li><a href="./chrome-err-connection-timed-out-mtu-firewall-fix.html"><strong>[NETWORK]</strong> Chrome ERR_CONNECTION_TIMED_OUT, 방화벽과 공유기 MTU를 구분하는 비교법</a></li>
-          <li><a href="./chrome-err-ssl-protocol-error-tls-time-fix.html"><strong>[ERR_SSL]</strong> ERR_SSL_PROTOCOL_ERROR 원인과 시스템 시각·TLS 버전·QUIC 프로토콜 충돌 초기화</a></li>
-          <li><a href="./chrome-err-too-many-redirects-cookie-hsts-loop-fix.html"><strong>[NETWORK]</strong> ERR_TOO_MANY_REDIRECTS, 로그인 쿠키와 HTTPS 리디렉션 루프 구별하기</a></li>
-          <li><a href="./http-502-504-bad-gateway-timeout-origin-isolation.html"><strong>[NETWORK]</strong> HTTP 502·504 차이와 프록시·원본 서버 장애 구간 찾는 순서</a></li>
-          <li><a href="./index.html">네트워크·통신 전체 목록 보기 →</a></li>
-        </ul>
-      </section>
-    </article>
-  </div>
+<h2 id="step-5">자주 묻는 질문</h2><details class="fn-faq"><summary>공용 DNS로 바꾸면 항상 해결되나요?</summary><p>주소가 틀렸거나 도메인 자체가 등록되지 않은 경우에는 해결되지 않습니다. 회사 전용 이름은 사내 DNS가 필요할 수 있습니다.</p></details><details class="fn-faq"><summary>휴대전화에서만 열리면요?</summary><p>모바일 데이터와 와이파이가 서로 다른 이름 서버를 사용할 수 있습니다. 같은 와이파이에서도 차이가 나는지 확인합니다.</p></details>
+	</div>
+</article>
+<section class="fn-related"><h2>같은 분야의 진단 노트</h2><ul class="fn-related-list"><li><a href="/network/chrome-err-connection-timed-out-mtu-firewall-fix.html"><span class="fn-badge">TIMED_OUT</span><span>연결 시간 초과가 회선에 따라 다를 때</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></li><li><a href="/network/chrome-err-ssl-protocol-error-tls-time-fix.html"><span class="fn-badge">ERR_SSL_PROTOCOL_ERROR</span><span>HTTPS 접속 오류, 시스템 시각과 TLS 확인</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></li><li><a href="/network/chrome-err-too-many-redirects-cookie-hsts-loop-fix.html"><span class="fn-badge">REDIRECTS</span><span>로그인 후 같은 화면으로 돌아올 때</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></li><li><a href="/network/http-502-504-bad-gateway-timeout-origin-isolation.html"><span class="fn-badge">HTTP 502 / 504</span><span>게이트웨이 오류가 시작된 구간 찾기</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></li></ul><a href="/network/">네트워크·통신 전체보기 →</a></section>
+</div>
+<script>if (window.matchMedia("(max-width: 959px)").matches) document.querySelector(".fn-toc").removeAttribute("open");</script>
 </main>
-<footer class="fn-footer">
-  <div class="fn-wrap fn-footer-inner">
-    <div class="fn-footer-meta">
-      <strong>FaultNotes (faultnotes.com)</strong>
-      <p>가전·운영체제·네트워크·차량 표준 에러코드의 발생 메커니즘과 안전한 자가 점검 절차를 기록하는 기술 레퍼런스 노트입니다. 본 사이트의 문서는 제조사 공식 서비스 매뉴얼을 보조하는 참고 자료이며, 고전압·가스·주행 안전 관련 수리는 반드시 공인 자격을 갖춘 전문 정비소를 통해 진행하시기 바랍니다.</p>
-    </div>
-    <div class="fn-footer-links">
-      <a href="../about.html">사이트 소개·편집원칙</a>
-      <a href="../privacy.html">개인정보처리방침</a>
-      <a href="../terms.html">이용약관</a>
-      <a href="../contact.html">문의·오류제보</a>
-      <a href="../sitemap.html">전체 문서 목차</a>
-      <a href="../rss.xml">RSS</a>
-      <a href="../sitemap.xml">Sitemap</a>
-    </div>
-    <p class="fn-copy">© 2026–2027 FaultNotes. Contact: <a href="mailto:qordltkr124@gmail.com">qordltkr124@gmail.com</a></p>
-  </div>
-</footer>
+<footer class="fn-footer"><div class="fn-wrap">
+	<div class="fn-footer-meta"><strong>FaultNotes</strong><p>기기에 나타난 신호를 읽는 독립 기술 진단 노트입니다. 모델별 점검은 제조사 설명서를 우선하고, 분해와 수리는 전문 서비스에 맡기세요.</p></div>
+	<nav class="fn-footer-links" aria-label="사이트 안내"><a href="/sitemap.html">전체 목차</a>
+<a href="/about.html">소개</a>
+<a href="/contact.html">문의</a>
+<a href="/privacy.html">개인정보처리방침</a>
+<a href="/terms.html">이용약관</a>
+<a href="/rss.xml">RSS</a>
+<a href="/sitemap.xml">XML 사이트맵</a></nav>
+	<p class="fn-copy">© FaultNotes · 편집 문의 <a href="mailto:emfls24777@daum.net">emfls24777@daum.net</a></p>
+</div></footer>
 </body>
 </html>

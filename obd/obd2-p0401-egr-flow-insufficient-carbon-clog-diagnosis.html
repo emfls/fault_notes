@@ -39,24 +39,32 @@
   </script>
 </head>
 <body>
-<header class="fn-header">
-	<div class="fn-wrap fn-header-inner">
-		<a href="../index.html" class="fn-brand"><span class="fn-logo">FN</span><span>FaultNotes</span></a>
-		<nav class="fn-nav" aria-label="주요 카테고리">
-			<a href="../appliance/index.html">생활가전 코드</a><a href="../system/index.html">시스템·OS 오류</a><a href="../network/index.html">네트워크·통신</a><a href="../obd/index.html">차량 OBD-II</a>
-			<a href="../about.html">소개</a>
-		</nav>
+<a class="fn-skip" href="#content">본문으로 이동</a>
+<header class="fn-header"><div class="fn-wrap fn-header-inner">
+	<a class="fn-brand" href="/"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 34 34"><rect width="34" height="34" rx="9" fill="#10253a"/><path d="M5 18h6l3-9 5 16 4-11 2 4h4" stroke="#47e4c6" stroke-width="2.4" stroke-linejoin="round" fill="none"/></svg>FaultNotes</a>
+	<nav class="fn-nav" aria-label="주 메뉴"><a href="/appliance/">생활가전 코드</a>
+<a href="/system/">시스템·OS 오류</a>
+<a href="/network/">네트워크·통신</a>
+<a href="/obd/">차량 OBD-II</a>
+<a href="/sitemap.html">전체 목차</a>
+<a href="/about.html">소개</a>
+<a href="/contact.html">문의</a></nav>
+</div></header>
+<main class="fn-main" id="content" data-fn-build="101">
+<div class="fn-wrap" data-cat="obd">
+<article class="fn-article" id="note">
+	<div class="fn-intro">
+		<div class="fn-breadcrumb"><a href="/">홈</a> / <a href="/obd/">차량 OBD-II</a></div>
+		<span class="fn-badge">P0401</span><h1>P0401 EGR 유량 부족, 밸브가 움직여도 카본 막힘이 남는 이유</h1><div class="fn-meta"><span>최초 작성 <time datetime="2026-12-31">2026-12-31</time></span><span>최종 검수 <time datetime="2026-12-31">2026-12-31</time></span></div>
+		<div class="fn-lead">EGR 밸브가 열렸다는 위치 신호와 배기가스가 실제로 흘렀다는 증거는 다릅니다. 정비 내역에서 명령값, 위치값, 공기량 변화를 함께 읽으면 밸브를 바꾼 뒤에도 P0401이 돌아오는 이유를 좁힐 수 있습니다.</div>
 	</div>
-</header>
-<main class="fn-main">
-	<div class="fn-wrap">
-		<article class="fn-article" id="note" style="overflow-wrap:anywhere">
-<div class="fn-breadcrumb"><a href="../index.html">홈</a> / <a href="./index.html">차량 OBD-II</a></div>
-<span class="fn-badge" style="overflow-wrap:anywhere;max-width:100%">P0401</span>
-<h1>P0401 EGR 유량 부족, 밸브가 움직여도 카본 막힘이 남는 이유</h1>
-<div class="fn-meta">작성일 <time datetime="2026-12-31">2026-12-31</time> · 차량 OBD-II · 진단 노트</div>
-<div class="fn-lead">EGR 밸브가 열렸다는 위치 신호와 배기가스가 실제로 흘렀다는 증거는 다릅니다. 정비 내역에서 명령값, 위치값, 공기량 변화를 함께 읽으면 밸브를 바꾼 뒤에도 P0401이 돌아오는 이유를 좁힐 수 있습니다.</div>
-<figure class="fn-diagram" aria-label="진단 순서" tabindex="0"><svg viewBox="0 0 760 110" role="img" aria-label="동반 코드 저장 → 개도 명령 대조 → 유량 반응 확인 → 통로와 센서 분리" xmlns="http://www.w3.org/2000/svg"><g transform="translate(6 18)">
+	<aside class="fn-rail"><div class="fn-pin">
+		<details class="fn-panel fn-toc" open><summary>문서 목차</summary><ol><li><a href="#step-1">증상별 첫 조치</a></li><li><a href="#step-2">밸브 개도율을 배기가스 유량으로 읽으면 생기는 오류</a></li><li><a href="#step-3">운전자가 남길 자료와 정비소에서 볼 파형</a></li><li><a href="#step-4">청소 범위와 재발 방지를 결정하는 질문</a></li><li><a href="#step-5">자주 묻는 질문</a></li></ol></details>
+		<section class="fn-panel fn-spec"><h2>진단 스펙 요약</h2><dl><div><dt>대상 계통</dt><dd>배기가스 재순환</dd></div><div><dt>자가 점검 난이도</dt><dd>중급</dd></div><div><dt>분해 필요 여부</dt><dd>비분해 외부점검</dd></div><div><dt>전원·안전 주의사항</dt><dd>엔진이 작동할 때 흡기에 세정제를 뿌리지 마세요.</dd></div></dl></section>
+	</div></aside>
+	<div class="fn-copy-body">
+		<div class="fn-callout" role="note"><strong>⚠️ 점검 전 주의사항</strong>엔진이 작동할 때 흡기에 세정제를 뿌리지 마세요. 뜨거운 배기 부품은 직접 분리하지 않습니다.</div>
+		<figure class="fn-diagram" aria-label="진단 순서" tabindex="0"><svg viewBox="0 0 760 110" role="img" aria-label="동반 코드 저장 → 개도 명령 대조 → 유량 반응 확인 → 통로와 센서 분리" xmlns="http://www.w3.org/2000/svg"><g transform="translate(6 18)">
 	<rect width="172" height="74" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
 	<text x="86" y="27" text-anchor="middle" font-size="13" font-weight="600" fill="#334155">STEP 01</text>
 	<text x="86" y="53" text-anchor="middle" font-size="15" fill="#334155" font-weight="700">동반 코드 저장</text>
@@ -79,6 +87,7 @@
 	<text x="86" y="27" text-anchor="middle" font-size="13" font-weight="600" fill="#047857">DECISION</text>
 	<text x="86" y="53" text-anchor="middle" font-size="15" fill="#047857" font-weight="700">통로와 센서 분리</text>
 </g></svg></figure>
+<h2 id="step-1">증상별 첫 조치</h2>
 <div class="fn-table-wrap" role="region" aria-label="증상별 점검표" tabindex="0">
 <table class="fn-table" style="min-width:610px"><caption style="text-align:left;font-weight:700;padding-bottom:10px">증상별 원인과 첫 조치</caption>
 <thead><tr><th scope="col">발생 조건</th><th scope="col">판정 단서</th><th scope="col">가능한 원인</th><th scope="col">먼저 할 일</th></tr></thead><tbody>
@@ -87,55 +96,42 @@
 <tr><th scope="row">위치는 추종함</th><td>흡기 변화가 기대보다 작음</td><td>쿨러·포트 제한 가능</td><td>유로 구간별 확인 요청</td></tr>
 <tr><th scope="row">값이 계속 고정</th><td>다른 운전 조건에도 무반응</td><td>압력 통로 막힘·센서 편차</td><td>기준값과 신호 경로 확인</td></tr>
 </tbody></table></div>
-<h2>1. 밸브 개도율을 배기가스 유량으로 읽으면 생기는 오류</h2>
+<h2 id="step-2">1. 밸브 개도율을 배기가스 유량으로 읽으면 생기는 오류</h2>
 <p>배기가스 재순환 장치인 EGR은 배기 일부를 흡기로 보내 연소실의 온도 상승을 억제하고 질소산화물 생성을 줄입니다. 밸브는 통로의 열림 정도를 조절합니다. 같은 각도로 열려도 입구와 출구의 압력 차이, 통로에 남은 단면적에 따라 지나가는 가스의 양이 달라집니다.</p>
 <p>제어기가 재순환을 요구했는데 기대한 흐름을 확인하지 못하면 P0401이 저장될 수 있습니다. 차량마다 판단에 사용하는 신호가 다릅니다. 신선한 공기량을 재는 MAF, 흡기 매니폴드 압력을 읽는 MAP, 재순환 경로의 차압이나 온도 변화를 활용할 수 있습니다. 진단기에서 보이는 한 개의 백분율로 유량을 확정할 수 없는 배경입니다.</p>
 <p>한쪽 뱅크만 사용하는 엔진인지 양쪽에 유로가 있는지도 확인 대상입니다. 같은 배기량이라도 세대에 따라 밸브와 냉각기 배치가 달라 엔진 형식이 없으면 정비 자료에서 다른 통로를 찾기 쉽습니다.</p>
 <p>예를 들어 정비 장비의 목표 개도와 실제 개도가 각각 30%에 가까워도 흡기 쪽 포트가 막혔다면 가스는 예상만큼 흐르지 않습니다. 반대로 차압 센서와 연결된 가는 관이 막히면 실제 가스가 흐르는데도 변화가 작게 기록될 수 있습니다. 이 두 경우는 부품 교체 대상이 전혀 다릅니다.</p>
 <p>검사표에 적힌 ‘EGR 오차’ 항목이 위치 센서의 실측 각도인지 제어기의 계산값인지도 확인하세요. 범용 진단기가 지원하지 않는 항목을 0으로 표시하는 경우가 있어 차종별 데이터 목록과 대조해야 합니다. 명령값과 실제값의 단위가 다르면 두 숫자를 그대로 빼서 판단할 수 없습니다.</p>
-<h2>2. 운전자가 남길 자료와 정비소에서 볼 파형</h2>
+<h2 id="step-3">2. 운전자가 남길 자료와 정비소에서 볼 파형</h2>
+<ul class="fn-checklist" aria-label="점검 체크리스트"><li>명령과 위치 신호의 단위를 확인합니다.</li><li>흡기량 변화가 있었는지 비교합니다.</li><li>최근 밸브와 통로 작업을 구분합니다.</li></ul>
 <p>먼저 경고등이 처음 켜진 상황을 시내 정체, 정속 주행, 재가속, 냉간 시동 중에서 골라 적습니다. 정차한 뒤 진단기에서 고장 당시의 회전수, 냉각수 온도, 부하, 동반 코드를 보존합니다. 출력이 갑자기 떨어지거나 심한 진동, 경고등 점멸, 실내 배기가스 냄새가 나타나면 주행 시험을 계속하지 말고 안전한 곳에서 긴급 지원을 요청합니다.</p>
 <p>엔진이 차갑거나 높은 출력이 필요한 순간에는 EGR을 적게 쓰는 제어가 있을 수 있습니다. 주차 상태에서 공회전 수치가 0이라는 관찰만으로 밸브가 닫힌 채 고착됐다고 볼 수 없습니다. 디젤 차량이라면 배출가스 후처리 장치의 재생 상태와 관련 경고도 별도로 기록합니다.</p>
 <p>정비 결과표를 비교할 때 수치가 초당 그램인지 한 행정당 밀리그램인지 확인합니다. 회전수가 다른 두 기록은 엔진이 공기를 빨아들이는 횟수도 다르므로 단위가 달라진 것처럼 보일 수 있습니다. 가능하면 같은 회전수와 비슷한 부하에서 찍은 전후 구간을 나란히 봅니다.</p>
 <p>정비사가 제조사 절차에 따라 밸브를 작동시킬 때는 목표값이 바뀐 시각, 위치 신호가 따라온 시각, 흡기 신호가 변한 시각을 같은 시간축에 놓습니다. 다른 조건이 일정한 일부 디젤 구조에서는 재순환량이 늘면 외부에서 새로 들어오는 공기가 줄어듭니다. 과급 압력과 흡기 스로틀도 동시에 바뀌면 이 관계가 단순하지 않습니다.</p>
 <p>명령은 바뀌지만 위치 신호가 따라오지 않으면 전기 구동부나 진공 제어 방식에 맞춰 공급 상태부터 확인합니다. 위치는 따라오는데 공기량만 변하지 않는다면 유로와 센서 양쪽을 조사합니다. 흡기 누설이나 유량계 관련 코드가 같이 있다면 비교의 기준이 되는 센서가 믿을 만한 상태인지가 먼저입니다.</p>
-<h2>3. 청소 범위와 재발 방지를 결정하는 질문</h2>
+<h2 id="step-4">3. 청소 범위와 재발 방지를 결정하는 질문</h2>
 <p>밸브 바로 뒤가 깨끗해 보여도 EGR 쿨러, 연결관, 실린더 헤드 포트와 흡기 분배 통로에 퇴적물이 남을 수 있습니다. Volkswagen의 특정 차종용 기술 안내에서도 P0401 진단 과정에 헤드 통로와 흡기 쪽 포트 확인이 포함됩니다. 해당 문서의 교환 지시는 대상 엔진과 연식이 일치할 때만 의미가 있습니다.</p>
 <p>견적서에는 ‘EGR 청소’ 한 줄보다 실제로 제한이 확인된 구간, 청소를 허용하는 부품인지, 작업 전후 유량 반응을 어떻게 비교했는지가 중요합니다. 차압관에 문제가 있다면 밸브만 신품으로 교환해도 측정 오류가 남습니다. 최근 밸브 교환 뒤 재발했다면 작업 당시 건드린 커넥터와 가스켓도 점검 항목에 넣습니다.</p>
 <p>작업 직후 코드가 없더라도 모니터가 아직 실행되지 않았다면 판정은 남아 있습니다. 정비 명세서에서 코드 삭제 시각과 주행 검사 완료 여부를 구분해 확인하세요.</p>
 <p>뜨거운 배기 부품을 직접 풀거나 작동 중 흡기에 세정제를 분사하면 화상이나 엔진 손상을 일으킬 수 있습니다. 재순환 통로를 막거나 제어 기능을 해제하는 방식도 피합니다. 수리 후 같은 운전 조건에서 제어 반응이 회복되고 관련 모니터가 검사를 마쳤는지, 대기 코드가 다시 생기지 않는지 확인합니다.</p>
 <aside class="fn-meta" aria-label="근거 자료"><strong>참고 자료</strong> · <a href="https://static.nhtsa.gov/odi/tsbs/2019/MC-10168332-0002.pdf#page=1">Volkswagen 26-19-03TT</a> · <a href="https://www.fordservicecontent.com/Ford_Content/catalog/motorcraft/OBD_System_Operation_Update.pdf#page=59">Ford EGR 모니터</a></aside>
-
-      <section class="fn-related" aria-label="관련 에러코드 진단 노트">
-        <h2>같은 분야(차량 OBD-II) 연관 에러코드 진단 노트</h2>
-        <ul class="fn-related-list">
-          <li><a href="./obd2-p0420-catalyst-system-efficiency-diagnosis.html"><strong>[P0420]</strong> 엔진경고등 P0420 촉매 시스템 효율 저하 코드 원인과 산소센서 판별 기준</a></li>
-          <li><a href="./obd2-p0455-p0442-evap-emission-leak-gas-cap-diagnosis.html"><strong>[OBD]</strong> P0455·P0442 증발가스 누설, 주유구 캡과 퍼지 밸브를 가르는 단서</a></li>
-          <li><a href="./obd2-p0562-system-voltage-low-alternator-battery-test.html"><strong>[OBD]</strong> P0562 시스템 저전압, 배터리·알터네이터·접지 전압강하 구분법</a></li>
-          <li><a href="./obd2-p0128-coolant-thermostat-temperature-below-regulating.html"><strong>[OBD]</strong> P0128 냉각수 온도 미달, 서모스탯 열림 고착과 센서 오차 구별법</a></li>
-          <li><a href="./index.html">차량 OBD-II 전체 목록 보기 →</a></li>
-        </ul>
-      </section>
-    </article>
+<h2 id="step-5">자주 묻는 질문</h2><details class="fn-faq"><summary>개도율이 맞으면 EGR은 정상인가요?</summary><p>개도율이 맞아도 통로가 막히거나 압력 차가 부족하면 기대한 양이 흐르지 않을 수 있습니다.</p></details><details class="fn-faq"><summary>청소를 받았는데 왜 또 뜨나요?</summary><p>청소가 밸브에만 한정됐는지, 연결관과 포트 및 센서 경로도 확인했는지 작업 내역을 보세요.</p></details>
 	</div>
+</article>
+<section class="fn-related"><h2>같은 분야의 진단 노트</h2><ul class="fn-related-list"><li><a href="/obd/obd2-p0420-catalyst-system-efficiency-diagnosis.html"><span class="fn-badge">P0420</span><span>촉매 교체 전 확인할 실화와 산소센서 기록</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></li><li><a href="/obd/obd2-p0455-p0442-evap-emission-leak-gas-cap-diagnosis.html"><span class="fn-badge">P0455 / P0442</span><span>주유 후 경고등, 캡과 증발가스 누설 구분</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></li><li><a href="/obd/obd2-p0562-system-voltage-low-alternator-battery-test.html"><span class="fn-badge">P0562</span><span>시동 순간과 주행 중 저전압 구분하기</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></li><li><a href="/obd/obd2-p0128-coolant-thermostat-temperature-below-regulating.html"><span class="fn-badge">P0128</span><span>예열이 느릴 때 서모스탯과 센서 구분하기</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></li></ul><a href="/obd/">차량 OBD-II 전체보기 →</a></section>
+</div>
+<script>if (window.matchMedia("(max-width: 959px)").matches) document.querySelector(".fn-toc").removeAttribute("open");</script>
 </main>
-<footer class="fn-footer">
-	<div class="fn-wrap fn-footer-inner">
-		<div class="fn-footer-meta">
-			<strong>FaultNotes (faultnotes.com)</strong>
-			<p>가전·운영체제·네트워크·차량 표준 에러코드의 발생 메커니즘과 안전한 자가 점검 절차를 기록하는 기술 레퍼런스 노트입니다. 본 사이트의 문서는 제조사 공식 서비스 매뉴얼을 보조하는 참고 자료이며, 고전압·가스·주행 안전 관련 수리는 반드시 공인 자격을 갖춘 전문 정비소를 통해 진행하시기 바랍니다.</p>
-		</div>
-    <div class="fn-footer-links">
-      <a href="../about.html">사이트 소개·편집원칙</a>
-      <a href="../privacy.html">개인정보처리방침</a>
-      <a href="../terms.html">이용약관</a>
-      <a href="../contact.html">문의·오류제보</a>
-      <a href="../sitemap.html">전체 문서 목차</a>
-      <a href="../rss.xml">RSS</a>
-      <a href="../sitemap.xml">Sitemap</a>
-    </div>
-		<p class="fn-copy">© 2026–2027 FaultNotes. Contact: <a href="mailto:qordltkr124@gmail.com">qordltkr124@gmail.com</a></p>
-	</div>
-</footer>
+<footer class="fn-footer"><div class="fn-wrap">
+	<div class="fn-footer-meta"><strong>FaultNotes</strong><p>기기에 나타난 신호를 읽는 독립 기술 진단 노트입니다. 모델별 점검은 제조사 설명서를 우선하고, 분해와 수리는 전문 서비스에 맡기세요.</p></div>
+	<nav class="fn-footer-links" aria-label="사이트 안내"><a href="/sitemap.html">전체 목차</a>
+<a href="/about.html">소개</a>
+<a href="/contact.html">문의</a>
+<a href="/privacy.html">개인정보처리방침</a>
+<a href="/terms.html">이용약관</a>
+<a href="/rss.xml">RSS</a>
+<a href="/sitemap.xml">XML 사이트맵</a></nav>
+	<p class="fn-copy">© FaultNotes · 편집 문의 <a href="mailto:emfls24777@daum.net">emfls24777@daum.net</a></p>
+</div></footer>
 </body>
 </html>

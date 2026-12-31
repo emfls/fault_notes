@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>네트워크·통신 진단 아카이브 (7편) | FaultNotes</title>
-  <meta name="description" content="브라우저 연결 실패 코드(DNS·SSL·HTTP), 와이파이 169.254 APIPA·공유기 DHCP·NAT 할당 오류 및 패킷 경로 점검">
+  <title>네트워크·통신 진단 노트 | FaultNotes</title>
+  <meta name="description" content="기기와 공유기, DNS, 원본 서버 중 어디에서 연결이 끊겼는지 좁혀 보세요.">
   <link rel="canonical" href="https://faultnotes.com/network/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ko_KR">
   <meta property="og:site_name" content="FaultNotes">
-  <meta property="og:title" content="네트워크·통신 진단 아카이브 (7편) | FaultNotes">
-  <meta property="og:description" content="브라우저 연결 실패 코드(DNS·SSL·HTTP), 와이파이 169.254 APIPA·공유기 DHCP·NAT 할당 오류 및 패킷 경로 점검">
+  <meta property="og:title" content="네트워크·통신 진단 노트 | FaultNotes">
+  <meta property="og:description" content="기기와 공유기, DNS, 원본 서버 중 어디에서 연결이 끊겼는지 좁혀 보세요.">
   <meta property="og:url" content="https://faultnotes.com/network/">
   <link rel="alternate" type="application/rss+xml" title="FaultNotes RSS" href="https://faultnotes.com/rss.xml">
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
@@ -18,78 +18,85 @@
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8830524482034754" crossorigin="anonymous"></script>
 </head>
 <body>
-<header class="fn-header">
-  <div class="fn-wrap fn-header-inner">
-    <a href="../index.html" class="fn-brand"><span class="fn-logo">FN</span><span>FaultNotes</span></a>
-    <nav class="fn-nav" aria-label="주요 카테고리">
-      <a href="../appliance/index.html">생활가전 코드</a><a href="../system/index.html">시스템·OS 오류</a><a href="../network/index.html">네트워크·통신</a><a href="../obd/index.html">차량 OBD-II</a>
-      <a href="../sitemap.html">전체 목차</a><a href="../about.html">소개</a>
-    </nav>
-  </div>
-</header>
-<main class="fn-main">
-  <div class="fn-wrap">
-    <section class="fn-hero">
-      <div class="fn-breadcrumb"><a href="../index.html">홈</a> / 네트워크·통신</div>
-      <h1>네트워크·통신 진단 아카이브 <span class="fn-count-pill">총 7편</span></h1>
-      <p>브라우저 연결 실패 코드(DNS·SSL·HTTP), 와이파이 169.254 APIPA·공유기 DHCP·NAT 할당 오류 및 패킷 경로 점검</p>
-    </section>
-    <section class="fn-list">
-      <article class="fn-card">
-        <span class="fn-badge">NXDOMAIN</span>
-        <h2><a href="./chrome-dns-probe-finished-nxdomain-fix.html">DNS_PROBE_FINISHED_NXDOMAIN 오류 원인과 공유기·OS DNS 캐시 초기화 절차</a></h2>
-        <p>특정 웹사이트 또는 전체 도메인 접속 시 도메인 이름 해석이 존재하지 않음(Non-Existent Domain)으로 반환될 때 브라우저·OS·공유기 계층별 격리 진단 순서를 정리합니다.</p>
-      </article>
-      <article class="fn-card">
-        <span class="fn-badge">NETWORK</span>
-        <h2><a href="./chrome-err-connection-timed-out-mtu-firewall-fix.html">Chrome ERR_CONNECTION_TIMED_OUT, 방화벽과 공유기 MTU를 구분하는 비교법</a></h2>
-        <p>특정 사이트에서만 연결 시간이 초과될 때는 기기와 회선을 하나씩 바꿔 봅니다. 첫 연결부터 실패하는지, 작은 응답은 받지만 큰 파일에서만 멈추는지에 따라 확인할 네트워크 구간이 달라집니다.</p>
-      </article>
-      <article class="fn-card">
-        <span class="fn-badge">ERR_SSL</span>
-        <h2><a href="./chrome-err-ssl-protocol-error-tls-time-fix.html">ERR_SSL_PROTOCOL_ERROR 원인과 시스템 시각·TLS 버전·QUIC 프로토콜 충돌 초기화</a></h2>
-        <p>크롬에서 안전한 연결을 만들지 못할 때 뜨는 ERR_SSL_PROTOCOL_ERROR의 원인을 사이트·PC·네트워크로 나누고, 시각과 TLS, QUIC 설정을 점검하는 순서를 정리합니다.</p>
-      </article>
-      <article class="fn-card">
-        <span class="fn-badge">NETWORK</span>
-        <h2><a href="./chrome-err-too-many-redirects-cookie-hsts-loop-fix.html">ERR_TOO_MANY_REDIRECTS, 로그인 쿠키와 HTTPS 리디렉션 루프 구별하기</a></h2>
-        <p>로그인 후에만 되돌아오면 해당 사이트의 세션 범위를 확인합니다. 새 창과 다른 기기에서도 같은 두 주소가 반복되면 주소 통합 규칙과 프록시의 SSL 모드를 순서대로 비교하는 편이 빠릅니다.</p>
-      </article>
-      <article class="fn-card">
-        <span class="fn-badge">NETWORK</span>
-        <h2><a href="./http-502-504-bad-gateway-timeout-origin-isolation.html">HTTP 502·504 차이와 프록시·원본 서버 장애 구간 찾는 순서</a></h2>
-        <p>502는 게이트웨이가 다음 서버에서 유효한 응답을 받지 못한 경우, 504는 필요한 응답을 제때 받지 못한 경우입니다. 응답을 만든 지점과 지연이 시작된 지점은 다를 수 있어 요청 한 건의 시간을 맞춰 봐야 합니다.</p>
-      </article>
-      <article class="fn-card">
-        <span class="fn-badge">NETWORK</span>
-        <h2><a href="./router-nat-type-3-strict-upnp-double-nat-fix.html">게임기 NAT Type 3·Strict, 이중 공유기와 통신사 NAT 구분하기</a></h2>
-        <p>다운로드는 빠른데 특정 친구의 방에만 들어가지 못한다면 공유기가 몇 번 주소를 변환하는지 확인합니다. 집 안의 이중 NAT와 통신사의 주소 공유는 같은 설정으로 해결되지 않습니다.</p>
-      </article>
-      <article class="fn-card">
-        <span class="fn-badge">169.254.x.x / APIPA</span>
-        <h2><a href="./wifi-dhcp-ip-assignment-failed-169-254-apipa-fix.html">와이파이 IP 할당 실패 및 169.254.x.x(APIPA) 자체 할당 주소 원인과 공유기 DHCP 복구 절차</a></h2>
-        <p>무선·유선 네트워크 연결 후 인터넷 없음 상태와 함께 IPv4 주소가 169.254.x.x(RFC 3927 링크 로컬 APIPA)로 잡힐 때 DHCP DORA 핸드셰이크 실패 지점을 단말·스위치·공유기 계층별로 격리하고 복구하는 절차를 정리합니다.</p>
-      </article>
-    </section>
-  </div>
-</main>
-<footer class="fn-footer">
-  <div class="fn-wrap fn-footer-inner">
-    <div class="fn-footer-meta">
-      <strong>FaultNotes (faultnotes.com)</strong>
-      <p>가전·운영체제·네트워크·차량 표준 에러코드의 발생 메커니즘과 안전한 자가 점검 절차를 기록하는 기술 레퍼런스 노트입니다. 본 사이트의 문서는 제조사 공식 서비스 매뉴얼을 보조하는 참고 자료이며, 고전압·가스·주행 안전 관련 수리는 반드시 공인 자격을 갖춘 전문 정비소를 통해 진행하시기 바랍니다.</p>
-    </div>
-    <div class="fn-footer-links">
-      <a href="../about.html">사이트 소개·편집원칙</a>
-      <a href="../privacy.html">개인정보처리방침</a>
-      <a href="../terms.html">이용약관</a>
-      <a href="../contact.html">문의·오류제보</a>
-      <a href="../sitemap.html">전체 문서 목차</a>
-      <a href="../rss.xml">RSS</a>
-      <a href="../sitemap.xml">Sitemap</a>
-    </div>
-    <p class="fn-copy">© 2026–2027 FaultNotes. Contact: <a href="mailto:qordltkr124@gmail.com">qordltkr124@gmail.com</a></p>
-  </div>
-</footer>
+<a class="fn-skip" href="#content">본문으로 이동</a>
+<header class="fn-header"><div class="fn-wrap fn-header-inner">
+	<a class="fn-brand" href="/"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 34 34"><rect width="34" height="34" rx="9" fill="#10253a"/><path d="M5 18h6l3-9 5 16 4-11 2 4h4" stroke="#47e4c6" stroke-width="2.4" stroke-linejoin="round" fill="none"/></svg>FaultNotes</a>
+	<nav class="fn-nav" aria-label="주 메뉴"><a href="/appliance/">생활가전 코드</a>
+<a href="/system/">시스템·OS 오류</a>
+<a href="/network/">네트워크·통신</a>
+<a href="/obd/">차량 OBD-II</a>
+<a href="/sitemap.html">전체 목차</a>
+<a href="/about.html">소개</a>
+<a href="/contact.html">문의</a></nav>
+</div></header>
+<main id="content"><section class="fn-hero"><div class="fn-wrap fn-hero-inner"><div>
+	<div class="fn-label">FaultNotes / Diagnostics</div>
+	<h1>네트워크·통신</h1><p>기기와 공유기, DNS, 원본 서버 중 어디에서 연결이 끊겼는지 좁혀 보세요.</p>
+	<div class="fn-query"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6"/></svg><input id="fnFilter" type="search" aria-label="네트워크·통신 코드 및 증상 검색" placeholder="코드 또는 증상 검색" autocomplete="off"></div>
+	<nav class="fn-pills" aria-label="자주 찾는 코드"><a href="/network/chrome-dns-probe-finished-nxdomain-fix.html">NXDOMAIN</a>
+<a href="/network/chrome-err-connection-timed-out-mtu-firewall-fix.html">TIMED_OUT</a>
+<a href="/network/chrome-err-ssl-protocol-error-tls-time-fix.html">ERR_SSL_PROTOCOL_ERROR</a>
+<a href="/network/chrome-err-too-many-redirects-cookie-hsts-loop-fix.html">REDIRECTS</a>
+<a href="/network/http-502-504-bad-gateway-timeout-origin-isolation.html">HTTP 502 / 504</a>
+<a href="/network/router-nat-type-3-strict-upnp-double-nat-fix.html">NAT Type 3</a>
+<a href="/network/wifi-dhcp-ip-assignment-failed-169-254-apipa-fix.html">169.254.x.x</a></nav></div><svg class="fn-scope" aria-hidden="true" viewBox="0 0 370 230">
+	<defs><pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" stroke="#346071" stroke-width=".9" fill="none"/></pattern></defs>
+	<rect x="2" y="2" width="366" height="226" rx="16" fill="#0c2535" stroke="#467480"/>
+	<g font-family="monospace" font-size="10" letter-spacing="1.4" fill="#a7c9cd"><text x="20" y="25">FAULTNOTES  /  TRACE 01</text><text x="290" y="25" fill="#71f5d9">SIGNAL</text><text x="20" y="212">CH 1</text><text x="285" y="212">2 ms/div</text></g>
+	<rect x="16" y="38" width="338" height="150" fill="url(#grid)"/>
+	<path d="M16 113H354M185 38V188" stroke="#57808e" stroke-dasharray="3 4"/>
+	<path d="M16 145H76V82H122V145H218V82H264V145H354" fill="none" stroke="#ffc880" stroke-width="1.4" stroke-dasharray="5 4"/>
+	<path d="M16 113H52L68 109 76 124 86 52 99 170 112 99 121 120 134 113H194L210 109 218 124 228 52 241 170 254 99 263 120 276 113H354" stroke="#48efc5" fill="none" stroke-width="2.8" stroke-linejoin="round"/>
+	<circle cx="228" cy="52" r="10" stroke="#48efc5" fill="none"/><circle cx="228" cy="52" r="4" fill="#48efc5"/></svg></div></section>
+	<div class="fn-wrap"><div class="fn-tools" hidden><span role="status" aria-live="polite"></span><button type="button">검색 초기화</button></div><section class="fn-domain" data-cat="network"><div class="fn-title-row"><div class="fn-icon"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 2h6v6H9zM2 16h6v6H2zm14 0h6v6h-6zM12 8v4m-7 4v-4h14v4"/></svg></div>
+		<div><h2>네트워크·통신 진단 목록</h2><p>코드를 선택하면 원인과 점검 순서를 볼 수 있습니다.</p></div><a class="fn-more" href="/sitemap.html" aria-label="네트워크·통신 진단 목록 전체보기">전체 목차 →</a></div>
+		<div class="fn-grid"><article class="fn-card fn-searchable" data-keywords="DNS 이름 해석 DNS_PROBE_FINISHED_NXDOMAIN 주소를 찾을 수 없음 DNS_PROBE_FINISHED_NXDOMAIN 오류 원인과 공유기·OS DNS 캐시 초기화 절차 network chrome-dns-probe-finished-nxdomain-fix"><a href="/network/chrome-dns-probe-finished-nxdomain-fix.html">
+		<div class="fn-card-top"><span class="fn-badge">NXDOMAIN</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></div><h3>도메인 이름을 찾지 못할 때 DNS 비교하기</h3><p>공용 DNS로 바꾸면 항상 해결되나요?</p>
+	</a></article><article class="fn-card fn-searchable" data-keywords="연결 수립·MTU ERR_CONNECTION_TIMED_OUT 연결 지연 접속 불가 Chrome ERR_CONNECTION_TIMED_OUT, 방화벽과 공유기 MTU를 구분하는 비교법 network chrome-err-connection-timed-out-mtu-firewall-fix"><a href="/network/chrome-err-connection-timed-out-mtu-firewall-fix.html">
+		<div class="fn-card-top"><span class="fn-badge">TIMED_OUT</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></div><h3>연결 시간 초과가 회선에 따라 다를 때</h3><p>시간 초과와 504는 같나요?</p>
+	</a></article><article class="fn-card fn-searchable" data-keywords="TLS 연결 보안 연결 SSL 인증서 오류 ERR_SSL_PROTOCOL_ERROR 원인과 시스템 시각·TLS 버전·QUIC 프로토콜 충돌 초기화 network chrome-err-ssl-protocol-error-tls-time-fix"><a href="/network/chrome-err-ssl-protocol-error-tls-time-fix.html">
+		<div class="fn-card-top"><span class="fn-badge">ERR_SSL_PROTOCOL_ERROR</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></div><h3>HTTPS 접속 오류, 시스템 시각과 TLS 확인</h3><p>시간을 맞춰도 같은 오류가 나면요?</p>
+	</a></article><article class="fn-card fn-searchable" data-keywords="쿠키·HTTPS 전환 ERR_TOO_MANY_REDIRECTS 무한 반복 리디렉션 ERR_TOO_MANY_REDIRECTS, 로그인 쿠키와 HTTPS 리디렉션 루프 구별하기 network chrome-err-too-many-redirects-cookie-hsts-loop-fix"><a href="/network/chrome-err-too-many-redirects-cookie-hsts-loop-fix.html">
+		<div class="fn-card-top"><span class="fn-badge">REDIRECTS</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></div><h3>로그인 후 같은 화면으로 돌아올 때</h3><p>한 사이트만 반복되면 모든 쿠키를 지워야 하나요?</p>
+	</a></article><article class="fn-card fn-searchable" data-keywords="프록시·원본 서버 Bad Gateway Gateway Timeout 서버 장애 HTTP 502·504 차이와 프록시·원본 서버 장애 구간 찾는 순서 network http-502-504-bad-gateway-timeout-origin-isolation"><a href="/network/http-502-504-bad-gateway-timeout-origin-isolation.html">
+		<div class="fn-card-top"><span class="fn-badge">HTTP 502 / 504</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></div><h3>게이트웨이 오류가 시작된 구간 찾기</h3><p>502는 원본 서버가 꺼진 뜻인가요?</p>
+	</a></article><article class="fn-card fn-searchable" data-keywords="공유기·포트 매핑 Strict UPnP 게임기 음성 채팅 게임기 NAT Type 3·Strict, 이중 공유기와 통신사 NAT 구분하기 network router-nat-type-3-strict-upnp-double-nat-fix"><a href="/network/router-nat-type-3-strict-upnp-double-nat-fix.html">
+		<div class="fn-card-top"><span class="fn-badge">NAT Type 3</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></div><h3>게임 파티 접속이 안 될 때 이중 NAT 확인</h3><p>와이파이가 두 개면 이중 NAT인가요?</p>
+	</a></article><article class="fn-card fn-searchable" data-keywords="DHCP 주소 임대 APIPA 인터넷 없음 IP 할당 실패 와이파이 IP 할당 실패 및 169.254.x.x(APIPA) 자체 할당 주소 원인과 공유기 DHCP 복구 절차 network wifi-dhcp-ip-assignment-failed-169-254-apipa-fix"><a href="/network/wifi-dhcp-ip-assignment-failed-169-254-apipa-fix.html">
+		<div class="fn-card-top"><span class="fn-badge">169.254.x.x</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></div><h3>와이파이는 연결됐지만 IP를 못 받을 때</h3><p>169.254로 시작하면 인터넷 고장인가요?</p>
+	</a></article></div></section><aside class="fn-banner"><div><h2>코드 해석과 수리 판단을 구분합니다</h2><p>가전은 모델별 공식 서비스 매뉴얼을, 통신과 차량은 IETF RFC와 SAE J1979를 기준으로 삼습니다. 사용자가 확인할 수 있는 범위와 전문가에게 맡길 작업을 나눠 적습니다.</p></div><a href="/about.html">편집·검수 원칙 →</a></aside></div></main><script>
+(() => {
+	const field = document.getElementById("fnFilter");
+	const panel = document.querySelector(".fn-tools");
+	const format = text => text.normalize("NFKC").toLowerCase().replace(/[^a-z0-9가-힣]/g, "");
+	const groups = Array.from(document.querySelectorAll(".fn-domain"));
+	const entries = Array.from(document.querySelectorAll(".fn-searchable"), el => [el, format(el.dataset.keywords + " " + el.textContent)]);
+	function search() {
+		const keys = field.value.trim().split(/\s+/).map(format).filter(Boolean);
+		let count = 0;
+		for (const [card, key] of entries) {
+			card.hidden = !keys.every(term => key.includes(term));
+			if (!card.hidden) count++;
+		}
+		for (const group of groups) group.hidden = !group.querySelector(".fn-searchable:not([hidden])");
+		panel.hidden = keys.length === 0;
+		panel.querySelector("span").textContent = count ? "검색 결과 " + count + "건" : "검색 결과 0건 · 코드 일부나 제품명으로 다시 찾아보세요.";
+	}
+	field.addEventListener("input", search);
+	panel.querySelector("button").addEventListener("click", () => {field.value = ""; search(); field.focus();});
+	search();
+})();
+</script>
+<footer class="fn-footer"><div class="fn-wrap">
+	<div class="fn-footer-meta"><strong>FaultNotes</strong><p>기기에 나타난 신호를 읽는 독립 기술 진단 노트입니다. 모델별 점검은 제조사 설명서를 우선하고, 분해와 수리는 전문 서비스에 맡기세요.</p></div>
+	<nav class="fn-footer-links" aria-label="사이트 안내"><a href="/sitemap.html">전체 목차</a>
+<a href="/about.html">소개</a>
+<a href="/contact.html">문의</a>
+<a href="/privacy.html">개인정보처리방침</a>
+<a href="/terms.html">이용약관</a>
+<a href="/rss.xml">RSS</a>
+<a href="/sitemap.xml">XML 사이트맵</a></nav>
+	<p class="fn-copy">© FaultNotes · 편집 문의 <a href="mailto:emfls24777@daum.net">emfls24777@daum.net</a></p>
+</div></footer>
 </body>
 </html>

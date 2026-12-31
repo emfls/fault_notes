@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>드럼세탁기 UE·OE 에러코드 원인과 배수필터·수평 자가 점검 기준 | FaultNotes</title>
-  <meta name="description" content="탈수 진입 단계에서 반복 발생하는 불균형(UE) 및 배수 지연(OE) 코드의 센서 판정 조건, 잔수 제거 순서, 배수펌프 교체 임계치를 정리합니다.">
+  <meta name="description" content="탈수 진입 단계에서 반복 발생하는 불균형(UE) 및 배수 지연(OE) 코드의 센서 판정 조건, 안전한 잔수 제거 순서와 배수펌프 점검을 요청할 시점를 정리합니다.">
   <link rel="canonical" href="https://faultnotes.com/appliance/drum-washer-ue-oe-drain-unbalance-code.html">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ko_KR">
   <meta property="og:site_name" content="FaultNotes">
   <meta property="og:title" content="드럼세탁기 UE·OE 에러코드 원인과 배수필터·수평 자가 점검 기준 | FaultNotes">
-  <meta property="og:description" content="탈수 진입 단계에서 반복 발생하는 불균형(UE) 및 배수 지연(OE) 코드의 센서 판정 조건, 잔수 제거 순서, 배수펌프 교체 임계치를 정리합니다.">
+  <meta property="og:description" content="탈수 진입 단계에서 반복 발생하는 불균형(UE) 및 배수 지연(OE) 코드의 센서 판정 조건, 안전한 잔수 제거 순서와 배수펌프 점검을 요청할 시점를 정리합니다.">
   <meta property="og:url" content="https://faultnotes.com/appliance/drum-washer-ue-oe-drain-unbalance-code.html">
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
   <link rel="stylesheet" href="../assets/css/fn-core.css">
@@ -20,7 +20,7 @@
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "드럼세탁기 UE·OE 에러코드 원인과 배수필터·수평 자가 점검 기준",
-  "description": "탈수 진입 단계에서 반복 발생하는 불균형(UE) 및 배수 지연(OE) 코드의 센서 판정 조건, 잔수 제거 순서, 배수펌프 교체 임계치를 정리합니다.",
+  "description": "탈수 진입 단계에서 반복 발생하는 불균형(UE) 및 배수 지연(OE) 코드의 센서 판정 조건, 안전한 잔수 제거 순서와 배수펌프 점검을 요청할 시점를 정리합니다.",
   "datePublished": "2026-12-31",
   "dateModified": "2026-12-31",
   "inLanguage": "ko-KR",
@@ -39,24 +39,32 @@
   </script>
 </head>
 <body>
-<header class="fn-header">
-  <div class="fn-wrap fn-header-inner">
-    <a href="../index.html" class="fn-brand"><span class="fn-logo">FN</span><span>FaultNotes</span></a>
-    <nav class="fn-nav" aria-label="주요 카테고리">
-      <a href="../appliance/index.html">생활가전 코드</a><a href="../system/index.html">시스템·OS 오류</a><a href="../network/index.html">네트워크·통신</a><a href="../obd/index.html">차량 OBD-II</a>
-      <a href="../about.html">소개</a>
-    </nav>
-  </div>
-</header>
-<main class="fn-main">
-  <div class="fn-wrap">
-    <article class="fn-article">
-      <div class="fn-breadcrumb"><a href="../index.html">홈</a> / <a href="./index.html">생활가전 코드</a></div>
-      <span class="fn-badge">UE / OE</span>
-      <h1>드럼세탁기 UE·OE 에러코드 원인과 배수필터·수평 자가 점검 기준</h1>
-      <div class="fn-meta">최종 검수일: 2026-12-31 · 분류: 생활가전 코드 · 문서 유형: 표준 원인·점검 매뉴얼</div>
-      <div class="fn-lead">탈수 진입 단계에서 반복 발생하는 불균형(UE) 및 배수 지연(OE) 코드의 센서 판정 조건, 잔수 제거 순서, 배수펌프 교체 임계치를 정리합니다.</div>
-      <figure class="fn-diagram" aria-label="오류 발생 및 진단 흐름도">
+<a class="fn-skip" href="#content">본문으로 이동</a>
+<header class="fn-header"><div class="fn-wrap fn-header-inner">
+	<a class="fn-brand" href="/"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 34 34"><rect width="34" height="34" rx="9" fill="#10253a"/><path d="M5 18h6l3-9 5 16 4-11 2 4h4" stroke="#47e4c6" stroke-width="2.4" stroke-linejoin="round" fill="none"/></svg>FaultNotes</a>
+	<nav class="fn-nav" aria-label="주 메뉴"><a href="/appliance/">생활가전 코드</a>
+<a href="/system/">시스템·OS 오류</a>
+<a href="/network/">네트워크·통신</a>
+<a href="/obd/">차량 OBD-II</a>
+<a href="/sitemap.html">전체 목차</a>
+<a href="/about.html">소개</a>
+<a href="/contact.html">문의</a></nav>
+</div></header>
+<main class="fn-main" id="content" data-fn-build="101">
+<div class="fn-wrap" data-cat="appliance">
+<article class="fn-article" id="note">
+	<div class="fn-intro">
+		<div class="fn-breadcrumb"><a href="/">홈</a> / <a href="/appliance/">생활가전 코드</a></div>
+		<span class="fn-badge">UE / OE</span><h1>드럼세탁기 UE·OE 에러코드 원인과 배수필터·수평 자가 점검 기준</h1><div class="fn-meta"><span>최초 작성 <time datetime="2026-12-31">2026-12-31</time></span><span>최종 검수 <time datetime="2026-12-31">2026-12-31</time></span></div>
+		<div class="fn-lead">탈수 진입 단계에서 반복 발생하는 불균형(UE) 및 배수 지연(OE) 코드의 센서 판정 조건, 안전한 잔수 제거 순서와 배수펌프 점검을 요청할 시점를 정리합니다.</div>
+	</div>
+	<aside class="fn-rail"><div class="fn-pin">
+		<details class="fn-panel fn-toc" open><summary>문서 목차</summary><ol><li><a href="#step-1">핵심 코드·증상별 원인 및 1차 조치 요약표</a></li><li><a href="#step-2">에러코드가 뜨는 내부 판정 메커니즘</a></li><li><a href="#step-3">분해 없이 15분 안에 끝내는 단계별 자가 점검</a></li><li><a href="#step-4">빈 통 테스트를 통한 센서·부품 고장 판별 기준</a></li><li><a href="#step-5">자주 묻는 질문</a></li></ol></details>
+		<section class="fn-panel fn-spec"><h2>진단 스펙 요약</h2><dl><div><dt>대상 계통</dt><dd>배수·탈수 균형</dd></div><div><dt>자가 점검 난이도</dt><dd>기본</dd></div><div><dt>분해 필요 여부</dt><dd>비분해 외부점검</dd></div><div><dt>전원·안전 주의사항</dt><dd>물 온도가 충분히 내려가고 전원이 분리된 상태에서만 잔수 제거를 준비하세요.</dd></div></dl></section>
+	</div></aside>
+	<div class="fn-copy-body">
+		<div class="fn-callout" role="note"><strong>⚠️ 점검 전 주의사항</strong>물 온도가 충분히 내려가고 전원이 분리된 상태에서만 잔수 제거를 준비하세요. 필터 안쪽 회전체에 손을 넣지 마세요.</div>
+		<figure class="fn-diagram" tabindex="0" aria-label="오류 발생 및 진단 흐름도">
   <svg viewBox="0 0 760 110" role="img" xmlns="http://www.w3.org/2000/svg">
     <rect x="8" y="22" width="166" height="64" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
     <text x="91" y="50" text-anchor="middle" font-size="12" fill="#64748b" font-weight="600">STEP 01</text>
@@ -66,7 +74,7 @@
 
     <rect x="206" y="22" width="166" height="64" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
     <text x="289" y="50" text-anchor="middle" font-size="12" fill="#64748b" font-weight="600">STEP 02</text>
-    <text x="289" y="70" text-anchor="middle" font-size="13" fill="#0f172a" font-weight="700">10분 내 배수율 판정</text>
+    <text x="289" y="70" text-anchor="middle" font-size="13" fill="#0f172a" font-weight="700">배수 시간과 수위 확인</text>
     <line x1="372" y1="54" x2="398" y2="54" stroke="#475569" stroke-width="1.8"/>
     <polygon points="396,49 404,54 396,59" fill="#475569"/>
 
@@ -81,8 +89,8 @@
     <text x="677" y="70" text-anchor="middle" font-size="13" fill="#064e3b" font-weight="700">탈수 재진입 또는 AS</text>
   </svg>
 </figure>
-      <h2>핵심 코드·증상별 원인 및 1차 조치 요약표</h2>
-      <div class="fn-table-wrap">
+      <h2 id="step-1">핵심 코드·증상별 원인 및 1차 조치 요약표</h2>
+      <div class="fn-table-wrap" tabindex="0" role="region" aria-label="점검 요약">
         <table class="fn-table">
           <thead>
             <tr>
@@ -95,9 +103,9 @@
           <tbody>
             <tr>
   <td><strong>OE (또는 5C/5E)</strong></td>
-  <td>급수 후 설정 시간(통상 10분) 내 수위 주파수가 기준치까지 내려가지 않음</td>
+  <td>급수 후 모델별 설정 시간 내 수위 주파수가 기준치까지 내려가지 않음</td>
   <td>전면 하단 배수필터 이물 막힘, 배수호스 꺾임·결빙, 배수펌프 임펠러 고착</td>
-  <td>필터 청소 및 호스 높이(바닥 6cm 이하) 조정</td>
+  <td>필터 청소와 모델별 배수 호스 설치 높이 확인</td>
 </tr>
 <tr>
   <td><strong>UE (또는 UB/uE)</strong></td>
@@ -114,48 +122,34 @@
           </tbody>
         </table>
       </div>
-      <h2>1. 에러코드가 뜨는 내부 판정 메커니즘</h2>
+      <h2 id="step-2">1. 에러코드가 뜨는 내부 판정 메커니즘</h2>
 <p>드럼세탁기의 제어 보드는 탈수 모터에 고속 회전을 명령하기 직전 두 가지 안전 조건을 먼저 확인합니다. 첫째는 압력식 수위 센서(워터레벨 센서)가 측정한 통 내부 잔수량이 기준 수위 아래로 떨어졌는지 여부이고, 둘째는 저속 회전(약 90~110RPM) 구간에서 모터 전류 파형 변동폭이 허용 범위 안에 들어오는지 여부입니다.</p>
 <p>배수가 제시간에 끝나지 않으면 보드는 모터 과부하와 누수를 막기 위해 즉시 행정을 멈추고 OE(일부 제조사는 5C·5E) 코드를 띄웁니다. 반대로 물은 빠졌지만 젖은 빨래가 한쪽 벽면에 뭉쳐 회전축 전류가 출렁이면, 세탁기는 스스로 통을 좌우로 풀어주는 포풀기 동작을 2~3회 시도한 뒤에도 균형이 맞지 않을 때 UE(또는 UB) 코드를 표시합니다.</p>
-<h2>2. 분해 없이 15분 안에 끝내는 단계별 자가 점검</h2>
-<p>가장 먼저 전원을 끄기 전 세탁창 하단에 물이 고여 있는지 눈으로 확인해야 합니다. 물이 차 있는 상태에서 도어를 강제로 열면 침수가 발생하므로, 전면 좌측 또는 우측 하단 서비스 커버를 열고 검정색 비상 배수호스 마개를 뽑아 대야에 잔수를 완전히 받아냅니다. 겨울철 베란다 설치 환경이라면 배수호스 내부 결빙이 원인이므로 40~50도 미온수를 통에 붓고 20분간 해동한 뒤 배수 행정을 단독 실행합니다.</p>
-<p>잔수가 모두 빠졌다면 배수필터를 시계 반대 방향으로 돌려 분리합니다. 동전, 실핀, 머리카락 뭉치, 세탁망 조각이 임펠러 날개 앞을 막고 있으면 펌프 모터가 웅 하는 전자음만 내고 물을 밀어내지 못합니다. 필터 세척 후 손가락이나 면봉으로 안쪽 프로펠러가 걸림 없이 회전하는지 확인하고 재조립합니다.</p>
+<h2 id="step-3">2. 분해 없이 15분 안에 끝내는 단계별 자가 점검</h2>
+<ul class="fn-checklist" aria-label="점검 체크리스트"><li>세탁창 아래쪽 잔수를 확인합니다.</li><li>물 빠짐과 진동 중 먼저 나타난 증상을 적습니다.</li><li>큰 빨래가 한쪽에 뭉쳤는지 봅니다.</li></ul>
+<p>도어 유리 아래에 물이 남아 있다면 문을 억지로 열지 마세요. 세탁기를 끄고 바닥과 손이 마른 상태에서 전원 플러그를 분리합니다. 뜨거운 물로 세탁했다면 물이 충분히 식을 때까지 기다리세요. 사용 설명서에 잔수 배출 절차가 안내된 모델에서만 낮은 용기와 수건을 준비해 배수 호스로 물을 조금씩 받습니다.</p>
+<p>잔수가 멎은 뒤 사용자가 분리할 수 있는 필터인지 확인합니다. 필터에 붙은 동전이나 실밥을 제거하고 흐르는 물로 씻습니다. 펌프 안에 손가락이나 도구를 넣지 마세요. 필터와 배수 호스 마개를 설명서대로 다시 잠근 다음 주변이 마르고 물이 새지 않는지 확인합니다. 마개가 비뚤게 물리거나 잠기지 않으면 사용을 멈추세요.</p>
 <p>UE 코드가 단독으로 떴다면 세탁물 구성을 먼저 점검합니다. 방수 매트, 패딩, 발매트처럼 물을 머금거나 통풍이 되지 않는 소재는 원심력이 걸릴 때 물막을 형성해 외조 전체를 강하게 때립니다. 방수 소재는 드럼 탈수 대상에서 제외하고, 두꺼운 이불 한 장만 넣었을 때는 마른 대형 수건 2~3장을 함께 넣어 반대편 무게추 역할을 하게 하면 편심이 크게 줄어듭니다.</p>
-<h2>3. 빈 통 테스트를 통한 센서·부품 고장 판별 기준</h2>
+<h2 id="step-4">3. 빈 통 테스트를 통한 센서·부품 고장 판별 기준</h2>
 <p>세탁물을 모두 꺼낸 빈 통 상태에서 [탈수] 단독 코스를 실행했을 때의 반응으로 자가 해결 가능 여부를 명확히 가를 수 있습니다. 빈 통인데도 본체가 바닥에서 덜컹거리며 UE가 재발한다면 세탁기 네 모서리를 대각선으로 눌러 수평 다리 너트가 풀렸는지 확인해야 합니다. 수평이 완벽한데도 빈 통 탈수에서 진동과 금속 마찰음이 동반되면 하단 유압 댐퍼나 스파이더 축 마모이므로 출장 수리가 필요합니다.</p>
-<p>마찬가지로 필터와 배수호스가 완전히 뚫려 있는데도 헹굼물 배출 시 드르륵거리는 파열음이 나거나 아예 배수 모터 구동음이 들리지 않으면서 10분 뒤 OE가 뜬다면 배수펌프 단품 수명이 다한 상태입니다. 이때는 반복 재시도로 메인 PCB 트라이악 소자를 태우지 말고 전원 코드를 분리한 뒤 모델명과 에러코드를 함께 전달해 펌프 어셈블리 교체를 요청하는 것이 비용을 가장 아끼는 방법입니다.</p>
-
-    
-      <section class="fn-related" aria-label="관련 에러코드 진단 노트">
-        <h2>같은 분야(생활가전 코드) 연관 에러코드 진단 노트</h2>
-        <ul class="fn-related-list">
-          <li><a href="./dryer-de-te-door-thermistor-sensor-code.html"><strong>[APPLIANCE]</strong> 건조기 dE·tE 구분법과 도어 스위치·온도센서 점검 순서</a></li>
-          <li><a href="./induction-e8-u-pot-detection-igbt-overheat-code.html"><strong>[APPLIANCE]</strong> 인덕션 E8·U 표시, 용기 미감지와 냉각·전원 이상을 구분하는 법</a></li>
-          <li><a href="./refrigerator-er-ff-cf-fan-motor-frost-code.html"><strong>[APPLIANCE]</strong> 냉장고 Er FF·CF, 냉동실 성에와 기계실 냉각팬을 가르는 단서</a></li>
-          <li><a href="./aircon-ch05-e1-indoor-outdoor-comm-error.html"><strong>[CH05 / E1]</strong> 에어컨 CH05·E1 실내외기 통신 에러코드 원인과 전원선·인버터 기판 점검 기준</a></li>
-          <li><a href="./index.html">생활가전 코드 전체 목록 보기 →</a></li>
-        </ul>
-      </section>
-    </article>
-  </div>
+<p>필터를 청소해도 물이 빠지지 않는다면 펌프 소리와 수위가 변하는지를 구분해 기록합니다. 배수 소리가 나도 호스 안쪽이 좁아져 물이 천천히 빠질 수 있습니다. 마찰음이 나거나 펌프가 계속 멈춘다면 운전을 중단하세요. 기사에게 오류가 표시된 단계와 청소 전후의 수위 차이를 알려 주면 원인 범위를 줄일 수 있습니다.</p>
+<h2 id="step-5">자주 묻는 질문</h2><details class="fn-faq"><summary>OE 다음에 UE가 나오면 무엇부터 보나요?</summary><p>잔수가 남아 있으면 균형에도 영향을 줍니다. 물이 빠지는지 확인한 뒤 빨래 배치를 점검하세요.</p></details><details class="fn-faq"><summary>수평을 맞췄는데 계속 흔들리면요?</summary><p>빈 통에서도 심한 진동이나 금속음이 반복되면 운전을 중단하고 지지 부품과 구동부 점검을 요청하세요.</p></details>
+	</div>
+</article>
+<section class="fn-related"><h2>같은 분야의 진단 노트</h2><ul class="fn-related-list"><li><a href="/appliance/dryer-de-te-door-thermistor-sensor-code.html"><span class="fn-badge">dE / tE</span><span>건조기 문 잠김과 온도센서 오류 구분하기</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></li><li><a href="/appliance/induction-e8-u-pot-detection-igbt-overheat-code.html"><span class="fn-badge">E8 / U</span><span>인덕션이 냄비를 인식하지 못할 때</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></li><li><a href="/appliance/refrigerator-er-ff-cf-fan-motor-frost-code.html"><span class="fn-badge">Er FF / CF</span><span>냉장고 팬 소음과 냉동실 성에 확인하기</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></li><li><a href="/appliance/aircon-ch05-e1-indoor-outdoor-comm-error.html"><span class="fn-badge">CH05 / E1</span><span>실내기는 켜지는데 실외기가 멈췄다면</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></li></ul><a href="/appliance/">생활가전 코드 전체보기 →</a></section>
+</div>
+<script>if (window.matchMedia("(max-width: 959px)").matches) document.querySelector(".fn-toc").removeAttribute("open");</script>
 </main>
-<footer class="fn-footer">
-  <div class="fn-wrap fn-footer-inner">
-    <div class="fn-footer-meta">
-      <strong>FaultNotes (faultnotes.com)</strong>
-      <p>가전·운영체제·네트워크·차량 표준 에러코드의 발생 메커니즘과 안전한 자가 점검 절차를 기록하는 기술 레퍼런스 노트입니다. 본 사이트의 문서는 제조사 공식 서비스 매뉴얼을 보조하는 참고 자료이며, 고전압·가스·주행 안전 관련 수리는 반드시 공인 자격을 갖춘 전문 정비소를 통해 진행하시기 바랍니다.</p>
-    </div>
-    <div class="fn-footer-links">
-      <a href="../about.html">사이트 소개·편집원칙</a>
-      <a href="../privacy.html">개인정보처리방침</a>
-      <a href="../terms.html">이용약관</a>
-      <a href="../contact.html">문의·오류제보</a>
-      <a href="../sitemap.html">전체 문서 목차</a>
-      <a href="../rss.xml">RSS</a>
-      <a href="../sitemap.xml">Sitemap</a>
-    </div>
-    <p class="fn-copy">© 2026–2027 FaultNotes. Contact: <a href="mailto:qordltkr124@gmail.com">qordltkr124@gmail.com</a></p>
-  </div>
-</footer>
+<footer class="fn-footer"><div class="fn-wrap">
+	<div class="fn-footer-meta"><strong>FaultNotes</strong><p>기기에 나타난 신호를 읽는 독립 기술 진단 노트입니다. 모델별 점검은 제조사 설명서를 우선하고, 분해와 수리는 전문 서비스에 맡기세요.</p></div>
+	<nav class="fn-footer-links" aria-label="사이트 안내"><a href="/sitemap.html">전체 목차</a>
+<a href="/about.html">소개</a>
+<a href="/contact.html">문의</a>
+<a href="/privacy.html">개인정보처리방침</a>
+<a href="/terms.html">이용약관</a>
+<a href="/rss.xml">RSS</a>
+<a href="/sitemap.xml">XML 사이트맵</a></nav>
+	<p class="fn-copy">© FaultNotes · 편집 문의 <a href="mailto:emfls24777@daum.net">emfls24777@daum.net</a></p>
+</div></footer>
 </body>
 </html>

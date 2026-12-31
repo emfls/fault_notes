@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="google-site-verification" content="Th99GMTTFJ3r7K3f_h3vwgYleECB5lkkLxOMnXXXOYk">
-  <title>FaultNotes — 가전·시스템·네트워크·차량 에러코드 기술 진단 노트 (30편)</title>
-  <meta name="description" content="가전제품 디스플레이 점검 코드, Windows·macOS 시스템 오류, 네트워크 DNS·SSL·DHCP 코드, 차량 OBD-II 경고등의 발생 원리와 자가 점검 절차를 정리하는 기술 레퍼런스.">
+  <title>FaultNotes | 에러코드 진단 노트</title>
+  <meta name="description" content="생활가전과 운영체제, 네트워크, 차량 OBD-II 에러코드를 검색하고 증상별 원인과 안전한 점검 순서를 확인하세요.">
   <link rel="canonical" href="https://faultnotes.com/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ko_KR">
   <meta property="og:site_name" content="FaultNotes">
-  <meta property="og:title" content="FaultNotes — 가전·시스템·네트워크·차량 에러코드 기술 진단 노트">
-  <meta property="og:description" content="가전제품 디스플레이 점검 코드, Windows·macOS 시스템 오류, 네트워크 DNS·SSL·DHCP 코드, 차량 OBD-II 경고등의 발생 원리와 자가 점검 절차를 정리하는 기술 레퍼런스.">
+  <meta property="og:title" content="FaultNotes | 에러코드 진단 노트">
+  <meta property="og:description" content="생활가전과 운영체제, 네트워크, 차량 OBD-II 에러코드를 검색하고 증상별 원인과 안전한 점검 순서를 확인하세요.">
   <meta property="og:url" content="https://faultnotes.com/">
   <link rel="alternate" type="application/rss+xml" title="FaultNotes RSS" href="https://faultnotes.com/rss.xml">
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
@@ -19,227 +19,138 @@
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8830524482034754" crossorigin="anonymous"></script>
 </head>
 <body>
-<header class="fn-header">
-  <div class="fn-wrap fn-header-inner">
-    <a href="./index.html" class="fn-brand"><span class="fn-logo">FN</span><span>FaultNotes</span></a>
-    <nav class="fn-nav" aria-label="주요 카테고리">
-      <a href="./appliance/index.html">생활가전 코드</a><a href="./system/index.html">시스템·OS 오류</a><a href="./network/index.html">네트워크·통신</a><a href="./obd/index.html">차량 OBD-II</a>
-      <a href="./sitemap.html">전체 목차</a><a href="./about.html">소개</a>
-    </nav>
-  </div>
-</header>
-<main class="fn-main">
-  <div class="fn-wrap">
-    <section class="fn-hero">
-      <h1>에러코드 원리와 단계별 자가 진단 레퍼런스 <span class="fn-count-pill">전체 30편</span></h1>
-      <p>FaultNotes는 가전·운영체제·네트워크·차량 제어기에서 발생하는 표준 오류코드의 판정 조건과 분해 전 안전 점검 순서를 체계적으로 기록합니다.</p>
-      <div class="fn-search-box">
-        <input type="search" id="fnFilter" placeholder="에러코드 또는 증상 검색 (예: CH05, 49244, NXDOMAIN, OBD, 01, SYSTEM)" aria-label="에러코드 필터">
-      </div>
-    </section>
-
-    <h2 class="fn-section-title">분야별 진단 아카이브</h2>
-    <section class="fn-grid">
-      <div class="fn-card">
-        <h2><a href="./appliance/index.html">생활가전 코드</a> <span class="fn-count-pill">8편</span></h2>
-        <p>세탁기·건조기·보일러·에어컨·식기세척기·냉장고 디스플레이 점검 코드와 센서·배수·통신 자가 진단 기준</p>
-      </div>
-      <div class="fn-card">
-        <h2><a href="./system/index.html">시스템·OS 오류</a> <span class="fn-count-pill">8편</span></h2>
-        <p>Windows 16진수 오류코드(0x8007*·0x800f*), 블루스크린 정지 코드, macOS 디스크·권한 오류 복구 절차</p>
-      </div>
-      <div class="fn-card">
-        <h2><a href="./network/index.html">네트워크·통신</a> <span class="fn-count-pill">7편</span></h2>
-        <p>브라우저 연결 실패 코드(DNS·SSL·HTTP), 와이파이 169.254 APIPA·공유기 DHCP·NAT 할당 오류 및 패킷 경로 점검</p>
-      </div>
-      <div class="fn-card">
-        <h2><a href="./obd/index.html">차량 OBD-II</a> <span class="fn-count-pill">7편</span></h2>
-        <p>표준 OBD-II 파워트레인 경고코드(P0xxx)의 센서 파형·연료보정 판독 순서와 부품 과잉 교체 방지 기준</p>
-      </div>
-    </section>
-
-    <h2 class="fn-section-title">전체 수록 에러코드 진단 노트 (30편)</h2>
-    <section class="fn-list" id="fnArticleList">
-      <article class="fn-card fn-searchable" data-keywords="CH05 / E1 생활가전 코드 에어컨 CH05·E1 실내외기 통신 에러코드 원인과 전원선·인버터 기판 점검 기준 실내기와 실외기가 신호를 주고받지 못할 때 뜨는 CH05·E1 계열 코드의 뜻, 차단기 리셋 순서, 통신선과 인버터 기판 고장을 가르는 기준을 정리합니다.">
-        <span class="fn-badge">CH05 / E1 · 생활가전 코드</span>
-        <h3><a href="./appliance/aircon-ch05-e1-indoor-outdoor-comm-error.html">에어컨 CH05·E1 실내외기 통신 에러코드 원인과 전원선·인버터 기판 점검 기준</a></h3>
-        <p>실내기와 실외기가 신호를 주고받지 못할 때 뜨는 CH05·E1 계열 코드의 뜻, 차단기 리셋 순서, 통신선과 인버터 기판 고장을 가르는 기준을 정리합니다.</p>
-      </article>
-      <article class="fn-card fn-searchable" data-keywords="49244 시스템·OS 오류 macOS 외장디스크 마운트 오류 49244 원인과 fsck_apfs 백그라운드 검사 대기·해제 절차 디스크 유틸리티에 com.apple.DiskManagement.disenter 오류 49244가 뜰 때 백그라운드 검사가 진행 중인지 확인하고, 자료를 지키며 마운트하는 순서를 정리합니다.">
-        <span class="fn-badge">49244 · 시스템·OS 오류</span>
-        <h3><a href="./system/macos-external-disk-error-49244-fsck-fix.html">macOS 외장디스크 마운트 오류 49244 원인과 fsck_apfs 백그라운드 검사 대기·해제 절차</a></h3>
-        <p>디스크 유틸리티에 com.apple.DiskManagement.disenter 오류 49244가 뜰 때 백그라운드 검사가 진행 중인지 확인하고, 자료를 지키며 마운트하는 순서를 정리합니다.</p>
-      </article>
-      <article class="fn-card fn-searchable" data-keywords="NXDOMAIN 네트워크·통신 DNS_PROBE_FINISHED_NXDOMAIN 오류 원인과 공유기·OS DNS 캐시 초기화 절차 특정 웹사이트 또는 전체 도메인 접속 시 도메인 이름 해석이 존재하지 않음(Non-Existent Domain)으로 반환될 때 브라우저·OS·공유기 계층별 격리 진단 순서를 정리합니다.">
-        <span class="fn-badge">NXDOMAIN · 네트워크·통신</span>
-        <h3><a href="./network/chrome-dns-probe-finished-nxdomain-fix.html">DNS_PROBE_FINISHED_NXDOMAIN 오류 원인과 공유기·OS DNS 캐시 초기화 절차</a></h3>
-        <p>특정 웹사이트 또는 전체 도메인 접속 시 도메인 이름 해석이 존재하지 않음(Non-Existent Domain)으로 반환될 때 브라우저·OS·공유기 계층별 격리 진단 순서를 정리합니다.</p>
-      </article>
-      <article class="fn-card fn-searchable" data-keywords="OBD 차량 OBD-II P0128 냉각수 온도 미달, 서모스탯 열림 고착과 센서 오차 구별법 찬 시동 뒤 냉각수 온도가 올라가는 속도를 읽으면 서모스탯이 일찍 열리는 경우와 온도센서가 처음부터 어긋난 경우를 구분하는 데 도움이 됩니다. 과열 경고와 냉각수 부족이 보이면 기록보다 안전한 정차가 우선입니다.">
-        <span class="fn-badge">OBD · 차량 OBD-II</span>
-        <h3><a href="./obd/obd2-p0128-coolant-thermostat-temperature-below-regulating.html">P0128 냉각수 온도 미달, 서모스탯 열림 고착과 센서 오차 구별법</a></h3>
-        <p>찬 시동 뒤 냉각수 온도가 올라가는 속도를 읽으면 서모스탯이 일찍 열리는 경우와 온도센서가 처음부터 어긋난 경우를 구분하는 데 도움이 됩니다. 과열 경고와 냉각수 부족이 보이면 기록보다 안전한 정차가 우선입니다.</p>
-      </article>
-      <article class="fn-card fn-searchable" data-keywords="01 / E01 생활가전 코드 가스보일러 01·E01 점화 실패 에러코드 원인과 가스 중간밸브·급배기통 결빙 점검 기준 난방·온수 가동 시 01 또는 E01(E001) 점화 실패 코드가 표시될 때 보일러 제어기의 화염이온전류 판정 원리, 가스 중간밸브·계량기 차단 여부, 한파 급배기 연도 결빙을 분해 없이 확인하는 안전 기준을 정리합니다.">
-        <span class="fn-badge">01 / E01 · 생활가전 코드</span>
-        <h3><a href="./appliance/boiler-01-e01-ignition-failure-gas-valve-check.html">가스보일러 01·E01 점화 실패 에러코드 원인과 가스 중간밸브·급배기통 결빙 점검 기준</a></h3>
-        <p>난방·온수 가동 시 01 또는 E01(E001) 점화 실패 코드가 표시될 때 보일러 제어기의 화염이온전류 판정 원리, 가스 중간밸브·계량기 차단 여부, 한파 급배기 연도 결빙을 분해 없이 확인하는 안전 기준을 정리합니다.</p>
-      </article>
-      <article class="fn-card fn-searchable" data-keywords="SYSTEM 시스템·OS 오류 macOS ‘앱이 손상되었습니다’ 경고, 격리 속성과 코드 서명을 읽는 법 다운로드한 앱의 com.apple.quarantine 속성은 어디서 온 파일인지 판단하는 단서입니다. 경고 문구, 배포처, 서명 확인 결과를 구분하면 파일을 다시 받을지 개발자에게 문의할지 결정할 수 있습니다.">
-        <span class="fn-badge">SYSTEM · 시스템·OS 오류</span>
-        <h3><a href="./system/macos-gatekeeper-app-damaged-quarantine-xattr-fix.html">macOS ‘앱이 손상되었습니다’ 경고, 격리 속성과 코드 서명을 읽는 법</a></h3>
-        <p>다운로드한 앱의 com.apple.quarantine 속성은 어디서 온 파일인지 판단하는 단서입니다. 경고 문구, 배포처, 서명 확인 결과를 구분하면 파일을 다시 받을지 개발자에게 문의할지 결정할 수 있습니다.</p>
-      </article>
-      <article class="fn-card fn-searchable" data-keywords="NETWORK 네트워크·통신 Chrome ERR_CONNECTION_TIMED_OUT, 방화벽과 공유기 MTU를 구분하는 비교법 특정 사이트에서만 연결 시간이 초과될 때는 기기와 회선을 하나씩 바꿔 봅니다. 첫 연결부터 실패하는지, 작은 응답은 받지만 큰 파일에서만 멈추는지에 따라 확인할 네트워크 구간이 달라집니다.">
-        <span class="fn-badge">NETWORK · 네트워크·통신</span>
-        <h3><a href="./network/chrome-err-connection-timed-out-mtu-firewall-fix.html">Chrome ERR_CONNECTION_TIMED_OUT, 방화벽과 공유기 MTU를 구분하는 비교법</a></h3>
-        <p>특정 사이트에서만 연결 시간이 초과될 때는 기기와 회선을 하나씩 바꿔 봅니다. 첫 연결부터 실패하는지, 작은 응답은 받지만 큰 파일에서만 멈추는지에 따라 확인할 네트워크 구간이 달라집니다.</p>
-      </article>
-      <article class="fn-card fn-searchable" data-keywords="P0171 차량 OBD-II 엔진경고등 P0171 뱅크1 희박 연소 코드 원인과 흡기 도둑공기·MAF 센서·연료압 진단 기준 연료보다 공기가 많다고 판단할 때 뜨는 P0171의 뜻을 설명하고, 연료 보정값으로 흡기 누설, MAF 센서, 연료압 문제를 구분하는 순서를 정리합니다.">
-        <span class="fn-badge">P0171 · 차량 OBD-II</span>
-        <h3><a href="./obd/obd2-p0171-system-too-lean-bank1-diagnosis.html">엔진경고등 P0171 뱅크1 희박 연소 코드 원인과 흡기 도둑공기·MAF 센서·연료압 진단 기준</a></h3>
-        <p>연료보다 공기가 많다고 판단할 때 뜨는 P0171의 뜻을 설명하고, 연료 보정값으로 흡기 누설, MAF 센서, 연료압 문제를 구분하는 순서를 정리합니다.</p>
-      </article>
-      <article class="fn-card fn-searchable" data-keywords="LE / HE 생활가전 코드 식기세척기 LE·HE 누수·히터 에러코드 원인과 하부 플로트 센서·급수 밸브 점검 제조사마다 뜻이 다른 LE 코드와 물이 데워지지 않을 때 뜨는 HE 코드를 구분하고, 바닥 누수 센서와 급수 밸브를 안전하게 점검하는 순서를 정리합니다.">
-        <span class="fn-badge">LE / HE · 생활가전 코드</span>
-        <h3><a href="./appliance/dishwasher-le-he-leak-heater-error-code.html">식기세척기 LE·HE 누수·히터 에러코드 원인과 하부 플로트 센서·급수 밸브 점검</a></h3>
-        <p>제조사마다 뜻이 다른 LE 코드와 물이 데워지지 않을 때 뜨는 HE 코드를 구분하고, 바닥 누수 센서와 급수 밸브를 안전하게 점검하는 순서를 정리합니다.</p>
-      </article>
-      <article class="fn-card fn-searchable" data-keywords="SYSTEM 시스템·OS 오류 응용 프로그램 0xc000007b 실행 오류, DLL 비트 수와 VC++ 런타임 복구 게임 런처는 열리는데 실행 버튼을 누른 다음 0xc000007b가 뜬다면 실제로 실패한 실행 파일부터 찾습니다. 64비트 Windows에서도 32비트 구성 요소에 맞는 패키지가 별도로 필요할 수 있습니다.">
-        <span class="fn-badge">SYSTEM · 시스템·OS 오류</span>
-        <h3><a href="./system/windows-app-0xc000007b-vc-redist-bitness-mismatch.html">응용 프로그램 0xc000007b 실행 오류, DLL 비트 수와 VC++ 런타임 복구</a></h3>
-        <p>게임 런처는 열리는데 실행 버튼을 누른 다음 0xc000007b가 뜬다면 실제로 실패한 실행 파일부터 찾습니다. 64비트 Windows에서도 32비트 구성 요소에 맞는 패키지가 별도로 필요할 수 있습니다.</p>
-      </article>
-      <article class="fn-card fn-searchable" data-keywords="ERR_SSL 네트워크·통신 ERR_SSL_PROTOCOL_ERROR 원인과 시스템 시각·TLS 버전·QUIC 프로토콜 충돌 초기화 크롬에서 안전한 연결을 만들지 못할 때 뜨는 ERR_SSL_PROTOCOL_ERROR의 원인을 사이트·PC·네트워크로 나누고, 시각과 TLS, QUIC 설정을 점검하는 순서를 정리합니다.">
-        <span class="fn-badge">ERR_SSL · 네트워크·통신</span>
-        <h3><a href="./network/chrome-err-ssl-protocol-error-tls-time-fix.html">ERR_SSL_PROTOCOL_ERROR 원인과 시스템 시각·TLS 버전·QUIC 프로토콜 충돌 초기화</a></h3>
-        <p>크롬에서 안전한 연결을 만들지 못할 때 뜨는 ERR_SSL_PROTOCOL_ERROR의 원인을 사이트·PC·네트워크로 나누고, 시각과 TLS, QUIC 설정을 점검하는 순서를 정리합니다.</p>
-      </article>
-      <article class="fn-card fn-searchable" data-keywords="P0300 차량 OBD-II 엔진경고등 P0300 다기통 임의 실화 코드 원인과 점화코일·인젝터·연료압 판별 기준 OBD-II 표준 P0300(Random/Multiple Cylinder Misfire) 점등 및 경고등 점멸 시 크랭크축 각속도 판정 원리, 연료 보정값(STFT·LTFT)을 활용한 흡기 누설·연료압·점화 계통 분리 진단 기준을 정리합니다.">
-        <span class="fn-badge">P0300 · 차량 OBD-II</span>
-        <h3><a href="./obd/obd2-p0300-random-multiple-cylinder-misfire-diagnosis.html">엔진경고등 P0300 다기통 임의 실화 코드 원인과 점화코일·인젝터·연료압 판별 기준</a></h3>
-        <p>OBD-II 표준 P0300(Random/Multiple Cylinder Misfire) 점등 및 경고등 점멸 시 크랭크축 각속도 판정 원리, 연료 보정값(STFT·LTFT)을 활용한 흡기 누설·연료압·점화 계통 분리 진단 기준을 정리합니다.</p>
-      </article>
-      <article class="fn-card fn-searchable" data-keywords="APPLIANCE 생활가전 코드 세탁기 IE·4C 급수 지연, 수도꼭지부터 급수밸브 거름망까지 확인하는 법 세탁을 누른 직후 물이 전혀 안 들어오는 경우와 헹굼 때만 멈추는 경우는 확인할 급수 경로가 다릅니다. 수도에서 나오는 물과 드럼에 실제로 남는 물을 구분하면 밸브 교체 전에 원인을 좁힐 수 있습니다.">
-        <span class="fn-badge">APPLIANCE · 생활가전 코드</span>
-        <h3><a href="./appliance/drum-washer-ie-4c-water-supply-timeout-code.html">세탁기 IE·4C 급수 지연, 수도꼭지부터 급수밸브 거름망까지 확인하는 법</a></h3>
-        <p>세탁을 누른 직후 물이 전혀 안 들어오는 경우와 헹굼 때만 멈추는 경우는 확인할 급수 경로가 다릅니다. 수도에서 나오는 물과 드럼에 실제로 남는 물을 구분하면 밸브 교체 전에 원인을 좁힐 수 있습니다.</p>
-      </article>
-      <article class="fn-card fn-searchable" data-keywords="0x000000EF 시스템·OS 오류 블루스크린 CRITICAL_PROCESS_DIED 원인과 안전모드·시스템 이미지·부트 복구 절차 Windows 필수 프로세스가 종료돼 멈추는 CRITICAL_PROCESS_DIED의 원인을 구분하고, 안전모드 진입부터 시스템 이미지와 부팅 파일 복구까지 순서대로 정리합니다.">
-        <span class="fn-badge">0x000000EF · 시스템·OS 오류</span>
-        <h3><a href="./system/windows-bsod-critical-process-died-recovery.html">블루스크린 CRITICAL_PROCESS_DIED 원인과 안전모드·시스템 이미지·부트 복구 절차</a></h3>
-        <p>Windows 필수 프로세스가 종료돼 멈추는 CRITICAL_PROCESS_DIED의 원인을 구분하고, 안전모드 진입부터 시스템 이미지와 부팅 파일 복구까지 순서대로 정리합니다.</p>
-      </article>
-      <article class="fn-card fn-searchable" data-keywords="NETWORK 네트워크·통신 ERR_TOO_MANY_REDIRECTS, 로그인 쿠키와 HTTPS 리디렉션 루프 구별하기 로그인 후에만 되돌아오면 해당 사이트의 세션 범위를 확인합니다. 새 창과 다른 기기에서도 같은 두 주소가 반복되면 주소 통합 규칙과 프록시의 SSL 모드를 순서대로 비교하는 편이 빠릅니다.">
-        <span class="fn-badge">NETWORK · 네트워크·통신</span>
-        <h3><a href="./network/chrome-err-too-many-redirects-cookie-hsts-loop-fix.html">ERR_TOO_MANY_REDIRECTS, 로그인 쿠키와 HTTPS 리디렉션 루프 구별하기</a></h3>
-        <p>로그인 후에만 되돌아오면 해당 사이트의 세션 범위를 확인합니다. 새 창과 다른 기기에서도 같은 두 주소가 반복되면 주소 통합 규칙과 프록시의 SSL 모드를 순서대로 비교하는 편이 빠릅니다.</p>
-      </article>
-      <article class="fn-card fn-searchable" data-keywords="OBD 차량 OBD-II P0401 EGR 유량 부족, 밸브가 움직여도 카본 막힘이 남는 이유 EGR 밸브가 열렸다는 위치 신호와 배기가스가 실제로 흘렀다는 증거는 다릅니다. 정비 내역에서 명령값, 위치값, 공기량 변화를 함께 읽으면 밸브를 바꾼 뒤에도 P0401이 돌아오는 이유를 좁힐 수 있습니다.">
-        <span class="fn-badge">OBD · 차량 OBD-II</span>
-        <h3><a href="./obd/obd2-p0401-egr-flow-insufficient-carbon-clog-diagnosis.html">P0401 EGR 유량 부족, 밸브가 움직여도 카본 막힘이 남는 이유</a></h3>
-        <p>EGR 밸브가 열렸다는 위치 신호와 배기가스가 실제로 흘렀다는 증거는 다릅니다. 정비 내역에서 명령값, 위치값, 공기량 변화를 함께 읽으면 밸브를 바꾼 뒤에도 P0401이 돌아오는 이유를 좁힐 수 있습니다.</p>
-      </article>
-      <article class="fn-card fn-searchable" data-keywords="UE / OE 생활가전 코드 드럼세탁기 UE·OE 에러코드 원인과 배수필터·수평 자가 점검 기준 탈수 진입 단계에서 반복 발생하는 불균형(UE) 및 배수 지연(OE) 코드의 센서 판정 조건, 잔수 제거 순서, 배수펌프 교체 임계치를 정리합니다.">
-        <span class="fn-badge">UE / OE · 생활가전 코드</span>
-        <h3><a href="./appliance/drum-washer-ue-oe-drain-unbalance-code.html">드럼세탁기 UE·OE 에러코드 원인과 배수필터·수평 자가 점검 기준</a></h3>
-        <p>탈수 진입 단계에서 반복 발생하는 불균형(UE) 및 배수 지연(OE) 코드의 센서 판정 조건, 잔수 제거 순서, 배수펌프 교체 임계치를 정리합니다.</p>
-      </article>
-      <article class="fn-card fn-searchable" data-keywords="SYSTEM 시스템·OS 오류 WHEA_UNCORRECTABLE_ERROR 0x124, NVMe·CPU·메모리 오류를 나눠 보는 기준 블루스크린 직후의 전원 종료 기록만으로 고장 부품을 고를 수 없습니다. WHEA가 보고한 오류 원본과 충돌 직전 작업을 연결하고, 기본 설정에서도 같은 경로가 다시 보고되는지 확인합니다.">
-        <span class="fn-badge">SYSTEM · 시스템·OS 오류</span>
-        <h3><a href="./system/windows-bsod-whea-uncorrectable-error-hardware-check.html">WHEA_UNCORRECTABLE_ERROR 0x124, NVMe·CPU·메모리 오류를 나눠 보는 기준</a></h3>
-        <p>블루스크린 직후의 전원 종료 기록만으로 고장 부품을 고를 수 없습니다. WHEA가 보고한 오류 원본과 충돌 직전 작업을 연결하고, 기본 설정에서도 같은 경로가 다시 보고되는지 확인합니다.</p>
-      </article>
-      <article class="fn-card fn-searchable" data-keywords="NETWORK 네트워크·통신 HTTP 502·504 차이와 프록시·원본 서버 장애 구간 찾는 순서 502는 게이트웨이가 다음 서버에서 유효한 응답을 받지 못한 경우, 504는 필요한 응답을 제때 받지 못한 경우입니다. 응답을 만든 지점과 지연이 시작된 지점은 다를 수 있어 요청 한 건의 시간을 맞춰 봐야 합니다.">
-        <span class="fn-badge">NETWORK · 네트워크·통신</span>
-        <h3><a href="./network/http-502-504-bad-gateway-timeout-origin-isolation.html">HTTP 502·504 차이와 프록시·원본 서버 장애 구간 찾는 순서</a></h3>
-        <p>502는 게이트웨이가 다음 서버에서 유효한 응답을 받지 못한 경우, 504는 필요한 응답을 제때 받지 못한 경우입니다. 응답을 만든 지점과 지연이 시작된 지점은 다를 수 있어 요청 한 건의 시간을 맞춰 봐야 합니다.</p>
-      </article>
-      <article class="fn-card fn-searchable" data-keywords="P0420 차량 OBD-II 엔진경고등 P0420 촉매 시스템 효율 저하 코드 원인과 산소센서 판별 기준 가솔린·하이브리드 차량에서 P0420(뱅크1 촉매 효율 임계치 미달) 점등 시 고가의 삼원촉매를 바로 교체하기 전 배기 누설과 전·후단 산소센서 전압 파형으로 진원지를 가리는 절차입니다.">
-        <span class="fn-badge">P0420 · 차량 OBD-II</span>
-        <h3><a href="./obd/obd2-p0420-catalyst-system-efficiency-diagnosis.html">엔진경고등 P0420 촉매 시스템 효율 저하 코드 원인과 산소센서 판별 기준</a></h3>
-        <p>가솔린·하이브리드 차량에서 P0420(뱅크1 촉매 효율 임계치 미달) 점등 시 고가의 삼원촉매를 바로 교체하기 전 배기 누설과 전·후단 산소센서 전압 파형으로 진원지를 가리는 절차입니다.</p>
-      </article>
-      <article class="fn-card fn-searchable" data-keywords="APPLIANCE 생활가전 코드 건조기 dE·tE 구분법과 도어 스위치·온도센서 점검 순서 문을 닫아도 시작되지 않으면 걸쇠와 필터가 닿는 곳을, 건조 중 온도 코드가 뜨면 발생 시점과 공기 통로를 살펴봅니다. 배기식과 히트펌프식의 청소 범위는 서로 다릅니다.">
-        <span class="fn-badge">APPLIANCE · 생활가전 코드</span>
-        <h3><a href="./appliance/dryer-de-te-door-thermistor-sensor-code.html">건조기 dE·tE 구분법과 도어 스위치·온도센서 점검 순서</a></h3>
-        <p>문을 닫아도 시작되지 않으면 걸쇠와 필터가 닿는 곳을, 건조 중 온도 코드가 뜨면 발생 시점과 공기 통로를 살펴봅니다. 배기식과 히트펌프식의 청소 범위는 서로 다릅니다.</p>
-      </article>
-      <article class="fn-card fn-searchable" data-keywords="0x80070005 시스템·OS 오류 Windows 업데이트 0x80070005 접근 거부 오류 원인과 권한·서비스 복구 절차 보안 누적 패치나 기능 업데이트 설치 중 0x80070005(E_ACCESSDENIED) 코드로 롤백될 때 시스템 배포 폴더, 레지스트리 권한, 서드파티 보안 락을 순서대로 해제하는 기준입니다.">
-        <span class="fn-badge">0x80070005 · 시스템·OS 오류</span>
-        <h3><a href="./system/windows-update-0x80070005-access-denied-fix.html">Windows 업데이트 0x80070005 접근 거부 오류 원인과 권한·서비스 복구 절차</a></h3>
-        <p>보안 누적 패치나 기능 업데이트 설치 중 0x80070005(E_ACCESSDENIED) 코드로 롤백될 때 시스템 배포 폴더, 레지스트리 권한, 서드파티 보안 락을 순서대로 해제하는 기준입니다.</p>
-      </article>
-      <article class="fn-card fn-searchable" data-keywords="NETWORK 네트워크·통신 게임기 NAT Type 3·Strict, 이중 공유기와 통신사 NAT 구분하기 다운로드는 빠른데 특정 친구의 방에만 들어가지 못한다면 공유기가 몇 번 주소를 변환하는지 확인합니다. 집 안의 이중 NAT와 통신사의 주소 공유는 같은 설정으로 해결되지 않습니다.">
-        <span class="fn-badge">NETWORK · 네트워크·통신</span>
-        <h3><a href="./network/router-nat-type-3-strict-upnp-double-nat-fix.html">게임기 NAT Type 3·Strict, 이중 공유기와 통신사 NAT 구분하기</a></h3>
-        <p>다운로드는 빠른데 특정 친구의 방에만 들어가지 못한다면 공유기가 몇 번 주소를 변환하는지 확인합니다. 집 안의 이중 NAT와 통신사의 주소 공유는 같은 설정으로 해결되지 않습니다.</p>
-      </article>
-      <article class="fn-card fn-searchable" data-keywords="OBD 차량 OBD-II P0455·P0442 증발가스 누설, 주유구 캡과 퍼지 밸브를 가르는 단서 주유 다음 날 엔진경고등이 들어왔다면 캡을 다시 닫기 전에 연료 냄새와 누출 흔적부터 확인하세요. 냄새가 없고 주행 이상도 없을 때만 캡 외관을 살피고, 누설 검사 기록은 지우지 않습니다.">
-        <span class="fn-badge">OBD · 차량 OBD-II</span>
-        <h3><a href="./obd/obd2-p0455-p0442-evap-emission-leak-gas-cap-diagnosis.html">P0455·P0442 증발가스 누설, 주유구 캡과 퍼지 밸브를 가르는 단서</a></h3>
-        <p>주유 다음 날 엔진경고등이 들어왔다면 캡을 다시 닫기 전에 연료 냄새와 누출 흔적부터 확인하세요. 냄새가 없고 주행 이상도 없을 때만 캡 외관을 살피고, 누설 검사 기록은 지우지 않습니다.</p>
-      </article>
-      <article class="fn-card fn-searchable" data-keywords="APPLIANCE 생활가전 코드 인덕션 E8·U 표시, 용기 미감지와 냉각·전원 이상을 구분하는 법 한 냄비에서만 U가 깜박일 때는 바닥의 자성과 크기를 먼저 확인합니다. E8은 제조사에 따라 전원 연결이나 전자부 통신 이상을 뜻할 수 있어 열이 났다는 이유만으로 IGBT 고장으로 판단하면 안 됩니다.">
-        <span class="fn-badge">APPLIANCE · 생활가전 코드</span>
-        <h3><a href="./appliance/induction-e8-u-pot-detection-igbt-overheat-code.html">인덕션 E8·U 표시, 용기 미감지와 냉각·전원 이상을 구분하는 법</a></h3>
-        <p>한 냄비에서만 U가 깜박일 때는 바닥의 자성과 크기를 먼저 확인합니다. E8은 제조사에 따라 전원 연결이나 전자부 통신 이상을 뜻할 수 있어 열이 났다는 이유만으로 IGBT 고장으로 판단하면 안 됩니다.</p>
-      </article>
-      <article class="fn-card fn-searchable" data-keywords="SYSTEM 시스템·OS 오류 Windows 업데이트 0x80070020, 파일 잠금을 클린 부팅으로 좁히는 방법 업데이트 설치 중 0x80070020이 뜨면 실패한 KB 번호와 시각부터 기록합니다. 재시작 직후 한 번, 시작 프로그램을 제한한 상태에서 한 번 비교하면 어떤 백그라운드 작업이 설치를 방해하는지 가려낼 수 있습니다.">
-        <span class="fn-badge">SYSTEM · 시스템·OS 오류</span>
-        <h3><a href="./system/windows-update-0x80070020-sharing-violation-fix.html">Windows 업데이트 0x80070020, 파일 잠금을 클린 부팅으로 좁히는 방법</a></h3>
-        <p>업데이트 설치 중 0x80070020이 뜨면 실패한 KB 번호와 시각부터 기록합니다. 재시작 직후 한 번, 시작 프로그램을 제한한 상태에서 한 번 비교하면 어떤 백그라운드 작업이 설치를 방해하는지 가려낼 수 있습니다.</p>
-      </article>
-      <article class="fn-card fn-searchable" data-keywords="169.254.x.x / APIPA 네트워크·통신 와이파이 IP 할당 실패 및 169.254.x.x(APIPA) 자체 할당 주소 원인과 공유기 DHCP 복구 절차 무선·유선 네트워크 연결 후 인터넷 없음 상태와 함께 IPv4 주소가 169.254.x.x(RFC 3927 링크 로컬 APIPA)로 잡힐 때 DHCP DORA 핸드셰이크 실패 지점을 단말·스위치·공유기 계층별로 격리하고 복구하는 절차를 정리합니다.">
-        <span class="fn-badge">169.254.x.x / APIPA · 네트워크·통신</span>
-        <h3><a href="./network/wifi-dhcp-ip-assignment-failed-169-254-apipa-fix.html">와이파이 IP 할당 실패 및 169.254.x.x(APIPA) 자체 할당 주소 원인과 공유기 DHCP 복구 절차</a></h3>
-        <p>무선·유선 네트워크 연결 후 인터넷 없음 상태와 함께 IPv4 주소가 169.254.x.x(RFC 3927 링크 로컬 APIPA)로 잡힐 때 DHCP DORA 핸드셰이크 실패 지점을 단말·스위치·공유기 계층별로 격리하고 복구하는 절차를 정리합니다.</p>
-      </article>
-      <article class="fn-card fn-searchable" data-keywords="OBD 차량 OBD-II P0562 시스템 저전압, 배터리·알터네이터·접지 전압강하 구분법 배터리를 교환했는데도 저전압 코드가 돌아온다면 어느 제어기가 언제 낮은 전압을 읽었는지부터 확인합니다. 시동 전과 시동 순간, 전기 부하가 걸린 뒤의 기록을 나누면 교환할 부품을 잘못 고르는 일을 줄일 수 있습니다.">
-        <span class="fn-badge">OBD · 차량 OBD-II</span>
-        <h3><a href="./obd/obd2-p0562-system-voltage-low-alternator-battery-test.html">P0562 시스템 저전압, 배터리·알터네이터·접지 전압강하 구분법</a></h3>
-        <p>배터리를 교환했는데도 저전압 코드가 돌아온다면 어느 제어기가 언제 낮은 전압을 읽었는지부터 확인합니다. 시동 전과 시동 순간, 전기 부하가 걸린 뒤의 기록을 나누면 교환할 부품을 잘못 고르는 일을 줄일 수 있습니다.</p>
-      </article>
-      <article class="fn-card fn-searchable" data-keywords="APPLIANCE 생활가전 코드 냉장고 Er FF·CF, 냉동실 성에와 기계실 냉각팬을 가르는 단서 냉동실 뒤판에서 얼음 긁는 소리가 났다면 FF 계통을, 냉장고 바깥쪽 방열이 원활하지 않다면 CF 계통을 살핍니다. 해동을 결정하기 전에 음식부터 옮기고 오류가 뜬 위치를 기록하세요.">
-        <span class="fn-badge">APPLIANCE · 생활가전 코드</span>
-        <h3><a href="./appliance/refrigerator-er-ff-cf-fan-motor-frost-code.html">냉장고 Er FF·CF, 냉동실 성에와 기계실 냉각팬을 가르는 단서</a></h3>
-        <p>냉동실 뒤판에서 얼음 긁는 소리가 났다면 FF 계통을, 냉장고 바깥쪽 방열이 원활하지 않다면 CF 계통을 살핍니다. 해동을 결정하기 전에 음식부터 옮기고 오류가 뜬 위치를 기록하세요.</p>
-      </article>
-      <article class="fn-card fn-searchable" data-keywords="0x800f0922 시스템·OS 오류 Windows 업데이트 0x800f0922 설치 실패 원인과 EFI 시스템 예약 파티션 용량·.NET 서비스 복구 Windows 누적 보안 패치 및 기능 업데이트가 95~99% 구간에서 0x800f0922(CBS_E_INSTALLERS_FAILED) 코드로 롤백될 때 EFI 시스템 파티션 여유 공간 확보, App Readiness 서비스 활성화, .NET 구성 요소 복구 순서를 정리합니다.">
-        <span class="fn-badge">0x800f0922 · 시스템·OS 오류</span>
-        <h3><a href="./system/windows-update-0x800f0922-efi-partition-servicing-fix.html">Windows 업데이트 0x800f0922 설치 실패 원인과 EFI 시스템 예약 파티션 용량·.NET 서비스 복구</a></h3>
-        <p>Windows 누적 보안 패치 및 기능 업데이트가 95~99% 구간에서 0x800f0922(CBS_E_INSTALLERS_FAILED) 코드로 롤백될 때 EFI 시스템 파티션 여유 공간 확보, App Readiness 서비스 활성화, .NET 구성 요소 복구 순서를 정리합니다.</p>
-      </article>
-    </section>
-  </div>
-</main>
-<footer class="fn-footer">
-  <div class="fn-wrap fn-footer-inner">
-    <div class="fn-footer-meta">
-      <strong>FaultNotes (faultnotes.com)</strong>
-      <p>가전·운영체제·네트워크·차량 표준 에러코드의 발생 메커니즘과 안전한 자가 점검 절차를 기록하는 기술 레퍼런스 노트입니다. 본 사이트의 문서는 제조사 공식 서비스 매뉴얼을 보조하는 참고 자료이며, 고전압·가스·주행 안전 관련 수리는 반드시 공인 자격을 갖춘 전문 정비소를 통해 진행하시기 바랍니다.</p>
-    </div>
-    <div class="fn-footer-links">
-      <a href="./about.html">사이트 소개·편집원칙</a>
-      <a href="./privacy.html">개인정보처리방침</a>
-      <a href="./terms.html">이용약관</a>
-      <a href="./contact.html">문의·오류제보</a>
-      <a href="./sitemap.html">전체 문서 목차</a>
-      <a href="./rss.xml">RSS</a>
-      <a href="./sitemap.xml">Sitemap</a>
-    </div>
-    <p class="fn-copy">© 2026–2027 FaultNotes. Contact: <a href="mailto:qordltkr124@gmail.com">qordltkr124@gmail.com</a></p>
-  </div>
-</footer>
-<script>
-document.getElementById('fnFilter').addEventListener('input', function(e) {
-  var q = e.target.value.trim().toLowerCase();
-  var items = document.querySelectorAll('.fn-searchable');
-  items.forEach(function(el) {
-    var kw = (el.getAttribute('data-keywords') || '').toLowerCase();
-    el.style.display = (!q || kw.indexOf(q) !== -1) ? '' : 'none';
-  });
-});
+<a class="fn-skip" href="#content">본문으로 이동</a>
+<header class="fn-header"><div class="fn-wrap fn-header-inner">
+	<a class="fn-brand" href="/"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 34 34"><rect width="34" height="34" rx="9" fill="#10253a"/><path d="M5 18h6l3-9 5 16 4-11 2 4h4" stroke="#47e4c6" stroke-width="2.4" stroke-linejoin="round" fill="none"/></svg>FaultNotes</a>
+	<nav class="fn-nav" aria-label="주 메뉴"><a href="/appliance/">생활가전 코드</a>
+<a href="/system/">시스템·OS 오류</a>
+<a href="/network/">네트워크·통신</a>
+<a href="/obd/">차량 OBD-II</a>
+<a href="/sitemap.html">전체 목차</a>
+<a href="/about.html">소개</a>
+<a href="/contact.html">문의</a></nav>
+</div></header>
+<main id="content"><section class="fn-hero"><div class="fn-wrap fn-hero-inner"><div>
+	<div class="fn-label">FaultNotes / Field guide</div>
+	<h1>에러코드 진단 노트</h1><p>표시창에 뜬 코드나 증상을 입력하세요. 원인과 안전하게 확인할 수 있는 범위를 알려드립니다.</p>
+	<div class="fn-query"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6"/></svg><input id="fnFilter" type="search" aria-label="에러코드 진단 노트 코드 및 증상 검색" placeholder="코드 또는 증상 검색" autocomplete="off"></div>
+	<nav class="fn-pills" aria-label="자주 찾는 코드"><a href="/appliance/drum-washer-ue-oe-drain-unbalance-code.html">UE/OE</a>
+<a href="/appliance/aircon-ch05-e1-indoor-outdoor-comm-error.html">CH05</a>
+<a href="/appliance/boiler-01-e01-ignition-failure-gas-valve-check.html">01/E01</a>
+<a href="/system/windows-update-0x80070005-access-denied-fix.html">0x80070005</a>
+<a href="/system/windows-bsod-whea-uncorrectable-error-hardware-check.html">WHEA 0x124</a>
+<a href="/network/chrome-dns-probe-finished-nxdomain-fix.html">NXDOMAIN</a>
+<a href="/obd/obd2-p0420-catalyst-system-efficiency-diagnosis.html">P0420</a>
+<a href="/obd/obd2-p0300-random-multiple-cylinder-misfire-diagnosis.html">P0300</a></nav></div><svg class="fn-scope" aria-hidden="true" viewBox="0 0 370 230">
+	<defs><pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" stroke="#346071" stroke-width=".9" fill="none"/></pattern></defs>
+	<rect x="2" y="2" width="366" height="226" rx="16" fill="#0c2535" stroke="#467480"/>
+	<g font-family="monospace" font-size="10" letter-spacing="1.4" fill="#a7c9cd"><text x="20" y="25">FAULTNOTES  /  TRACE 01</text><text x="290" y="25" fill="#71f5d9">SIGNAL</text><text x="20" y="212">CH 1</text><text x="285" y="212">2 ms/div</text></g>
+	<rect x="16" y="38" width="338" height="150" fill="url(#grid)"/>
+	<path d="M16 113H354M185 38V188" stroke="#57808e" stroke-dasharray="3 4"/>
+	<path d="M16 145H76V82H122V145H218V82H264V145H354" fill="none" stroke="#ffc880" stroke-width="1.4" stroke-dasharray="5 4"/>
+	<path d="M16 113H52L68 109 76 124 86 52 99 170 112 99 121 120 134 113H194L210 109 218 124 228 52 241 170 254 99 263 120 276 113H354" stroke="#48efc5" fill="none" stroke-width="2.8" stroke-linejoin="round"/>
+	<circle cx="228" cy="52" r="10" stroke="#48efc5" fill="none"/><circle cx="228" cy="52" r="4" fill="#48efc5"/></svg></div></section>
+	<div class="fn-wrap"><div class="fn-tools" hidden><span role="status" aria-live="polite"></span><button type="button">검색 초기화</button></div><section class="fn-domain" data-cat="appliance"><div class="fn-title-row"><div class="fn-icon"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 2h16v20H4zM4 7h16M7 4.5h1m3 0h1M16.5 14a4.5 4.5 0 1 1-9 0 4.5 4.5 0 1 1 9 0"/></svg></div>
+		<div><h2>생활가전 코드</h2><p>급수·배수부터 냉각과 점화까지, 제품이 멈춘 단계와 표시 코드를 대조하세요.</p></div><a class="fn-more" href="/appliance/" aria-label="생활가전 코드 전체보기">전체보기 →</a></div>
+		<div class="fn-grid"><article class="fn-card fn-searchable" data-keywords="실내외기 통신 에어컨 냉방 안됨 통신 불량 에어컨 CH05·E1 실내외기 통신 에러코드 원인과 전원선·인버터 기판 점검 기준 appliance aircon-ch05-e1-indoor-outdoor-comm-error"><a href="/appliance/aircon-ch05-e1-indoor-outdoor-comm-error.html">
+		<div class="fn-card-top"><span class="fn-badge">CH05 / E1</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></div><h3>실내기는 켜지는데 실외기가 멈췄다면</h3><p>CH05와 E1은 같은 뜻인가요?</p>
+	</a></article><article class="fn-card fn-searchable" data-keywords="점화·화염 감지 가스보일러 불꽃 난방 온수 안나옴 가스보일러 01·E01 점화 실패 에러코드 원인과 가스 중간밸브·급배기통 결빙 점검 기준 appliance boiler-01-e01-ignition-failure-gas-valve-check"><a href="/appliance/boiler-01-e01-ignition-failure-gas-valve-check.html">
+		<div class="fn-card-top"><span class="fn-badge">01 / E01</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></div><h3>온수와 난방이 멈춘 보일러의 점화 확인 순서</h3><p>온수만 안 나와도 점화 문제인가요?</p>
+	</a></article><article class="fn-card fn-searchable" data-keywords="누수 감지·가열 식기세척기 누수 히터 물샘 식기세척기 LE·HE 누수·히터 에러코드 원인과 하부 플로트 센서·급수 밸브 점검 appliance dishwasher-le-he-leak-heater-error-code"><a href="/appliance/dishwasher-le-he-leak-heater-error-code.html">
+		<div class="fn-card-top"><span class="fn-badge">LE / HE</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></div><h3>식기세척기 바닥의 물과 가열 오류 구분하기</h3><p>바닥이 말랐는데도 누수 표시가 뜨나요?</p>
+	</a></article><article class="fn-card fn-searchable" data-keywords="급수 밸브·수위 세탁기 급수 안됨 결빙 4E 세탁기 IE·4C 급수 지연, 수도꼭지부터 급수밸브 거름망까지 확인하는 법 appliance drum-washer-ie-4c-water-supply-timeout-code"><a href="/appliance/drum-washer-ie-4c-water-supply-timeout-code.html">
+		<div class="fn-card-top"><span class="fn-badge">IE / 4C</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></div><h3>세탁기 급수가 느릴 때 수도와 거름망 구분하기</h3><p>헹굼에서만 멈추는 이유는요?</p>
+	</a></article><article class="fn-card fn-searchable" data-keywords="배수·탈수 균형 세탁기 물 안빠짐 배수 탈수 불균형 5C 드럼세탁기 UE·OE 에러코드 원인과 배수필터·수평 자가 점검 기준 appliance drum-washer-ue-oe-drain-unbalance-code"><a href="/appliance/drum-washer-ue-oe-drain-unbalance-code.html">
+		<div class="fn-card-top"><span class="fn-badge">UE / OE</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></div><h3>세탁기 탈수가 멈출 때 잔수와 쏠림 구분하기</h3><p>OE 다음에 UE가 나오면 무엇부터 보나요?</p>
+	</a></article><article class="fn-card fn-searchable" data-keywords="도어·서미스터 건조기 열교환기 안 마름 도어 건조기 dE·tE 구분법과 도어 스위치·온도센서 점검 순서 appliance dryer-de-te-door-thermistor-sensor-code"><a href="/appliance/dryer-de-te-door-thermistor-sensor-code.html">
+		<div class="fn-card-top"><span class="fn-badge">dE / tE</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></div><h3>건조기 문 잠김과 온도센서 오류 구분하기</h3><p>닫히는 소리가 났는데 왜 dE가 뜨나요?</p>
+	</a></article><article class="fn-card fn-searchable" data-keywords="용기 감지·전력부 인덕션 냄비 인식 안됨 열 팬 IGBT 인덕션 E8·U 표시, 용기 미감지와 냉각·전원 이상을 구분하는 법 appliance induction-e8-u-pot-detection-igbt-overheat-code"><a href="/appliance/induction-e8-u-pot-detection-igbt-overheat-code.html">
+		<div class="fn-card-top"><span class="fn-badge">E8 / U</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></div><h3>인덕션이 냄비를 인식하지 못할 때</h3><p>자석이 붙으면 어떤 냄비든 되나요?</p>
+	</a></article><article class="fn-card fn-searchable" data-keywords="냉기 순환·방열 냉장고 얼음 결빙 소음 팬모터 냉장고 Er FF·CF, 냉동실 성에와 기계실 냉각팬을 가르는 단서 appliance refrigerator-er-ff-cf-fan-motor-frost-code"><a href="/appliance/refrigerator-er-ff-cf-fan-motor-frost-code.html">
+		<div class="fn-card-top"><span class="fn-badge">Er FF / CF</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></div><h3>냉장고 팬 소음과 냉동실 성에 확인하기</h3><p>문을 열 때 소리가 사라지면 고장인가요?</p>
+	</a></article></div></section><section class="fn-domain" data-cat="system"><div class="fn-title-row"><div class="fn-icon"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 4h20v14H2zM9 21h6m-3-3v3M6 8l3 3-3 3m6 0h4"/></svg></div>
+		<div><h2>시스템·OS 오류</h2><p>Windows와 macOS에서 설치, 부팅, 파일 접근 중 남긴 단서를 읽습니다.</p></div><a class="fn-more" href="/system/" aria-label="시스템·OS 오류 전체보기">전체보기 →</a></div>
+		<div class="fn-grid"><article class="fn-card fn-searchable" data-keywords="macOS 볼륨 마운트 DiskManagement APFS fsck 마운트 실패 macOS 외장디스크 마운트 오류 49244 원인과 fsck_apfs 백그라운드 검사 대기·해제 절차 system macos-external-disk-error-49244-fsck-fix"><a href="/system/macos-external-disk-error-49244-fsck-fix.html">
+		<div class="fn-card-top"><span class="fn-badge">49244</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></div><h3>외장 디스크가 회색으로 보이고 열리지 않을 때</h3><p>마운트 실패는 파일이 사라졌다는 뜻인가요?</p>
+	</a></article><article class="fn-card fn-searchable" data-keywords="Gatekeeper·앱 서명 macOS 앱 손상 com.apple.quarantine xattr macOS ‘앱이 손상되었습니다’ 경고, 격리 속성과 코드 서명을 읽는 법 system macos-gatekeeper-app-damaged-quarantine-xattr-fix"><a href="/system/macos-gatekeeper-app-damaged-quarantine-xattr-fix.html">
+		<div class="fn-card-top"><span class="fn-badge">Quarantine</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></div><h3>앱 손상 경고와 서명을 구분하는 방법</h3><p>격리 속성이 있으면 악성 파일인가요?</p>
+	</a></article><article class="fn-card fn-searchable" data-keywords="Windows 실행 파일 0xc000007b VC++ Visual C++ 런타임 실행 오류 응용 프로그램 0xc000007b 실행 오류, DLL 비트 수와 VC++ 런타임 복구 system windows-app-0xc000007b-vc-redist-bitness-mismatch"><a href="/system/windows-app-0xc000007b-vc-redist-bitness-mismatch.html">
+		<div class="fn-card-top"><span class="fn-badge">0xc000007b</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></div><h3>프로그램이 켜지지 않을 때 DLL 비트 수 확인</h3><p>64비트 PC에 x86도 필요한가요?</p>
+	</a></article><article class="fn-card fn-searchable" data-keywords="Windows 핵심 프로세스 CRITICAL_PROCESS_DIED 블루스크린 부팅 루프 블루스크린 CRITICAL_PROCESS_DIED 원인과 안전모드·시스템 이미지·부트 복구 절차 system windows-bsod-critical-process-died-recovery"><a href="/system/windows-bsod-critical-process-died-recovery.html">
+		<div class="fn-card-top"><span class="fn-badge">0x000000EF</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></div><h3>필수 프로세스 종료로 부팅이 반복될 때</h3><p>0xEF가 뜨면 포맷해야 하나요?</p>
+	</a></article><article class="fn-card fn-searchable" data-keywords="WHEA·PCI Express WHEA_UNCORRECTABLE_ERROR 0x00000124 NVMe CPU 메모리 WHEA_UNCORRECTABLE_ERROR 0x124, NVMe·CPU·메모리 오류를 나눠 보는 기준 system windows-bsod-whea-uncorrectable-error-hardware-check"><a href="/system/windows-bsod-whea-uncorrectable-error-hardware-check.html">
+		<div class="fn-card-top"><span class="fn-badge">WHEA 0x124</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></div><h3>하드웨어 오류가 반복될 때 장치 경로 찾기</h3><p>Kernel-Power 41이 원인인가요?</p>
+	</a></article><article class="fn-card fn-searchable" data-keywords="Windows 업데이트 권한 Windows Update 권한 액세스 거부 Windows 업데이트 0x80070005 접근 거부 오류 원인과 권한·서비스 복구 절차 system windows-update-0x80070005-access-denied-fix"><a href="/system/windows-update-0x80070005-access-denied-fix.html">
+		<div class="fn-card-top"><span class="fn-badge">0x80070005</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></div><h3>업데이트 접근 거부, 권한과 정책 구분하기</h3><p>관리자 계정에서도 거부될 수 있나요?</p>
+	</a></article><article class="fn-card fn-searchable" data-keywords="파일 잠금·시작 앱 Windows Update sharing violation 클린 부팅 Windows 업데이트 0x80070020, 파일 잠금을 클린 부팅으로 좁히는 방법 system windows-update-0x80070020-sharing-violation-fix"><a href="/system/windows-update-0x80070020-sharing-violation-fix.html">
+		<div class="fn-card-top"><span class="fn-badge">0x80070020</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></div><h3>다른 프로그램이 업데이트 파일을 사용 중일 때</h3><p>공유 폴더를 쓰지 않아도 생기나요?</p>
+	</a></article><article class="fn-card fn-searchable" data-keywords="Windows 구성 요소·부팅 EFI 파티션 .NET CBS 업데이트 롤백 Windows 업데이트 0x800f0922 설치 실패 원인과 EFI 시스템 예약 파티션 용량·.NET 서비스 복구 system windows-update-0x800f0922-efi-partition-servicing-fix"><a href="/system/windows-update-0x800f0922-efi-partition-servicing-fix.html">
+		<div class="fn-card-top"><span class="fn-badge">0x800f0922</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></div><h3>업데이트 롤백 때 EFI와 설치 로그 구분하기</h3><p>무조건 EFI 공간이 부족한 건가요?</p>
+	</a></article></div></section><section class="fn-domain" data-cat="network"><div class="fn-title-row"><div class="fn-icon"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 2h6v6H9zM2 16h6v6H2zm14 0h6v6h-6zM12 8v4m-7 4v-4h14v4"/></svg></div>
+		<div><h2>네트워크·통신</h2><p>기기와 공유기, DNS, 원본 서버 중 어디에서 연결이 끊겼는지 좁혀 보세요.</p></div><a class="fn-more" href="/network/" aria-label="네트워크·통신 전체보기">전체보기 →</a></div>
+		<div class="fn-grid"><article class="fn-card fn-searchable" data-keywords="DNS 이름 해석 DNS_PROBE_FINISHED_NXDOMAIN 주소를 찾을 수 없음 DNS_PROBE_FINISHED_NXDOMAIN 오류 원인과 공유기·OS DNS 캐시 초기화 절차 network chrome-dns-probe-finished-nxdomain-fix"><a href="/network/chrome-dns-probe-finished-nxdomain-fix.html">
+		<div class="fn-card-top"><span class="fn-badge">NXDOMAIN</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></div><h3>도메인 이름을 찾지 못할 때 DNS 비교하기</h3><p>공용 DNS로 바꾸면 항상 해결되나요?</p>
+	</a></article><article class="fn-card fn-searchable" data-keywords="연결 수립·MTU ERR_CONNECTION_TIMED_OUT 연결 지연 접속 불가 Chrome ERR_CONNECTION_TIMED_OUT, 방화벽과 공유기 MTU를 구분하는 비교법 network chrome-err-connection-timed-out-mtu-firewall-fix"><a href="/network/chrome-err-connection-timed-out-mtu-firewall-fix.html">
+		<div class="fn-card-top"><span class="fn-badge">TIMED_OUT</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></div><h3>연결 시간 초과가 회선에 따라 다를 때</h3><p>시간 초과와 504는 같나요?</p>
+	</a></article><article class="fn-card fn-searchable" data-keywords="TLS 연결 보안 연결 SSL 인증서 오류 ERR_SSL_PROTOCOL_ERROR 원인과 시스템 시각·TLS 버전·QUIC 프로토콜 충돌 초기화 network chrome-err-ssl-protocol-error-tls-time-fix"><a href="/network/chrome-err-ssl-protocol-error-tls-time-fix.html">
+		<div class="fn-card-top"><span class="fn-badge">ERR_SSL_PROTOCOL_ERROR</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></div><h3>HTTPS 접속 오류, 시스템 시각과 TLS 확인</h3><p>시간을 맞춰도 같은 오류가 나면요?</p>
+	</a></article><article class="fn-card fn-searchable" data-keywords="쿠키·HTTPS 전환 ERR_TOO_MANY_REDIRECTS 무한 반복 리디렉션 ERR_TOO_MANY_REDIRECTS, 로그인 쿠키와 HTTPS 리디렉션 루프 구별하기 network chrome-err-too-many-redirects-cookie-hsts-loop-fix"><a href="/network/chrome-err-too-many-redirects-cookie-hsts-loop-fix.html">
+		<div class="fn-card-top"><span class="fn-badge">REDIRECTS</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></div><h3>로그인 후 같은 화면으로 돌아올 때</h3><p>한 사이트만 반복되면 모든 쿠키를 지워야 하나요?</p>
+	</a></article><article class="fn-card fn-searchable" data-keywords="프록시·원본 서버 Bad Gateway Gateway Timeout 서버 장애 HTTP 502·504 차이와 프록시·원본 서버 장애 구간 찾는 순서 network http-502-504-bad-gateway-timeout-origin-isolation"><a href="/network/http-502-504-bad-gateway-timeout-origin-isolation.html">
+		<div class="fn-card-top"><span class="fn-badge">HTTP 502 / 504</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></div><h3>게이트웨이 오류가 시작된 구간 찾기</h3><p>502는 원본 서버가 꺼진 뜻인가요?</p>
+	</a></article><article class="fn-card fn-searchable" data-keywords="공유기·포트 매핑 Strict UPnP 게임기 음성 채팅 게임기 NAT Type 3·Strict, 이중 공유기와 통신사 NAT 구분하기 network router-nat-type-3-strict-upnp-double-nat-fix"><a href="/network/router-nat-type-3-strict-upnp-double-nat-fix.html">
+		<div class="fn-card-top"><span class="fn-badge">NAT Type 3</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></div><h3>게임 파티 접속이 안 될 때 이중 NAT 확인</h3><p>와이파이가 두 개면 이중 NAT인가요?</p>
+	</a></article><article class="fn-card fn-searchable" data-keywords="DHCP 주소 임대 APIPA 인터넷 없음 IP 할당 실패 와이파이 IP 할당 실패 및 169.254.x.x(APIPA) 자체 할당 주소 원인과 공유기 DHCP 복구 절차 network wifi-dhcp-ip-assignment-failed-169-254-apipa-fix"><a href="/network/wifi-dhcp-ip-assignment-failed-169-254-apipa-fix.html">
+		<div class="fn-card-top"><span class="fn-badge">169.254.x.x</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></div><h3>와이파이는 연결됐지만 IP를 못 받을 때</h3><p>169.254로 시작하면 인터넷 고장인가요?</p>
+	</a></article></div></section><section class="fn-domain" data-cat="obd"><div class="fn-title-row"><div class="fn-icon"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 18v-7l3-6h14l3 6v7H2zM2 11h20M5 18v2m14-2v2M5 14h3m8 0h3"/></svg></div>
+		<div><h2>차량 OBD-II</h2><p>경고등이 켜진 운전 조건과 센서 기록을 함께 읽고 정비가 필요한 시점을 구분합니다.</p></div><a class="fn-more" href="/obd/" aria-label="차량 OBD-II 전체보기">전체보기 →</a></div>
+		<div class="fn-grid"><article class="fn-card fn-searchable" data-keywords="냉각수·서모스탯 ECT 냉각수 온도 조절 미달 열림 고착 P0128 냉각수 온도 미달, 서모스탯 열림 고착과 센서 오차 구별법 obd obd2-p0128-coolant-thermostat-temperature-below-regulating"><a href="/obd/obd2-p0128-coolant-thermostat-temperature-below-regulating.html">
+		<div class="fn-card-top"><span class="fn-badge">P0128</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></div><h3>예열이 느릴 때 서모스탯과 센서 구분하기</h3><p>히터가 미지근하면 서모스탯 고장인가요?</p>
+	</a></article><article class="fn-card fn-searchable" data-keywords="흡기·연료 보정 뱅크1 도둑공기 MAF 공회전 떨림 엔진경고등 P0171 뱅크1 희박 연소 코드 원인과 흡기 도둑공기·MAF 센서·연료압 진단 기준 obd obd2-p0171-system-too-lean-bank1-diagnosis"><a href="/obd/obd2-p0171-system-too-lean-bank1-diagnosis.html">
+		<div class="fn-card-top"><span class="fn-badge">P0171</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></div><h3>희박 연소가 나타나는 운전 조건 찾기</h3><p>양의 연료 보정값은 무슨 뜻인가요?</p>
+	</a></article><article class="fn-card fn-searchable" data-keywords="점화·연료·압축 다기통 임의 실화 엔진 떨림 인젝터 엔진경고등 P0300 다기통 임의 실화 코드 원인과 점화코일·인젝터·연료압 판별 기준 obd obd2-p0300-random-multiple-cylinder-misfire-diagnosis"><a href="/obd/obd2-p0300-random-multiple-cylinder-misfire-diagnosis.html">
+		<div class="fn-card-top"><span class="fn-badge">P0300</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></div><h3>여러 실린더에서 실화가 생길 때 기록할 증상</h3><p>P0300이면 모든 점화코일 문제인가요?</p>
+	</a></article><article class="fn-card fn-searchable" data-keywords="배기가스 재순환 카본 퇴적 EGR 유량 부족 P0401 EGR 유량 부족, 밸브가 움직여도 카본 막힘이 남는 이유 obd obd2-p0401-egr-flow-insufficient-carbon-clog-diagnosis"><a href="/obd/obd2-p0401-egr-flow-insufficient-carbon-clog-diagnosis.html">
+		<div class="fn-card-top"><span class="fn-badge">P0401</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></div><h3>EGR 밸브가 열려도 유량이 부족한 이유</h3><p>개도율이 맞으면 EGR은 정상인가요?</p>
+	</a></article><article class="fn-card fn-searchable" data-keywords="촉매·배기 센서 삼원촉매 효율 저하 뱅크1 엔진경고등 P0420 촉매 시스템 효율 저하 코드 원인과 산소센서 판별 기준 obd obd2-p0420-catalyst-system-efficiency-diagnosis"><a href="/obd/obd2-p0420-catalyst-system-efficiency-diagnosis.html">
+		<div class="fn-card-top"><span class="fn-badge">P0420</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></div><h3>촉매 교체 전 확인할 실화와 산소센서 기록</h3><p>코드만으로 촉매 수명을 알 수 있나요?</p>
+	</a></article><article class="fn-card fn-searchable" data-keywords="EVAP 증기 회로 퍼지 밸브 연료 냄새 주유캡 P0455·P0442 증발가스 누설, 주유구 캡과 퍼지 밸브를 가르는 단서 obd obd2-p0455-p0442-evap-emission-leak-gas-cap-diagnosis"><a href="/obd/obd2-p0455-p0442-evap-emission-leak-gas-cap-diagnosis.html">
+		<div class="fn-card-top"><span class="fn-badge">P0455 / P0442</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></div><h3>주유 후 경고등, 캡과 증발가스 누설 구분</h3><p>작은 누설이면 운전해도 되나요?</p>
+	</a></article><article class="fn-card fn-searchable" data-keywords="저전압 전원·충전 알터네이터 발전기 시동 방전 접지 P0562 시스템 저전압, 배터리·알터네이터·접지 전압강하 구분법 obd obd2-p0562-system-voltage-low-alternator-battery-test"><a href="/obd/obd2-p0562-system-voltage-low-alternator-battery-test.html">
+		<div class="fn-card-top"><span class="fn-badge">P0562</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></div><h3>시동 순간과 주행 중 저전압 구분하기</h3><p>배터리를 바꿨는데도 저전압이 뜹니다.</p>
+	</a></article></div></section><aside class="fn-banner"><div><h2>코드 해석과 수리 판단을 구분합니다</h2><p>가전은 모델별 공식 서비스 매뉴얼을, 통신과 차량은 IETF RFC와 SAE J1979를 기준으로 삼습니다. 사용자가 확인할 수 있는 범위와 전문가에게 맡길 작업을 나눠 적습니다.</p></div><a href="/about.html">편집·검수 원칙 →</a></aside></div></main><script>
+(() => {
+	const field = document.getElementById("fnFilter");
+	const panel = document.querySelector(".fn-tools");
+	const format = text => text.normalize("NFKC").toLowerCase().replace(/[^a-z0-9가-힣]/g, "");
+	const groups = Array.from(document.querySelectorAll(".fn-domain"));
+	const entries = Array.from(document.querySelectorAll(".fn-searchable"), el => [el, format(el.dataset.keywords + " " + el.textContent)]);
+	function search() {
+		const keys = field.value.trim().split(/\s+/).map(format).filter(Boolean);
+		let count = 0;
+		for (const [card, key] of entries) {
+			card.hidden = !keys.every(term => key.includes(term));
+			if (!card.hidden) count++;
+		}
+		for (const group of groups) group.hidden = !group.querySelector(".fn-searchable:not([hidden])");
+		panel.hidden = keys.length === 0;
+		panel.querySelector("span").textContent = count ? "검색 결과 " + count + "건" : "검색 결과 0건 · 코드 일부나 제품명으로 다시 찾아보세요.";
+	}
+	field.addEventListener("input", search);
+	panel.querySelector("button").addEventListener("click", () => {field.value = ""; search(); field.focus();});
+	search();
+})();
 </script>
+<footer class="fn-footer"><div class="fn-wrap">
+	<div class="fn-footer-meta"><strong>FaultNotes</strong><p>기기에 나타난 신호를 읽는 독립 기술 진단 노트입니다. 모델별 점검은 제조사 설명서를 우선하고, 분해와 수리는 전문 서비스에 맡기세요.</p></div>
+	<nav class="fn-footer-links" aria-label="사이트 안내"><a href="/sitemap.html">전체 목차</a>
+<a href="/about.html">소개</a>
+<a href="/contact.html">문의</a>
+<a href="/privacy.html">개인정보처리방침</a>
+<a href="/terms.html">이용약관</a>
+<a href="/rss.xml">RSS</a>
+<a href="/sitemap.xml">XML 사이트맵</a></nav>
+	<p class="fn-copy">© FaultNotes · 편집 문의 <a href="mailto:emfls24777@daum.net">emfls24777@daum.net</a></p>
+</div></footer>
 </body>
 </html>

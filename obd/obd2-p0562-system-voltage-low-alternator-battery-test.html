@@ -39,24 +39,32 @@
   </script>
 </head>
 <body>
-<header class="fn-header">
-	<div class="fn-wrap fn-header-inner">
-		<a href="../index.html" class="fn-brand"><span class="fn-logo">FN</span><span>FaultNotes</span></a>
-		<nav class="fn-nav" aria-label="주요 카테고리">
-			<a href="../appliance/index.html">생활가전 코드</a><a href="../system/index.html">시스템·OS 오류</a><a href="../network/index.html">네트워크·통신</a><a href="../obd/index.html">차량 OBD-II</a>
-			<a href="../about.html">소개</a>
-		</nav>
+<a class="fn-skip" href="#content">본문으로 이동</a>
+<header class="fn-header"><div class="fn-wrap fn-header-inner">
+	<a class="fn-brand" href="/"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 34 34"><rect width="34" height="34" rx="9" fill="#10253a"/><path d="M5 18h6l3-9 5 16 4-11 2 4h4" stroke="#47e4c6" stroke-width="2.4" stroke-linejoin="round" fill="none"/></svg>FaultNotes</a>
+	<nav class="fn-nav" aria-label="주 메뉴"><a href="/appliance/">생활가전 코드</a>
+<a href="/system/">시스템·OS 오류</a>
+<a href="/network/">네트워크·통신</a>
+<a href="/obd/">차량 OBD-II</a>
+<a href="/sitemap.html">전체 목차</a>
+<a href="/about.html">소개</a>
+<a href="/contact.html">문의</a></nav>
+</div></header>
+<main class="fn-main" id="content" data-fn-build="101">
+<div class="fn-wrap" data-cat="obd">
+<article class="fn-article" id="note">
+	<div class="fn-intro">
+		<div class="fn-breadcrumb"><a href="/">홈</a> / <a href="/obd/">차량 OBD-II</a></div>
+		<span class="fn-badge">P0562</span><h1>P0562 시스템 저전압, 배터리·알터네이터·접지 전압강하 구분법</h1><div class="fn-meta"><span>최초 작성 <time datetime="2026-12-31">2026-12-31</time></span><span>최종 검수 <time datetime="2026-12-31">2026-12-31</time></span></div>
+		<div class="fn-lead">배터리를 교환했는데도 저전압 코드가 돌아온다면 어느 제어기가 언제 낮은 전압을 읽었는지부터 확인합니다. 시동 전과 시동 순간, 전기 부하가 걸린 뒤의 기록을 나누면 교환할 부품을 잘못 고르는 일을 줄일 수 있습니다.</div>
 	</div>
-</header>
-<main class="fn-main">
-	<div class="fn-wrap">
-		<article class="fn-article" id="note" style="overflow-wrap:anywhere">
-<div class="fn-breadcrumb"><a href="../index.html">홈</a> / <a href="./index.html">차량 OBD-II</a></div>
-<span class="fn-badge" style="overflow-wrap:anywhere;max-width:100%">P0562</span>
-<h1>P0562 시스템 저전압, 배터리·알터네이터·접지 전압강하 구분법</h1>
-<div class="fn-meta">작성일 <time datetime="2026-12-31">2026-12-31</time> · 차량 OBD-II · 진단 노트</div>
-<div class="fn-lead">배터리를 교환했는데도 저전압 코드가 돌아온다면 어느 제어기가 언제 낮은 전압을 읽었는지부터 확인합니다. 시동 전과 시동 순간, 전기 부하가 걸린 뒤의 기록을 나누면 교환할 부품을 잘못 고르는 일을 줄일 수 있습니다.</div>
-<figure class="fn-diagram" aria-label="진단 순서" tabindex="0"><svg viewBox="0 0 760 110" role="img" aria-label="경고와 안전 확인 → 발생 시점 분류 → 충전 목표 대조 → 배선 손실 비교" xmlns="http://www.w3.org/2000/svg"><g transform="translate(6 18)">
+	<aside class="fn-rail"><div class="fn-pin">
+		<details class="fn-panel fn-toc" open><summary>문서 목차</summary><ol><li><a href="#step-1">증상별 첫 조치</a></li><li><a href="#step-2">배터리 단자에서는 정상인데 제어기는 왜 저전압을 기록할까</a></li><li><a href="#step-3">방전과 충전 불량을 가르는 세 시점</a></li><li><a href="#step-4">접지 불량을 찾을 때 저항보다 전압 차이를 보는 이유</a></li><li><a href="#step-5">자주 묻는 질문</a></li></ol></details>
+		<section class="fn-panel fn-spec"><h2>진단 스펙 요약</h2><dl><div><dt>대상 계통</dt><dd>저전압 전원·충전</dd></div><div><dt>자가 점검 난이도</dt><dd>주의</dd></div><div><dt>분해 필요 여부</dt><dd>비분해 외부점검</dd></div><div><dt>전원·안전 주의사항</dt><dd>엔진 작동 중 배터리 단자를 빼지 마세요.</dd></div></dl></section>
+	</div></aside>
+	<div class="fn-copy-body">
+		<div class="fn-callout" role="note"><strong>⚠️ 점검 전 주의사항</strong>엔진 작동 중 배터리 단자를 빼지 마세요. 조향이나 제동 감각이 달라지면 안전한 곳에 정차해 도움을 요청하세요.</div>
+		<figure class="fn-diagram" aria-label="진단 순서" tabindex="0"><svg viewBox="0 0 760 110" role="img" aria-label="경고와 안전 확인 → 발생 시점 분류 → 충전 목표 대조 → 배선 손실 비교" xmlns="http://www.w3.org/2000/svg"><g transform="translate(6 18)">
 	<rect width="172" height="74" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
 	<text x="86" y="27" text-anchor="middle" font-size="13" font-weight="600" fill="#334155">STEP 01</text>
 	<text x="86" y="53" text-anchor="middle" font-size="15" fill="#334155" font-weight="700">경고와 안전 확인</text>
@@ -79,6 +87,7 @@
 	<text x="86" y="27" text-anchor="middle" font-size="13" font-weight="600" fill="#047857">DECISION</text>
 	<text x="86" y="53" text-anchor="middle" font-size="15" fill="#047857" font-weight="700">배선 손실 비교</text>
 </g></svg></figure>
+<h2 id="step-1">증상별 첫 조치</h2>
 <div class="fn-table-wrap" role="region" aria-label="증상별 점검표" tabindex="0">
 <table class="fn-table" style="min-width:610px"><caption style="text-align:left;font-weight:700;padding-bottom:10px">증상별 원인과 첫 조치</caption>
 <thead><tr><th scope="col">발생 조건</th><th scope="col">판정 단서</th><th scope="col">가능한 원인</th><th scope="col">먼저 할 일</th></tr></thead><tbody>
@@ -87,54 +96,41 @@
 <tr><th scope="row">주행 중 조명 약화</th><td>충전 경고 동반</td><td>발전·벨트·충전 경로 문제</td><td>안전 정차 후 긴급 점검</td></tr>
 <tr><th scope="row">한 모듈에만 기록</th><td>배터리 전압과 차이</td><td>해당 회로 전원·접지 손실</td><td>부하가 걸린 상태로 양단 비교</td></tr>
 </tbody></table></div>
-<h2>1. 배터리 단자에서는 정상인데 제어기는 왜 저전압을 기록할까</h2>
+<h2 id="step-2">1. 배터리 단자에서는 정상인데 제어기는 왜 저전압을 기록할까</h2>
 <p>P0562는 해당 제어기가 감시하는 시스템 전압이 정해진 조건에서 낮았다는 뜻입니다. 진단기가 코드를 읽는 지금의 전압과 고장이 기록된 순간의 전압은 다를 수 있습니다. 특히 추운 아침 시동 때만 전압이 내려갔다면 엔진이 걸리고 발전기가 동작한 뒤에는 정상 범위로 보일 수 있습니다.</p>
 <p>일반적인 내연기관 차량에서 배터리는 시동에 필요한 전류를 공급하고 엔진 구동 알터네이터는 주행 중 부하와 배터리 충전을 담당합니다. 전원 케이블과 차체 접지는 이 두 장치에서 각 제어기까지 전류가 흐르는 길입니다. 단자에 작은 저항이 생기면 전류가 클 때 그 구간에서 잃는 전압도 커집니다.</p>
 <p>간단한 계산으로 보면 접속부 저항이 0.01옴이고 전류가 5암페어라면 전압강하는 0.05볼트입니다. 같은 접속부에 100암페어가 흐르면 1볼트가 됩니다. 저항이 일정하다고 가정한 설명용 예시입니다. 전기 장치를 모두 끈 상태에서만 전압을 재면 시동 때 생기는 접촉 불량을 놓칠 수 있습니다.</p>
 <p>주행 중 배터리 모양 경고등과 함께 조명이 약해지거나 조향과 제동 감각이 달라지면 기록을 위해 운전을 이어 가지 마세요. 안전한 장소에 멈추고 긴급출동을 요청합니다. 배터리 팽창, 뜨거운 단자, 자극적인 냄새, 액체 누출이 있으면 충전이나 점프 시동을 시도하지 않습니다.</p>
-<h2>2. 방전과 충전 불량을 가르는 세 시점</h2>
+<h2 id="step-3">2. 방전과 충전 불량을 가르는 세 시점</h2>
+<ul class="fn-checklist" aria-label="점검 체크리스트"><li>시동 직전 주차 시간을 기록합니다.</li><li>전압 경고와 다른 경고의 순서를 적습니다.</li><li>배터리 교체와 방전 이력을 확인합니다.</li></ul>
 <p>첫 번째는 차를 충분히 세워 둔 뒤의 상태입니다. 마지막 운행 거리와 주차 시간, 외기 온도, 상시 녹화 장치의 사용 여부를 적습니다. 충전기를 뺀 직후의 표면 전압은 실제 잔량보다 높아 보일 수 있습니다. 정비소에는 단순 전압 측정과 함께 배터리 종류와 표시된 정격에 맞는 성능 시험을 요청합니다.</p>
 <p>두 번째는 시동 모터가 도는 짧은 구간입니다. 시동 시간이 길었는지, 계기판 시계가 초기화됐는지, 어느 제어기들이 같은 시각에 오류를 남겼는지 확인합니다. 범용 진단기의 갱신 속도로는 가장 낮은 순간이 빠질 수 있습니다. 정비 장비의 최저값 기록과 시동 전류 파형을 함께 보면 과도한 부하와 공급 부족을 구분하기 쉽습니다.</p>
 <p>여러 모듈에 코드가 남았다면 어느 것이 최초였는지 진단 시각과 발생 시각을 나눠 적습니다. 배터리를 교체하려고 전원을 분리한 이력이 있으면 과거 통신 오류가 함께 조회될 수도 있습니다. 교체한 날짜와 경고등이 다시 들어온 날짜가 다르면 두 사건을 분리해 보세요.</p>
 <p>세 번째는 엔진이 돌아가는 동안의 발전 상태입니다. 충전 제어 방식에 따라 목표 전압은 배터리 온도와 충전율, 감속 여부에 맞춰 변합니다. 공회전에서 한 번 읽은 값이 14볼트가 되지 않는다는 이유만으로 알터네이터를 교환하기 어렵습니다. 목표값이 올라갔을 때 실제 출력과 전류가 따라오는지가 핵심입니다.</p>
 <p>전기차와 일부 하이브리드는 고전압 계통의 전력을 저전압으로 바꾸는 DC-DC 변환기가 보조 배터리를 충전합니다. 이 구조에는 일반 발전기의 벨트 점검 절차를 적용할 수 없습니다. 주황색 고전압 배선과 전력 변환 장치는 만지지 말고 차종을 취급하는 정비소에 맡깁니다.</p>
-<h2>3. 접지 불량을 찾을 때 저항보다 전압 차이를 보는 이유</h2>
+<h2 id="step-4">3. 접지 불량을 찾을 때 저항보다 전압 차이를 보는 이유</h2>
 <p>정비사는 같은 부하 상태에서 발전기 출력 단자와 배터리 양극 사이, 발전기 몸체와 배터리 음극 사이의 전압 차이를 각각 확인합니다. DENSO의 발전기 진단 자료는 지정 시험에서 양극 쪽 전압강하가 0.2볼트를 넘을 때 과도한 저항을 점검하도록 설명합니다. 이 수치는 해당 시험 조건의 예이며 차종별 정비 기준을 먼저 적용합니다.</p>
 <p>양극 손실이 크면 케이블, 퓨즈 연결부와 단자를 구간별로 나눕니다. 음극 쪽에서 차이가 커지면 엔진 접지 스트랩과 차체 연결점을 확인합니다. 한 제어기만 문제라면 그 모듈의 전원과 접지까지 비교해야 합니다. 엔진이 도는 중 배터리 단자를 떼는 시험은 전압 급변으로 전자장치를 손상시킬 수 있습니다.</p>
 <p>단자 사이의 저항을 재는 기능은 전원이 살아 있는 회로에 사용하지 않습니다. 발전기 주변에는 회전하는 벨트와 전류가 큰 단자가 있어 측정 도구가 미끄러져도 위험합니다. 부하 시험은 정비사에게 맡기고 운전자는 측정 당시 켠 장치 목록을 받아 두면 됩니다.</p>
 <p>수리 결과는 ‘배터리 정상’이라는 한 줄보다 충전 전후 성능, 시동 최저값, 전기 부하를 켰을 때의 양극과 음극 손실로 받으세요. 장기 주차 때만 재발한다면 제어기가 절전 상태로 들어간 뒤의 대기전류 기록도 필요합니다. 마지막으로 같은 조건에서 재시동하고 새로 저장된 저전압 코드가 있는지 확인합니다.</p>
 <aside class="fn-meta" aria-label="근거 자료"><strong>참고 자료</strong> · <a href="https://assets.denso-am.eu/production/attachments/Starter-Alternator-Manual-English.pdf#page=57">DENSO 발전기 진단</a> · <a href="https://static.nhtsa.gov/odi/tsbs/2025/MC-11015642-0001.pdf#page=1">GM PIT6347A</a></aside>
-
-      <section class="fn-related" aria-label="관련 에러코드 진단 노트">
-        <h2>같은 분야(차량 OBD-II) 연관 에러코드 진단 노트</h2>
-        <ul class="fn-related-list">
-          <li><a href="./obd2-p0128-coolant-thermostat-temperature-below-regulating.html"><strong>[OBD]</strong> P0128 냉각수 온도 미달, 서모스탯 열림 고착과 센서 오차 구별법</a></li>
-          <li><a href="./obd2-p0171-system-too-lean-bank1-diagnosis.html"><strong>[P0171]</strong> 엔진경고등 P0171 뱅크1 희박 연소 코드 원인과 흡기 도둑공기·MAF 센서·연료압 진단 기준</a></li>
-          <li><a href="./obd2-p0300-random-multiple-cylinder-misfire-diagnosis.html"><strong>[P0300]</strong> 엔진경고등 P0300 다기통 임의 실화 코드 원인과 점화코일·인젝터·연료압 판별 기준</a></li>
-          <li><a href="./obd2-p0401-egr-flow-insufficient-carbon-clog-diagnosis.html"><strong>[OBD]</strong> P0401 EGR 유량 부족, 밸브가 움직여도 카본 막힘이 남는 이유</a></li>
-          <li><a href="./index.html">차량 OBD-II 전체 목록 보기 →</a></li>
-        </ul>
-      </section>
-    </article>
+<h2 id="step-5">자주 묻는 질문</h2><details class="fn-faq"><summary>배터리를 바꿨는데도 저전압이 뜹니다.</summary><p>충전 경로와 접지부의 전압강하를 확인해야 합니다. 한 제어기에서만 반복되는지도 살펴보세요.</p></details><details class="fn-faq"><summary>14V가 안 나오면 발전기 고장인가요?</summary><p>제어 방식에 따라 목표 전압이 변합니다. 부하가 달라질 때 목표값과 실측값이 함께 변하는지가 중요합니다.</p></details>
 	</div>
+</article>
+<section class="fn-related"><h2>같은 분야의 진단 노트</h2><ul class="fn-related-list"><li><a href="/obd/obd2-p0128-coolant-thermostat-temperature-below-regulating.html"><span class="fn-badge">P0128</span><span>예열이 느릴 때 서모스탯과 센서 구분하기</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></li><li><a href="/obd/obd2-p0171-system-too-lean-bank1-diagnosis.html"><span class="fn-badge">P0171</span><span>희박 연소가 나타나는 운전 조건 찾기</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></li><li><a href="/obd/obd2-p0300-random-multiple-cylinder-misfire-diagnosis.html"><span class="fn-badge">P0300</span><span>여러 실린더에서 실화가 생길 때 기록할 증상</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></li><li><a href="/obd/obd2-p0401-egr-flow-insufficient-carbon-clog-diagnosis.html"><span class="fn-badge">P0401</span><span>EGR 밸브가 열려도 유량이 부족한 이유</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></li></ul><a href="/obd/">차량 OBD-II 전체보기 →</a></section>
+</div>
+<script>if (window.matchMedia("(max-width: 959px)").matches) document.querySelector(".fn-toc").removeAttribute("open");</script>
 </main>
-<footer class="fn-footer">
-	<div class="fn-wrap fn-footer-inner">
-		<div class="fn-footer-meta">
-			<strong>FaultNotes (faultnotes.com)</strong>
-			<p>가전·운영체제·네트워크·차량 표준 에러코드의 발생 메커니즘과 안전한 자가 점검 절차를 기록하는 기술 레퍼런스 노트입니다. 본 사이트의 문서는 제조사 공식 서비스 매뉴얼을 보조하는 참고 자료이며, 고전압·가스·주행 안전 관련 수리는 반드시 공인 자격을 갖춘 전문 정비소를 통해 진행하시기 바랍니다.</p>
-		</div>
-    <div class="fn-footer-links">
-      <a href="../about.html">사이트 소개·편집원칙</a>
-      <a href="../privacy.html">개인정보처리방침</a>
-      <a href="../terms.html">이용약관</a>
-      <a href="../contact.html">문의·오류제보</a>
-      <a href="../sitemap.html">전체 문서 목차</a>
-      <a href="../rss.xml">RSS</a>
-      <a href="../sitemap.xml">Sitemap</a>
-    </div>
-		<p class="fn-copy">© 2026–2027 FaultNotes. Contact: <a href="mailto:qordltkr124@gmail.com">qordltkr124@gmail.com</a></p>
-	</div>
-</footer>
+<footer class="fn-footer"><div class="fn-wrap">
+	<div class="fn-footer-meta"><strong>FaultNotes</strong><p>기기에 나타난 신호를 읽는 독립 기술 진단 노트입니다. 모델별 점검은 제조사 설명서를 우선하고, 분해와 수리는 전문 서비스에 맡기세요.</p></div>
+	<nav class="fn-footer-links" aria-label="사이트 안내"><a href="/sitemap.html">전체 목차</a>
+<a href="/about.html">소개</a>
+<a href="/contact.html">문의</a>
+<a href="/privacy.html">개인정보처리방침</a>
+<a href="/terms.html">이용약관</a>
+<a href="/rss.xml">RSS</a>
+<a href="/sitemap.xml">XML 사이트맵</a></nav>
+	<p class="fn-copy">© FaultNotes · 편집 문의 <a href="mailto:emfls24777@daum.net">emfls24777@daum.net</a></p>
+</div></footer>
 </body>
 </html>

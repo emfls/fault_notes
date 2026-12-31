@@ -44,7 +44,7 @@
       <link>https://faultnotes.com/appliance/drum-washer-ue-oe-drain-unbalance-code.html</link>
       <guid isPermaLink="true">https://faultnotes.com/appliance/drum-washer-ue-oe-drain-unbalance-code.html</guid>
       <category>생활가전 코드</category>
-      <description>탈수 진입 단계에서 반복 발생하는 불균형(UE) 및 배수 지연(OE) 코드의 센서 판정 조건, 잔수 제거 순서, 배수펌프 교체 임계치를 정리합니다.</description>
+      <description>탈수 진입 단계에서 반복 발생하는 불균형(UE) 및 배수 지연(OE) 코드의 센서 판정 조건, 안전한 잔수 제거 순서와 배수펌프 점검을 요청할 시점를 정리합니다.</description>
       <pubDate>Thu, 31 Dec 2026 09:00:00 +0900</pubDate>
     </item>
     <item>
@@ -132,7 +132,7 @@
       <link>https://faultnotes.com/system/windows-update-0x800f0922-efi-partition-servicing-fix.html</link>
       <guid isPermaLink="true">https://faultnotes.com/system/windows-update-0x800f0922-efi-partition-servicing-fix.html</guid>
       <category>시스템·OS 오류</category>
-      <description>Windows 누적 보안 패치 및 기능 업데이트가 95~99% 구간에서 0x800f0922(CBS_E_INSTALLERS_FAILED) 코드로 롤백될 때 EFI 시스템 파티션 여유 공간 확보, App Readiness 서비스 활성화, .NET 구성 요소 복구 순서를 정리합니다.</description>
+      <description>Windows 누적 보안 패치 및 기능 업데이트가 95~99% 구간에서 0x800f0922(CBS_E_INSTALLERS_FAILED) 코드로 롤백될 때 EFI 시스템 파티션 관련 로그와 .NET 구성 요소의 실패 기록을 구분하는 순서를 정리합니다.</description>
       <pubDate>Thu, 31 Dec 2026 09:00:00 +0900</pubDate>
     </item>
     <item>

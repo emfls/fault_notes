@@ -39,24 +39,32 @@
   </script>
 </head>
 <body>
-<header class="fn-header">
-  <div class="fn-wrap fn-header-inner">
-    <a href="../index.html" class="fn-brand"><span class="fn-logo">FN</span><span>FaultNotes</span></a>
-    <nav class="fn-nav" aria-label="주요 카테고리">
-      <a href="../appliance/index.html">생활가전 코드</a><a href="../system/index.html">시스템·OS 오류</a><a href="../network/index.html">네트워크·통신</a><a href="../obd/index.html">차량 OBD-II</a>
-      <a href="../about.html">소개</a>
-    </nav>
-  </div>
-</header>
-<main class="fn-main">
-  <div class="fn-wrap">
-    <article class="fn-article">
-      <div class="fn-breadcrumb"><a href="../index.html">홈</a> / <a href="./index.html">차량 OBD-II</a></div>
-      <span class="fn-badge">P0420</span>
-      <h1>엔진경고등 P0420 촉매 시스템 효율 저하 코드 원인과 산소센서 판별 기준</h1>
-      <div class="fn-meta">최종 검수일: 2026-12-31 · 분류: 차량 OBD-II · 문서 유형: 표준 원인·점검 매뉴얼</div>
-      <div class="fn-lead">가솔린·하이브리드 차량에서 P0420(뱅크1 촉매 효율 임계치 미달) 점등 시 고가의 삼원촉매를 바로 교체하기 전 배기 누설과 전·후단 산소센서 전압 파형으로 진원지를 가리는 절차입니다.</div>
-      <figure class="fn-diagram" aria-label="오류 발생 및 진단 흐름도">
+<a class="fn-skip" href="#content">본문으로 이동</a>
+<header class="fn-header"><div class="fn-wrap fn-header-inner">
+	<a class="fn-brand" href="/"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 34 34"><rect width="34" height="34" rx="9" fill="#10253a"/><path d="M5 18h6l3-9 5 16 4-11 2 4h4" stroke="#47e4c6" stroke-width="2.4" stroke-linejoin="round" fill="none"/></svg>FaultNotes</a>
+	<nav class="fn-nav" aria-label="주 메뉴"><a href="/appliance/">생활가전 코드</a>
+<a href="/system/">시스템·OS 오류</a>
+<a href="/network/">네트워크·통신</a>
+<a href="/obd/">차량 OBD-II</a>
+<a href="/sitemap.html">전체 목차</a>
+<a href="/about.html">소개</a>
+<a href="/contact.html">문의</a></nav>
+</div></header>
+<main class="fn-main" id="content" data-fn-build="101">
+<div class="fn-wrap" data-cat="obd">
+<article class="fn-article" id="note">
+	<div class="fn-intro">
+		<div class="fn-breadcrumb"><a href="/">홈</a> / <a href="/obd/">차량 OBD-II</a></div>
+		<span class="fn-badge">P0420</span><h1>엔진경고등 P0420 촉매 시스템 효율 저하 코드 원인과 산소센서 판별 기준</h1><div class="fn-meta"><span>최초 작성 <time datetime="2026-12-31">2026-12-31</time></span><span>최종 검수 <time datetime="2026-12-31">2026-12-31</time></span></div>
+		<div class="fn-lead">가솔린·하이브리드 차량에서 P0420(뱅크1 촉매 효율 임계치 미달) 점등 시 고가의 삼원촉매를 바로 교체하기 전 배기 누설과 전·후단 산소센서 전압 파형으로 진원지를 가리는 절차입니다.</div>
+	</div>
+	<aside class="fn-rail"><div class="fn-pin">
+		<details class="fn-panel fn-toc" open><summary>문서 목차</summary><ol><li><a href="#step-1">핵심 코드·증상별 원인 및 1차 조치 요약표</a></li><li><a href="#step-2">P0420 코드가 곧바로 &#x27;촉매 사망&#x27;을 뜻하지 않는 이유</a></li><li><a href="#step-3">고가 촉매 교체 전 반드시 거쳐야 할 3단계 점검</a></li><li><a href="#step-4">스캐너 라이브 데이터 파형 판독과 정기검사 대응 기준</a></li><li><a href="#step-5">자주 묻는 질문</a></li></ol></details>
+		<section class="fn-panel fn-spec"><h2>진단 스펙 요약</h2><dl><div><dt>대상 계통</dt><dd>촉매·배기 센서</dd></div><div><dt>자가 점검 난이도</dt><dd>중급</dd></div><div><dt>분해 필요 여부</dt><dd>비분해 외부점검</dd></div><div><dt>전원·안전 주의사항</dt><dd>가열된 배기관에 손을 대지 마세요.</dd></div></dl></section>
+	</div></aside>
+	<div class="fn-copy-body">
+		<div class="fn-callout" role="note"><strong>⚠️ 점검 전 주의사항</strong>가열된 배기관에 손을 대지 마세요. 회전수를 올려 파형을 확인하는 작업은 환기와 안전 설비가 있는 정비소에서 진행합니다.</div>
+		<figure class="fn-diagram" tabindex="0" aria-label="오류 발생 및 진단 흐름도">
   <svg viewBox="0 0 760 110" role="img" xmlns="http://www.w3.org/2000/svg">
     <rect x="8" y="22" width="166" height="64" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
     <text x="91" y="50" text-anchor="middle" font-size="12" fill="#64748b" font-weight="600">STEP 01</text>
@@ -81,8 +89,8 @@
     <text x="677" y="70" text-anchor="middle" font-size="13" fill="#064e3b" font-weight="700">배기누설·센서·촉매 판정</text>
   </svg>
 </figure>
-      <h2>핵심 코드·증상별 원인 및 1차 조치 요약표</h2>
-      <div class="fn-table-wrap">
+      <h2 id="step-1">핵심 코드·증상별 원인 및 1차 조치 요약표</h2>
+      <div class="fn-table-wrap" tabindex="0" role="region" aria-label="점검 요약">
         <table class="fn-table">
           <thead>
             <tr>
@@ -114,47 +122,33 @@
           </tbody>
         </table>
       </div>
-      <h2>1. P0420 코드가 곧바로 &#x27;촉매 사망&#x27;을 뜻하지 않는 이유</h2>
+      <h2 id="step-2">1. P0420 코드가 곧바로 &#x27;촉매 사망&#x27;을 뜻하지 않는 이유</h2>
 <p>표준 OBD-II 규격의 P0420(Catalyst System Efficiency Below Threshold - Bank 1) 코드는 ECU가 삼원촉매 내부를 직접 들여다보고 띄우는 코드가 아닙니다. 촉매 앞쪽에 달린 전단 산소센서(업스트림, B1S1)와 촉매 뒤쪽에 달린 후단 산소센서(다운스트림, B1S2)의 전압 파형 두 개를 비교해 간접 계산한 결과입니다.</p>
 <p>정상적인 엔진에서 전단 센서는 공연비 제어를 위해 0.1V에서 0.9V 사이를 초당 수차례 빠르게 오르내립니다. 반면 정상 촉매는 배기가스 속 산소를 머금고 쓰기 때문에, 촉매를 통과한 뒤의 후단 센서는 예열 완료 후 0.6~0.7V 부근에서 완만하고 평탄한 직선에 가까운 파형을 그려야 합니다. 후단 센서 파형이 전단 센서처럼 똑같이 출렁이기 시작하면 ECU는 촉매의 산소 저장 능력이 한계치 아래로 떨어졌다고 판단해 P0420 경고등을 켭니다.</p>
-<h2>2. 고가 촉매 교체 전 반드시 거쳐야 할 3단계 점검</h2>
+<h2 id="step-3">2. 고가 촉매 교체 전 반드시 거쳐야 할 3단계 점검</h2>
+<ul class="fn-checklist" aria-label="점검 체크리스트"><li>실화와 연료 보정 코드를 먼저 적습니다.</li><li>오일 소모와 배기 소음 변화를 기록합니다.</li><li>촉매 검사 완료 여부를 확인합니다.</li></ul>
 <p>정품 삼원촉매 교체 비용은 차종에 따라 수십만 원에서 백만 원 단위를 넘어가므로, 값싼 선행 원인부터 소거하는 것이 정비의 기본입니다. 첫 번째 점검 대상은 촉매 전후 연결 플랜지와 플렉시블 자바라 구간의 배기 누설입니다. 핀홀 크기의 미세 구멍만 있어도 맥동 압력으로 외부 공기가 빨려 들어가 후단 센서 전압을 흔들어 놓으므로, 리프트에서 결합부 검은 그을음 자국을 먼저 찾아야 합니다.</p>
 <p>두 번째는 동반 저장된 고장코드 확인입니다. 스캐너에 P0300~P0304(실린더 실화), P0171(희박 연소), 또는 수온 센서 코드가 함께 찍혀 있다면 촉매는 피해자일 뿐입니다. 점화코일 불량으로 타지 않은 휘발유가 뜨거운 촉매로 넘어가면 담체가 녹아내리므로, 선행 엔진 부조를 고치지 않은 채 새 촉매를 달면 수개월 안에 다시 P0420이 점등됩니다.</p>
-<h2>3. 스캐너 라이브 데이터 파형 판독과 정기검사 대응 기준</h2>
+<h2 id="step-4">3. 스캐너 라이브 데이터 파형 판독과 정기검사 대응 기준</h2>
 <p>충분히 주행해 배기계가 완전히 예열된 상태에서 정차 후 엔진 회전수를 약 2,000~2,500RPM으로 1분간 일정하게 유지하며 OBD-II 스캐너의 산소센서 그래프를 봅니다. 후단 센서(B1S2) 전압이 0.55~0.75V 부근으로 수렴하면 일시적 오판이나 경미한 노후화일 가능성이 높지만, 전단 센서와 거의 동일한 주기와 진폭으로 0.1~0.8V를 요동친다면 실제 촉매 효율이 한계에 도달한 것입니다.</p>
 <p>단순히 스캐너로 경고등만 소거하고 바로 자동차 종합검사에 들어가면 OBD 준비 상태 모니터(Catalyst Readiness Monitor)가 미완료(Not Ready)로 떠서 부적합 판정을 받을 수 있습니다. 수리 또는 점검 후에는 시내·고속 정속 주행이 포함된 주행 사이클(Drive Cycle)을 최소 50~100km 이상 수행해 촉매 모니터 항목이 &#x27;완료(Ready)&#x27;로 바뀐 뒤에도 P0420 보류 코드(Pending Code)가 생성되지 않는지 확인해야 합니다.</p>
-
-    
-      <section class="fn-related" aria-label="관련 에러코드 진단 노트">
-        <h2>같은 분야(차량 OBD-II) 연관 에러코드 진단 노트</h2>
-        <ul class="fn-related-list">
-          <li><a href="./obd2-p0455-p0442-evap-emission-leak-gas-cap-diagnosis.html"><strong>[OBD]</strong> P0455·P0442 증발가스 누설, 주유구 캡과 퍼지 밸브를 가르는 단서</a></li>
-          <li><a href="./obd2-p0562-system-voltage-low-alternator-battery-test.html"><strong>[OBD]</strong> P0562 시스템 저전압, 배터리·알터네이터·접지 전압강하 구분법</a></li>
-          <li><a href="./obd2-p0128-coolant-thermostat-temperature-below-regulating.html"><strong>[OBD]</strong> P0128 냉각수 온도 미달, 서모스탯 열림 고착과 센서 오차 구별법</a></li>
-          <li><a href="./obd2-p0171-system-too-lean-bank1-diagnosis.html"><strong>[P0171]</strong> 엔진경고등 P0171 뱅크1 희박 연소 코드 원인과 흡기 도둑공기·MAF 센서·연료압 진단 기준</a></li>
-          <li><a href="./index.html">차량 OBD-II 전체 목록 보기 →</a></li>
-        </ul>
-      </section>
-    </article>
-  </div>
+<h2 id="step-5">자주 묻는 질문</h2><details class="fn-faq"><summary>코드만으로 촉매 수명을 알 수 있나요?</summary><p>효율 검사 결과는 남은 수명의 백분율이 아닙니다. 실화와 배기 누설, 센서 이상을 함께 확인합니다.</p></details><details class="fn-faq"><summary>검사 전에 코드를 지워도 되나요?</summary><p>검사 준비 상태가 초기화될 수 있습니다. 정비 전 기록을 보존하고 수리 뒤 모니터가 완료됐는지 확인하세요.</p></details>
+	</div>
+</article>
+<section class="fn-related"><h2>같은 분야의 진단 노트</h2><ul class="fn-related-list"><li><a href="/obd/obd2-p0455-p0442-evap-emission-leak-gas-cap-diagnosis.html"><span class="fn-badge">P0455 / P0442</span><span>주유 후 경고등, 캡과 증발가스 누설 구분</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></li><li><a href="/obd/obd2-p0562-system-voltage-low-alternator-battery-test.html"><span class="fn-badge">P0562</span><span>시동 순간과 주행 중 저전압 구분하기</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></li><li><a href="/obd/obd2-p0128-coolant-thermostat-temperature-below-regulating.html"><span class="fn-badge">P0128</span><span>예열이 느릴 때 서모스탯과 센서 구분하기</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></li><li><a href="/obd/obd2-p0171-system-too-lean-bank1-diagnosis.html"><span class="fn-badge">P0171</span><span>희박 연소가 나타나는 운전 조건 찾기</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></li></ul><a href="/obd/">차량 OBD-II 전체보기 →</a></section>
+</div>
+<script>if (window.matchMedia("(max-width: 959px)").matches) document.querySelector(".fn-toc").removeAttribute("open");</script>
 </main>
-<footer class="fn-footer">
-  <div class="fn-wrap fn-footer-inner">
-    <div class="fn-footer-meta">
-      <strong>FaultNotes (faultnotes.com)</strong>
-      <p>가전·운영체제·네트워크·차량 표준 에러코드의 발생 메커니즘과 안전한 자가 점검 절차를 기록하는 기술 레퍼런스 노트입니다. 본 사이트의 문서는 제조사 공식 서비스 매뉴얼을 보조하는 참고 자료이며, 고전압·가스·주행 안전 관련 수리는 반드시 공인 자격을 갖춘 전문 정비소를 통해 진행하시기 바랍니다.</p>
-    </div>
-    <div class="fn-footer-links">
-      <a href="../about.html">사이트 소개·편집원칙</a>
-      <a href="../privacy.html">개인정보처리방침</a>
-      <a href="../terms.html">이용약관</a>
-      <a href="../contact.html">문의·오류제보</a>
-      <a href="../sitemap.html">전체 문서 목차</a>
-      <a href="../rss.xml">RSS</a>
-      <a href="../sitemap.xml">Sitemap</a>
-    </div>
-    <p class="fn-copy">© 2026–2027 FaultNotes. Contact: <a href="mailto:qordltkr124@gmail.com">qordltkr124@gmail.com</a></p>
-  </div>
-</footer>
+<footer class="fn-footer"><div class="fn-wrap">
+	<div class="fn-footer-meta"><strong>FaultNotes</strong><p>기기에 나타난 신호를 읽는 독립 기술 진단 노트입니다. 모델별 점검은 제조사 설명서를 우선하고, 분해와 수리는 전문 서비스에 맡기세요.</p></div>
+	<nav class="fn-footer-links" aria-label="사이트 안내"><a href="/sitemap.html">전체 목차</a>
+<a href="/about.html">소개</a>
+<a href="/contact.html">문의</a>
+<a href="/privacy.html">개인정보처리방침</a>
+<a href="/terms.html">이용약관</a>
+<a href="/rss.xml">RSS</a>
+<a href="/sitemap.xml">XML 사이트맵</a></nav>
+	<p class="fn-copy">© FaultNotes · 편집 문의 <a href="mailto:emfls24777@daum.net">emfls24777@daum.net</a></p>
+</div></footer>
 </body>
 </html>

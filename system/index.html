@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>시스템·OS 오류 진단 아카이브 (8편) | FaultNotes</title>
-  <meta name="description" content="Windows 16진수 오류코드(0x8007*·0x800f*), 블루스크린 정지 코드, macOS 디스크·권한 오류 복구 절차">
+  <title>시스템·OS 오류 진단 노트 | FaultNotes</title>
+  <meta name="description" content="Windows와 macOS에서 설치, 부팅, 파일 접근 중 남긴 단서를 읽습니다.">
   <link rel="canonical" href="https://faultnotes.com/system/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ko_KR">
   <meta property="og:site_name" content="FaultNotes">
-  <meta property="og:title" content="시스템·OS 오류 진단 아카이브 (8편) | FaultNotes">
-  <meta property="og:description" content="Windows 16진수 오류코드(0x8007*·0x800f*), 블루스크린 정지 코드, macOS 디스크·권한 오류 복구 절차">
+  <meta property="og:title" content="시스템·OS 오류 진단 노트 | FaultNotes">
+  <meta property="og:description" content="Windows와 macOS에서 설치, 부팅, 파일 접근 중 남긴 단서를 읽습니다.">
   <meta property="og:url" content="https://faultnotes.com/system/">
   <link rel="alternate" type="application/rss+xml" title="FaultNotes RSS" href="https://faultnotes.com/rss.xml">
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
@@ -18,83 +18,88 @@
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8830524482034754" crossorigin="anonymous"></script>
 </head>
 <body>
-<header class="fn-header">
-  <div class="fn-wrap fn-header-inner">
-    <a href="../index.html" class="fn-brand"><span class="fn-logo">FN</span><span>FaultNotes</span></a>
-    <nav class="fn-nav" aria-label="주요 카테고리">
-      <a href="../appliance/index.html">생활가전 코드</a><a href="../system/index.html">시스템·OS 오류</a><a href="../network/index.html">네트워크·통신</a><a href="../obd/index.html">차량 OBD-II</a>
-      <a href="../sitemap.html">전체 목차</a><a href="../about.html">소개</a>
-    </nav>
-  </div>
-</header>
-<main class="fn-main">
-  <div class="fn-wrap">
-    <section class="fn-hero">
-      <div class="fn-breadcrumb"><a href="../index.html">홈</a> / 시스템·OS 오류</div>
-      <h1>시스템·OS 오류 진단 아카이브 <span class="fn-count-pill">총 8편</span></h1>
-      <p>Windows 16진수 오류코드(0x8007*·0x800f*), 블루스크린 정지 코드, macOS 디스크·권한 오류 복구 절차</p>
-    </section>
-    <section class="fn-list">
-      <article class="fn-card">
-        <span class="fn-badge">49244</span>
-        <h2><a href="./macos-external-disk-error-49244-fsck-fix.html">macOS 외장디스크 마운트 오류 49244 원인과 fsck_apfs 백그라운드 검사 대기·해제 절차</a></h2>
-        <p>디스크 유틸리티에 com.apple.DiskManagement.disenter 오류 49244가 뜰 때 백그라운드 검사가 진행 중인지 확인하고, 자료를 지키며 마운트하는 순서를 정리합니다.</p>
-      </article>
-      <article class="fn-card">
-        <span class="fn-badge">SYSTEM</span>
-        <h2><a href="./macos-gatekeeper-app-damaged-quarantine-xattr-fix.html">macOS ‘앱이 손상되었습니다’ 경고, 격리 속성과 코드 서명을 읽는 법</a></h2>
-        <p>다운로드한 앱의 com.apple.quarantine 속성은 어디서 온 파일인지 판단하는 단서입니다. 경고 문구, 배포처, 서명 확인 결과를 구분하면 파일을 다시 받을지 개발자에게 문의할지 결정할 수 있습니다.</p>
-      </article>
-      <article class="fn-card">
-        <span class="fn-badge">SYSTEM</span>
-        <h2><a href="./windows-app-0xc000007b-vc-redist-bitness-mismatch.html">응용 프로그램 0xc000007b 실행 오류, DLL 비트 수와 VC++ 런타임 복구</a></h2>
-        <p>게임 런처는 열리는데 실행 버튼을 누른 다음 0xc000007b가 뜬다면 실제로 실패한 실행 파일부터 찾습니다. 64비트 Windows에서도 32비트 구성 요소에 맞는 패키지가 별도로 필요할 수 있습니다.</p>
-      </article>
-      <article class="fn-card">
-        <span class="fn-badge">0x000000EF</span>
-        <h2><a href="./windows-bsod-critical-process-died-recovery.html">블루스크린 CRITICAL_PROCESS_DIED 원인과 안전모드·시스템 이미지·부트 복구 절차</a></h2>
-        <p>Windows 필수 프로세스가 종료돼 멈추는 CRITICAL_PROCESS_DIED의 원인을 구분하고, 안전모드 진입부터 시스템 이미지와 부팅 파일 복구까지 순서대로 정리합니다.</p>
-      </article>
-      <article class="fn-card">
-        <span class="fn-badge">SYSTEM</span>
-        <h2><a href="./windows-bsod-whea-uncorrectable-error-hardware-check.html">WHEA_UNCORRECTABLE_ERROR 0x124, NVMe·CPU·메모리 오류를 나눠 보는 기준</a></h2>
-        <p>블루스크린 직후의 전원 종료 기록만으로 고장 부품을 고를 수 없습니다. WHEA가 보고한 오류 원본과 충돌 직전 작업을 연결하고, 기본 설정에서도 같은 경로가 다시 보고되는지 확인합니다.</p>
-      </article>
-      <article class="fn-card">
-        <span class="fn-badge">0x80070005</span>
-        <h2><a href="./windows-update-0x80070005-access-denied-fix.html">Windows 업데이트 0x80070005 접근 거부 오류 원인과 권한·서비스 복구 절차</a></h2>
-        <p>보안 누적 패치나 기능 업데이트 설치 중 0x80070005(E_ACCESSDENIED) 코드로 롤백될 때 시스템 배포 폴더, 레지스트리 권한, 서드파티 보안 락을 순서대로 해제하는 기준입니다.</p>
-      </article>
-      <article class="fn-card">
-        <span class="fn-badge">SYSTEM</span>
-        <h2><a href="./windows-update-0x80070020-sharing-violation-fix.html">Windows 업데이트 0x80070020, 파일 잠금을 클린 부팅으로 좁히는 방법</a></h2>
-        <p>업데이트 설치 중 0x80070020이 뜨면 실패한 KB 번호와 시각부터 기록합니다. 재시작 직후 한 번, 시작 프로그램을 제한한 상태에서 한 번 비교하면 어떤 백그라운드 작업이 설치를 방해하는지 가려낼 수 있습니다.</p>
-      </article>
-      <article class="fn-card">
-        <span class="fn-badge">0x800f0922</span>
-        <h2><a href="./windows-update-0x800f0922-efi-partition-servicing-fix.html">Windows 업데이트 0x800f0922 설치 실패 원인과 EFI 시스템 예약 파티션 용량·.NET 서비스 복구</a></h2>
-        <p>Windows 누적 보안 패치 및 기능 업데이트가 95~99% 구간에서 0x800f0922(CBS_E_INSTALLERS_FAILED) 코드로 롤백될 때 EFI 시스템 파티션 여유 공간 확보, App Readiness 서비스 활성화, .NET 구성 요소 복구 순서를 정리합니다.</p>
-      </article>
-    </section>
-  </div>
-</main>
-<footer class="fn-footer">
-  <div class="fn-wrap fn-footer-inner">
-    <div class="fn-footer-meta">
-      <strong>FaultNotes (faultnotes.com)</strong>
-      <p>가전·운영체제·네트워크·차량 표준 에러코드의 발생 메커니즘과 안전한 자가 점검 절차를 기록하는 기술 레퍼런스 노트입니다. 본 사이트의 문서는 제조사 공식 서비스 매뉴얼을 보조하는 참고 자료이며, 고전압·가스·주행 안전 관련 수리는 반드시 공인 자격을 갖춘 전문 정비소를 통해 진행하시기 바랍니다.</p>
-    </div>
-    <div class="fn-footer-links">
-      <a href="../about.html">사이트 소개·편집원칙</a>
-      <a href="../privacy.html">개인정보처리방침</a>
-      <a href="../terms.html">이용약관</a>
-      <a href="../contact.html">문의·오류제보</a>
-      <a href="../sitemap.html">전체 문서 목차</a>
-      <a href="../rss.xml">RSS</a>
-      <a href="../sitemap.xml">Sitemap</a>
-    </div>
-    <p class="fn-copy">© 2026–2027 FaultNotes. Contact: <a href="mailto:qordltkr124@gmail.com">qordltkr124@gmail.com</a></p>
-  </div>
-</footer>
+<a class="fn-skip" href="#content">본문으로 이동</a>
+<header class="fn-header"><div class="fn-wrap fn-header-inner">
+	<a class="fn-brand" href="/"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 34 34"><rect width="34" height="34" rx="9" fill="#10253a"/><path d="M5 18h6l3-9 5 16 4-11 2 4h4" stroke="#47e4c6" stroke-width="2.4" stroke-linejoin="round" fill="none"/></svg>FaultNotes</a>
+	<nav class="fn-nav" aria-label="주 메뉴"><a href="/appliance/">생활가전 코드</a>
+<a href="/system/">시스템·OS 오류</a>
+<a href="/network/">네트워크·통신</a>
+<a href="/obd/">차량 OBD-II</a>
+<a href="/sitemap.html">전체 목차</a>
+<a href="/about.html">소개</a>
+<a href="/contact.html">문의</a></nav>
+</div></header>
+<main id="content"><section class="fn-hero"><div class="fn-wrap fn-hero-inner"><div>
+	<div class="fn-label">FaultNotes / Diagnostics</div>
+	<h1>시스템·OS 오류</h1><p>Windows와 macOS에서 설치, 부팅, 파일 접근 중 남긴 단서를 읽습니다.</p>
+	<div class="fn-query"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6"/></svg><input id="fnFilter" type="search" aria-label="시스템·OS 오류 코드 및 증상 검색" placeholder="코드 또는 증상 검색" autocomplete="off"></div>
+	<nav class="fn-pills" aria-label="자주 찾는 코드"><a href="/system/macos-external-disk-error-49244-fsck-fix.html">49244</a>
+<a href="/system/macos-gatekeeper-app-damaged-quarantine-xattr-fix.html">Quarantine</a>
+<a href="/system/windows-app-0xc000007b-vc-redist-bitness-mismatch.html">0xc000007b</a>
+<a href="/system/windows-bsod-critical-process-died-recovery.html">0x000000EF</a>
+<a href="/system/windows-bsod-whea-uncorrectable-error-hardware-check.html">WHEA 0x124</a>
+<a href="/system/windows-update-0x80070005-access-denied-fix.html">0x80070005</a>
+<a href="/system/windows-update-0x80070020-sharing-violation-fix.html">0x80070020</a>
+<a href="/system/windows-update-0x800f0922-efi-partition-servicing-fix.html">0x800f0922</a></nav></div><svg class="fn-scope" aria-hidden="true" viewBox="0 0 370 230">
+	<defs><pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" stroke="#346071" stroke-width=".9" fill="none"/></pattern></defs>
+	<rect x="2" y="2" width="366" height="226" rx="16" fill="#0c2535" stroke="#467480"/>
+	<g font-family="monospace" font-size="10" letter-spacing="1.4" fill="#a7c9cd"><text x="20" y="25">FAULTNOTES  /  TRACE 01</text><text x="290" y="25" fill="#71f5d9">SIGNAL</text><text x="20" y="212">CH 1</text><text x="285" y="212">2 ms/div</text></g>
+	<rect x="16" y="38" width="338" height="150" fill="url(#grid)"/>
+	<path d="M16 113H354M185 38V188" stroke="#57808e" stroke-dasharray="3 4"/>
+	<path d="M16 145H76V82H122V145H218V82H264V145H354" fill="none" stroke="#ffc880" stroke-width="1.4" stroke-dasharray="5 4"/>
+	<path d="M16 113H52L68 109 76 124 86 52 99 170 112 99 121 120 134 113H194L210 109 218 124 228 52 241 170 254 99 263 120 276 113H354" stroke="#48efc5" fill="none" stroke-width="2.8" stroke-linejoin="round"/>
+	<circle cx="228" cy="52" r="10" stroke="#48efc5" fill="none"/><circle cx="228" cy="52" r="4" fill="#48efc5"/></svg></div></section>
+	<div class="fn-wrap"><div class="fn-tools" hidden><span role="status" aria-live="polite"></span><button type="button">검색 초기화</button></div><section class="fn-domain" data-cat="system"><div class="fn-title-row"><div class="fn-icon"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 4h20v14H2zM9 21h6m-3-3v3M6 8l3 3-3 3m6 0h4"/></svg></div>
+		<div><h2>시스템·OS 오류 진단 목록</h2><p>코드를 선택하면 원인과 점검 순서를 볼 수 있습니다.</p></div><a class="fn-more" href="/sitemap.html" aria-label="시스템·OS 오류 진단 목록 전체보기">전체 목차 →</a></div>
+		<div class="fn-grid"><article class="fn-card fn-searchable" data-keywords="macOS 볼륨 마운트 DiskManagement APFS fsck 마운트 실패 macOS 외장디스크 마운트 오류 49244 원인과 fsck_apfs 백그라운드 검사 대기·해제 절차 system macos-external-disk-error-49244-fsck-fix"><a href="/system/macos-external-disk-error-49244-fsck-fix.html">
+		<div class="fn-card-top"><span class="fn-badge">49244</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></div><h3>외장 디스크가 회색으로 보이고 열리지 않을 때</h3><p>마운트 실패는 파일이 사라졌다는 뜻인가요?</p>
+	</a></article><article class="fn-card fn-searchable" data-keywords="Gatekeeper·앱 서명 macOS 앱 손상 com.apple.quarantine xattr macOS ‘앱이 손상되었습니다’ 경고, 격리 속성과 코드 서명을 읽는 법 system macos-gatekeeper-app-damaged-quarantine-xattr-fix"><a href="/system/macos-gatekeeper-app-damaged-quarantine-xattr-fix.html">
+		<div class="fn-card-top"><span class="fn-badge">Quarantine</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></div><h3>앱 손상 경고와 서명을 구분하는 방법</h3><p>격리 속성이 있으면 악성 파일인가요?</p>
+	</a></article><article class="fn-card fn-searchable" data-keywords="Windows 실행 파일 0xc000007b VC++ Visual C++ 런타임 실행 오류 응용 프로그램 0xc000007b 실행 오류, DLL 비트 수와 VC++ 런타임 복구 system windows-app-0xc000007b-vc-redist-bitness-mismatch"><a href="/system/windows-app-0xc000007b-vc-redist-bitness-mismatch.html">
+		<div class="fn-card-top"><span class="fn-badge">0xc000007b</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></div><h3>프로그램이 켜지지 않을 때 DLL 비트 수 확인</h3><p>64비트 PC에 x86도 필요한가요?</p>
+	</a></article><article class="fn-card fn-searchable" data-keywords="Windows 핵심 프로세스 CRITICAL_PROCESS_DIED 블루스크린 부팅 루프 블루스크린 CRITICAL_PROCESS_DIED 원인과 안전모드·시스템 이미지·부트 복구 절차 system windows-bsod-critical-process-died-recovery"><a href="/system/windows-bsod-critical-process-died-recovery.html">
+		<div class="fn-card-top"><span class="fn-badge">0x000000EF</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></div><h3>필수 프로세스 종료로 부팅이 반복될 때</h3><p>0xEF가 뜨면 포맷해야 하나요?</p>
+	</a></article><article class="fn-card fn-searchable" data-keywords="WHEA·PCI Express WHEA_UNCORRECTABLE_ERROR 0x00000124 NVMe CPU 메모리 WHEA_UNCORRECTABLE_ERROR 0x124, NVMe·CPU·메모리 오류를 나눠 보는 기준 system windows-bsod-whea-uncorrectable-error-hardware-check"><a href="/system/windows-bsod-whea-uncorrectable-error-hardware-check.html">
+		<div class="fn-card-top"><span class="fn-badge">WHEA 0x124</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></div><h3>하드웨어 오류가 반복될 때 장치 경로 찾기</h3><p>Kernel-Power 41이 원인인가요?</p>
+	</a></article><article class="fn-card fn-searchable" data-keywords="Windows 업데이트 권한 Windows Update 권한 액세스 거부 Windows 업데이트 0x80070005 접근 거부 오류 원인과 권한·서비스 복구 절차 system windows-update-0x80070005-access-denied-fix"><a href="/system/windows-update-0x80070005-access-denied-fix.html">
+		<div class="fn-card-top"><span class="fn-badge">0x80070005</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></div><h3>업데이트 접근 거부, 권한과 정책 구분하기</h3><p>관리자 계정에서도 거부될 수 있나요?</p>
+	</a></article><article class="fn-card fn-searchable" data-keywords="파일 잠금·시작 앱 Windows Update sharing violation 클린 부팅 Windows 업데이트 0x80070020, 파일 잠금을 클린 부팅으로 좁히는 방법 system windows-update-0x80070020-sharing-violation-fix"><a href="/system/windows-update-0x80070020-sharing-violation-fix.html">
+		<div class="fn-card-top"><span class="fn-badge">0x80070020</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></div><h3>다른 프로그램이 업데이트 파일을 사용 중일 때</h3><p>공유 폴더를 쓰지 않아도 생기나요?</p>
+	</a></article><article class="fn-card fn-searchable" data-keywords="Windows 구성 요소·부팅 EFI 파티션 .NET CBS 업데이트 롤백 Windows 업데이트 0x800f0922 설치 실패 원인과 EFI 시스템 예약 파티션 용량·.NET 서비스 복구 system windows-update-0x800f0922-efi-partition-servicing-fix"><a href="/system/windows-update-0x800f0922-efi-partition-servicing-fix.html">
+		<div class="fn-card-top"><span class="fn-badge">0x800f0922</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></div><h3>업데이트 롤백 때 EFI와 설치 로그 구분하기</h3><p>무조건 EFI 공간이 부족한 건가요?</p>
+	</a></article></div></section><aside class="fn-banner"><div><h2>코드 해석과 수리 판단을 구분합니다</h2><p>가전은 모델별 공식 서비스 매뉴얼을, 통신과 차량은 IETF RFC와 SAE J1979를 기준으로 삼습니다. 사용자가 확인할 수 있는 범위와 전문가에게 맡길 작업을 나눠 적습니다.</p></div><a href="/about.html">편집·검수 원칙 →</a></aside></div></main><script>
+(() => {
+	const field = document.getElementById("fnFilter");
+	const panel = document.querySelector(".fn-tools");
+	const format = text => text.normalize("NFKC").toLowerCase().replace(/[^a-z0-9가-힣]/g, "");
+	const groups = Array.from(document.querySelectorAll(".fn-domain"));
+	const entries = Array.from(document.querySelectorAll(".fn-searchable"), el => [el, format(el.dataset.keywords + " " + el.textContent)]);
+	function search() {
+		const keys = field.value.trim().split(/\s+/).map(format).filter(Boolean);
+		let count = 0;
+		for (const [card, key] of entries) {
+			card.hidden = !keys.every(term => key.includes(term));
+			if (!card.hidden) count++;
+		}
+		for (const group of groups) group.hidden = !group.querySelector(".fn-searchable:not([hidden])");
+		panel.hidden = keys.length === 0;
+		panel.querySelector("span").textContent = count ? "검색 결과 " + count + "건" : "검색 결과 0건 · 코드 일부나 제품명으로 다시 찾아보세요.";
+	}
+	field.addEventListener("input", search);
+	panel.querySelector("button").addEventListener("click", () => {field.value = ""; search(); field.focus();});
+	search();
+})();
+</script>
+<footer class="fn-footer"><div class="fn-wrap">
+	<div class="fn-footer-meta"><strong>FaultNotes</strong><p>기기에 나타난 신호를 읽는 독립 기술 진단 노트입니다. 모델별 점검은 제조사 설명서를 우선하고, 분해와 수리는 전문 서비스에 맡기세요.</p></div>
+	<nav class="fn-footer-links" aria-label="사이트 안내"><a href="/sitemap.html">전체 목차</a>
+<a href="/about.html">소개</a>
+<a href="/contact.html">문의</a>
+<a href="/privacy.html">개인정보처리방침</a>
+<a href="/terms.html">이용약관</a>
+<a href="/rss.xml">RSS</a>
+<a href="/sitemap.xml">XML 사이트맵</a></nav>
+	<p class="fn-copy">© FaultNotes · 편집 문의 <a href="mailto:emfls24777@daum.net">emfls24777@daum.net</a></p>
+</div></footer>
 </body>
 </html>

@@ -39,24 +39,32 @@
   </script>
 </head>
 <body>
-<header class="fn-header">
-	<div class="fn-wrap fn-header-inner">
-		<a href="../index.html" class="fn-brand"><span class="fn-logo">FN</span><span>FaultNotes</span></a>
-		<nav class="fn-nav" aria-label="주요 카테고리">
-			<a href="../appliance/index.html">생활가전 코드</a><a href="../system/index.html">시스템·OS 오류</a><a href="../network/index.html">네트워크·통신</a><a href="../obd/index.html">차량 OBD-II</a>
-			<a href="../about.html">소개</a>
-		</nav>
+<a class="fn-skip" href="#content">본문으로 이동</a>
+<header class="fn-header"><div class="fn-wrap fn-header-inner">
+	<a class="fn-brand" href="/"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 34 34"><rect width="34" height="34" rx="9" fill="#10253a"/><path d="M5 18h6l3-9 5 16 4-11 2 4h4" stroke="#47e4c6" stroke-width="2.4" stroke-linejoin="round" fill="none"/></svg>FaultNotes</a>
+	<nav class="fn-nav" aria-label="주 메뉴"><a href="/appliance/">생활가전 코드</a>
+<a href="/system/">시스템·OS 오류</a>
+<a href="/network/">네트워크·통신</a>
+<a href="/obd/">차량 OBD-II</a>
+<a href="/sitemap.html">전체 목차</a>
+<a href="/about.html">소개</a>
+<a href="/contact.html">문의</a></nav>
+</div></header>
+<main class="fn-main" id="content" data-fn-build="101">
+<div class="fn-wrap" data-cat="network">
+<article class="fn-article" id="note">
+	<div class="fn-intro">
+		<div class="fn-breadcrumb"><a href="/">홈</a> / <a href="/network/">네트워크·통신</a></div>
+		<span class="fn-badge">HTTP 502 / 504</span><h1>HTTP 502·504 차이와 프록시·원본 서버 장애 구간 찾는 순서</h1><div class="fn-meta"><span>최초 작성 <time datetime="2026-12-31">2026-12-31</time></span><span>최종 검수 <time datetime="2026-12-31">2026-12-31</time></span></div>
+		<div class="fn-lead">502는 게이트웨이가 다음 서버에서 유효한 응답을 받지 못한 경우, 504는 필요한 응답을 제때 받지 못한 경우입니다. 응답을 만든 지점과 지연이 시작된 지점은 다를 수 있어 요청 한 건의 시간을 맞춰 봐야 합니다.</div>
 	</div>
-</header>
-<main class="fn-main">
-	<div class="fn-wrap">
-		<article class="fn-article" id="note" style="overflow-wrap:anywhere">
-<div class="fn-breadcrumb"><a href="../index.html">홈</a> / <a href="./index.html">네트워크·통신</a></div>
-<span class="fn-badge" style="overflow-wrap:anywhere;max-width:100%">HTTP 502 / 504</span>
-<h1>HTTP 502·504 차이와 프록시·원본 서버 장애 구간 찾는 순서</h1>
-<div class="fn-meta">작성일 <time datetime="2026-12-31">2026-12-31</time> · 네트워크·통신 · 진단 노트</div>
-<div class="fn-lead">502는 게이트웨이가 다음 서버에서 유효한 응답을 받지 못한 경우, 504는 필요한 응답을 제때 받지 못한 경우입니다. 응답을 만든 지점과 지연이 시작된 지점은 다를 수 있어 요청 한 건의 시간을 맞춰 봐야 합니다.</div>
-<figure class="fn-diagram" aria-label="진단 순서" tabindex="0"><svg viewBox="0 0 760 110" role="img" aria-label="거래 결과 확인 → 요청 식별자 확보 → 구간별 시간 대조 → 복구와 중복 확인" xmlns="http://www.w3.org/2000/svg"><g transform="translate(6 18)">
+	<aside class="fn-rail"><div class="fn-pin">
+		<details class="fn-panel fn-toc" open><summary>문서 목차</summary><ol><li><a href="#step-1">증상별 첫 조치</a></li><li><a href="#step-2">오류 페이지가 보일 때 가장 먼저 보존할 정보</a></li><li><a href="#step-3">운영자가 한 요청을 세 구간으로 나눠 보는 법</a></li><li><a href="#step-4">시간 제한을 늘리기 전에 확인할 복구 지표</a></li><li><a href="#step-5">자주 묻는 질문</a></li></ol></details>
+		<section class="fn-panel fn-spec"><h2>진단 스펙 요약</h2><dl><div><dt>대상 계통</dt><dd>프록시·원본 서버</dd></div><div><dt>자가 점검 난이도</dt><dd>중급</dd></div><div><dt>분해 필요 여부</dt><dd>비분해 외부점검</dd></div><div><dt>전원·안전 주의사항</dt><dd>주문·결제·예약은 오류를 봐도 접수됐을 수 있습니다.</dd></div></dl></section>
+	</div></aside>
+	<div class="fn-copy-body">
+		<div class="fn-callout" role="note"><strong>⚠️ 점검 전 주의사항</strong>주문·결제·예약은 오류를 봐도 접수됐을 수 있습니다. 재전송 전에 진행 내역을 확인하세요.</div>
+		<figure class="fn-diagram" aria-label="진단 순서" tabindex="0"><svg viewBox="0 0 760 110" role="img" aria-label="거래 결과 확인 → 요청 식별자 확보 → 구간별 시간 대조 → 복구와 중복 확인" xmlns="http://www.w3.org/2000/svg"><g transform="translate(6 18)">
 	<rect width="172" height="74" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
 	<text x="86" y="27" text-anchor="middle" font-size="13" font-weight="600" fill="#334155">STEP 01</text>
 	<text x="86" y="53" text-anchor="middle" font-size="15" fill="#334155" font-weight="700">거래 결과 확인</text>
@@ -79,6 +87,7 @@
 	<text x="86" y="27" text-anchor="middle" font-size="13" font-weight="600" fill="#047857">DECISION</text>
 	<text x="86" y="53" text-anchor="middle" font-size="15" fill="#047857" font-weight="700">복구와 중복 확인</text>
 </g></svg></figure>
+<h2 id="step-1">증상별 첫 조치</h2>
 <div class="fn-table-wrap" role="region" aria-label="증상별 점검표" tabindex="0">
 <table class="fn-table" style="min-width:610px"><caption style="text-align:left;font-weight:700;padding-bottom:10px">증상별 원인과 첫 조치</caption>
 <thead><tr><th scope="col">발생 조건</th><th scope="col">판정 단서</th><th scope="col">가능한 원인</th><th scope="col">먼저 할 일</th></tr></thead><tbody>
@@ -87,54 +96,43 @@
 <tr><th scope="row">일부 경로만 실패</th><td>정적 파일은 정상</td><td>특정 서비스 의존성 지연</td><td>해당 요청의 처리 내역 비교</td></tr>
 <tr><th scope="row">결제 완료 화면 실패</th><td>응답 전달 여부 불명</td><td>처리 후 응답만 유실 가능</td><td>거래 내역 확인 후 재시도 결정</td></tr>
 </tbody></table></div>
-<h2>1. 오류 페이지가 보일 때 가장 먼저 보존할 정보</h2>
+<h2 id="step-2">1. 오류 페이지가 보일 때 가장 먼저 보존할 정보</h2>
 <p>결제 버튼을 누르고 504가 나왔다면 뒤로 가서 같은 주문을 다시 보내기 전에 주문 내역과 결제 알림을 확인합니다. 브라우저가 결과를 못 받았어도 원본 서버는 작업을 끝냈을 수 있습니다. 예약, 송금, 파일 제출처럼 두 번 처리되면 곤란한 요청은 결과가 확인될 때까지 재전송하지 않는 편이 안전합니다.</p>
 <p>일반 조회 화면이라면 서비스의 공지나 상태 페이지를 확인한 뒤 잠시 간격을 두고 다시 엽니다. 다른 기기에서 같은 공개 경로가 열리는지 살피되 비공개 다운로드 주소를 전달하지는 마세요. 첫 화면은 열리지만 검색이나 주문 내역에서만 실패한다면 경로 차이가 중요한 증거입니다.</p>
 <p>주문 상태를 확인하는 화면까지 같은 오류를 내면 고객센터에 주문 시각과 상품명을 먼저 알립니다. 결제 수단 전체 번호나 인증용 문자 메시지는 접수 자료에서 제외합니다.</p>
 <p>발생 시각에 시간대를 붙이고 요청한 기능, 오류 번호, 화면에 표시된 요청 식별자를 적습니다. 예를 들어 한국 시각 12시 15분은 같은 날 협정 세계시 03시 15분입니다. 사용자 기록과 서버 로그에서 날짜가 달라지는 새벽 시간에는 시차를 반영하지 않으면 엉뚱한 요청을 찾게 됩니다.</p>
 <p>서비스 로고가 찍힌 오류 화면이라고 해서 그 로고의 회사가 장애 원인으로 확정되지는 않습니다. 중간 프록시가 원본에서 받은 오류 응답을 자체 화면으로 바꾸거나, 다음 서버에 연결하지 못해 스스로 오류를 만들 수도 있습니다. 글자 모양보다 응답 헤더의 추적 번호가 더 직접적인 단서입니다.</p>
-<h2>2. 운영자가 한 요청을 세 구간으로 나눠 보는 법</h2>
+<h2 id="step-3">2. 운영자가 한 요청을 세 구간으로 나눠 보는 법</h2>
+<ul class="fn-checklist" aria-label="점검 체크리스트"><li>시간대와 요청 번호를 적습니다.</li><li>같은 경로의 정상 요청을 찾습니다.</li><li>연결 지연과 응답 지연을 구분합니다.</li></ul><pre class="fn-code" tabindex="0"><code>$upstream_connect_time
+$upstream_header_time
+$upstream_response_time</code></pre><p class="fn-caption">NGINX 로그에 설정된 경우 비교할 변수입니다. 서로 겹치는 구간을 단순 합산하지 않습니다.</p>
 <p>먼저 외부 요청을 받은 프록시에서 최종 응답 코드, 상위 서버 응답 코드, 전체 소요 시간을 나란히 확인합니다. 상위 서버는 프록시가 다음으로 요청을 보낸 곳을 뜻합니다. 앞단이 받은 502를 그대로 전달했다면 그 다음 계층의 기록까지 따라가야 오류를 처음 만든 위치를 알 수 있습니다.</p>
 <p>두 번째로 연결 수립, 응답 헤더 수신, 본문 전송을 구분합니다. NGINX 환경에서는 설정에 따라 upstream_connect_time, upstream_header_time, upstream_response_time 같은 항목을 남길 수 있습니다. 여러 상위 서버에 재시도한 기록이라면 값이 여러 개일 수 있습니다. 서로 겹치는 측정 구간을 모두 더하면 실제 요청 시간보다 길게 계산됩니다.</p>
 <p>요청 번호를 서로 전달하지 않는 구성이라면 시각, 메서드, 민감한 값이 빠진 경로, 처리한 서버 이름을 조합해 후보를 줄입니다. 다만 같은 초에 주문이 여러 건 들어온 상황에서는 이 조합만으로 거래를 특정할 수 없습니다. 실제 거래 상태는 서비스의 주문 번호로 다시 확인합니다.</p>
 <p>세 번째로 원본 애플리케이션이 요청을 받은 시점과 응답을 끝낸 시점을 찾습니다. 해당 시각에 재시작이나 메모리 부족 종료가 있었다면 응답 헤더를 보내기 전에 연결이 닫혔는지 확인합니다. 원본 로그가 비어 있을 때는 기록이 요청 시작 시점에 남는지 종료 시점에 남는지부터 점검합니다.</p>
 <p>가령 연결에는 0.02초가 걸렸고 프록시는 30초에 504를 반환했는데 원본은 같은 요청을 34초에 완료했다면, 연결 이후의 처리 시간을 조사할 차례입니다. 데이터베이스 연결 대기, 외부 API 응답, 작업 대기열 중 어디서 시간이 늘었는지 같은 요청의 추적 기록과 비교합니다. 30초는 이 사례의 설정값일 뿐 표준 한도가 아닙니다.</p>
-<h2>3. 시간 제한을 늘리기 전에 확인할 복구 지표</h2>
+<h2 id="step-4">3. 시간 제한을 늘리기 전에 확인할 복구 지표</h2>
 <p>오류가 시작된 시각과 배포 시각이 맞물리면 정상 인스턴스와 오류가 난 인스턴스의 설정을 비교합니다. 연결 대상 포트나 프로토콜이 달라졌는지, 새 프로세스가 준비되기 전에 요청을 받았는지 살펴봅니다. 특정 인스턴스에만 오류가 몰리면 전체 서비스의 제한 시간을 바꾸기 전에 그 차이를 확인합니다.</p>
 <p>대기 시간을 길게 잡으면 이미 느린 요청이 작업 자원을 더 오래 점유할 수 있습니다. 반대로 너무 짧게 잡은 재시도는 원본에 같은 일을 여러 번 맡깁니다. 요청이 반복돼도 결과가 한 번만 반영되는 기능인지 확인하고, 긴 작업은 접수 번호를 먼저 돌려주고 진행 상태를 따로 조회하는 설계도 검토합니다.</p>
 <p>복구 뒤에는 평균 시간만 보지 말고 같은 경로의 오류 비율, 느린 쪽 95번째 백분위 응답 시간, 처리 중인 요청 수를 장애 전과 비교합니다. 정적 화면만 성공한 상태에서 복구를 선언하지 않습니다. 거래 요청이었다면 누락과 중복 여부를 확인하고 사용자가 다시 제출해도 되는지까지 안내해야 합니다.</p>
 <aside class="fn-meta" aria-label="근거 자료"><strong>참고 자료</strong> · <a href="https://www.rfc-editor.org/rfc/rfc9110.html">RFC 9110 §15.6</a> · <a href="https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-502-504/">Cloudflare 502·504</a> · <a href="https://nginx.org/en/docs/http/ngx_http_upstream_module.html">NGINX 상위 서버 시간 변수</a></aside>
-
-      <section class="fn-related" aria-label="관련 에러코드 진단 노트">
-        <h2>같은 분야(네트워크·통신) 연관 에러코드 진단 노트</h2>
-        <ul class="fn-related-list">
-          <li><a href="./router-nat-type-3-strict-upnp-double-nat-fix.html"><strong>[NETWORK]</strong> 게임기 NAT Type 3·Strict, 이중 공유기와 통신사 NAT 구분하기</a></li>
-          <li><a href="./wifi-dhcp-ip-assignment-failed-169-254-apipa-fix.html"><strong>[169.254.x.x / APIPA]</strong> 와이파이 IP 할당 실패 및 169.254.x.x(APIPA) 자체 할당 주소 원인과 공유기 DHCP 복구 절차</a></li>
-          <li><a href="./chrome-dns-probe-finished-nxdomain-fix.html"><strong>[NXDOMAIN]</strong> DNS_PROBE_FINISHED_NXDOMAIN 오류 원인과 공유기·OS DNS 캐시 초기화 절차</a></li>
-          <li><a href="./chrome-err-connection-timed-out-mtu-firewall-fix.html"><strong>[NETWORK]</strong> Chrome ERR_CONNECTION_TIMED_OUT, 방화벽과 공유기 MTU를 구분하는 비교법</a></li>
-          <li><a href="./index.html">네트워크·통신 전체 목록 보기 →</a></li>
-        </ul>
-      </section>
-    </article>
+<h2 id="step-5">자주 묻는 질문</h2><details class="fn-faq"><summary>502는 원본 서버가 꺼진 뜻인가요?</summary><p>원본의 응답 형식이나 연결 종료 시점도 영향을 줍니다. 응답을 처음 만든 계층부터 확인해야 합니다.</p></details><details class="fn-faq"><summary>504에서 시간 제한만 늘리면 되나요?</summary><p>작업 대기열이 길면 대기 시간만 더 늘 수 있습니다. 요청 수와 느린 구간의 처리 시간을 먼저 비교합니다.</p></details>
 	</div>
+</article>
+<section class="fn-related"><h2>같은 분야의 진단 노트</h2><ul class="fn-related-list"><li><a href="/network/router-nat-type-3-strict-upnp-double-nat-fix.html"><span class="fn-badge">NAT Type 3</span><span>게임 파티 접속이 안 될 때 이중 NAT 확인</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></li><li><a href="/network/wifi-dhcp-ip-assignment-failed-169-254-apipa-fix.html"><span class="fn-badge">169.254.x.x</span><span>와이파이는 연결됐지만 IP를 못 받을 때</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></li><li><a href="/network/chrome-dns-probe-finished-nxdomain-fix.html"><span class="fn-badge">NXDOMAIN</span><span>도메인 이름을 찾지 못할 때 DNS 비교하기</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></li><li><a href="/network/chrome-err-connection-timed-out-mtu-firewall-fix.html"><span class="fn-badge">TIMED_OUT</span><span>연결 시간 초과가 회선에 따라 다를 때</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></li></ul><a href="/network/">네트워크·통신 전체보기 →</a></section>
+</div>
+<script>if (window.matchMedia("(max-width: 959px)").matches) document.querySelector(".fn-toc").removeAttribute("open");</script>
 </main>
-<footer class="fn-footer">
-	<div class="fn-wrap fn-footer-inner">
-		<div class="fn-footer-meta">
-			<strong>FaultNotes (faultnotes.com)</strong>
-			<p>가전·운영체제·네트워크·차량 표준 에러코드의 발생 메커니즘과 안전한 자가 점검 절차를 기록하는 기술 레퍼런스 노트입니다. 본 사이트의 문서는 제조사 공식 서비스 매뉴얼을 보조하는 참고 자료이며, 고전압·가스·주행 안전 관련 수리는 반드시 공인 자격을 갖춘 전문 정비소를 통해 진행하시기 바랍니다.</p>
-		</div>
-    <div class="fn-footer-links">
-      <a href="../about.html">사이트 소개·편집원칙</a>
-      <a href="../privacy.html">개인정보처리방침</a>
-      <a href="../terms.html">이용약관</a>
-      <a href="../contact.html">문의·오류제보</a>
-      <a href="../sitemap.html">전체 문서 목차</a>
-      <a href="../rss.xml">RSS</a>
-      <a href="../sitemap.xml">Sitemap</a>
-    </div>
-		<p class="fn-copy">© 2026–2027 FaultNotes. Contact: <a href="mailto:qordltkr124@gmail.com">qordltkr124@gmail.com</a></p>
-	</div>
-</footer>
+<footer class="fn-footer"><div class="fn-wrap">
+	<div class="fn-footer-meta"><strong>FaultNotes</strong><p>기기에 나타난 신호를 읽는 독립 기술 진단 노트입니다. 모델별 점검은 제조사 설명서를 우선하고, 분해와 수리는 전문 서비스에 맡기세요.</p></div>
+	<nav class="fn-footer-links" aria-label="사이트 안내"><a href="/sitemap.html">전체 목차</a>
+<a href="/about.html">소개</a>
+<a href="/contact.html">문의</a>
+<a href="/privacy.html">개인정보처리방침</a>
+<a href="/terms.html">이용약관</a>
+<a href="/rss.xml">RSS</a>
+<a href="/sitemap.xml">XML 사이트맵</a></nav>
+	<p class="fn-copy">© FaultNotes · 편집 문의 <a href="mailto:emfls24777@daum.net">emfls24777@daum.net</a></p>
+</div></footer>
 </body>
 </html>
