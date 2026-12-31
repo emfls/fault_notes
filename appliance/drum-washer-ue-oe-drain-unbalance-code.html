@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>드럼세탁기 UE·OE 에러코드 원인과 배수필터·수평 자가 점검 기준 | FaultNotes</title>
+  <meta name="description" content="탈수 진입 단계에서 반복 발생하는 불균형(UE) 및 배수 지연(OE) 코드의 센서 판정 조건, 잔수 제거 순서, 배수펌프 교체 임계치를 정리합니다.">
+  <link rel="canonical" href="https://faultnotes.com/appliance/drum-washer-ue-oe-drain-unbalance-code.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:site_name" content="FaultNotes">
+  <meta property="og:title" content="드럼세탁기 UE·OE 에러코드 원인과 배수필터·수평 자가 점검 기준 | FaultNotes">
+  <meta property="og:description" content="탈수 진입 단계에서 반복 발생하는 불균형(UE) 및 배수 지연(OE) 코드의 센서 판정 조건, 잔수 제거 순서, 배수펌프 교체 임계치를 정리합니다.">
+  <meta property="og:url" content="https://faultnotes.com/appliance/drum-washer-ue-oe-drain-unbalance-code.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="stylesheet" href="../assets/css/fn-core.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8830524482034754" crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="fn-header">
+  <div class="fn-wrap fn-header-inner">
+    <a href="../index.html" class="fn-brand"><span class="fn-logo">FN</span><span>FaultNotes</span></a>
+    <nav class="fn-nav" aria-label="주요 카테고리">
+      <a href="../appliance/index.html">생활가전 코드</a><a href="../system/index.html">시스템·OS 오류</a><a href="../network/index.html">네트워크·통신</a><a href="../obd/index.html">차량 OBD-II</a>
+      <a href="../about.html">소개</a>
+    </nav>
+  </div>
+</header>
+<main class="fn-main">
+  <div class="fn-wrap">
+    <article class="fn-article">
+      <div class="fn-breadcrumb"><a href="../index.html">홈</a> / <a href="./index.html">생활가전 코드</a></div>
+      <span class="fn-badge">UE / OE</span>
+      <h1>드럼세탁기 UE·OE 에러코드 원인과 배수필터·수평 자가 점검 기준</h1>
+      <div class="fn-meta">최종 검수일: 2026-12-31 · 분류: 생활가전 코드 · 문서 유형: 표준 원인·점검 매뉴얼</div>
+      <div class="fn-lead">탈수 진입 단계에서 반복 발생하는 불균형(UE) 및 배수 지연(OE) 코드의 센서 판정 조건, 잔수 제거 순서, 배수펌프 교체 임계치를 정리합니다.</div>
+      <figure class="fn-diagram" aria-label="오류 발생 및 진단 흐름도">
+  <svg viewBox="0 0 760 110" role="img" xmlns="http://www.w3.org/2000/svg">
+    <rect x="8" y="22" width="166" height="64" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+    <text x="91" y="50" text-anchor="middle" font-size="12" fill="#64748b" font-weight="600">STEP 01</text>
+    <text x="91" y="70" text-anchor="middle" font-size="13" fill="#0f172a" font-weight="700">드럼 수위·진동 감지</text>
+    <line x1="174" y1="54" x2="200" y2="54" stroke="#475569" stroke-width="1.8"/>
+    <polygon points="198,49 206,54 198,59" fill="#475569"/>
+
+    <rect x="206" y="22" width="166" height="64" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+    <text x="289" y="50" text-anchor="middle" font-size="12" fill="#64748b" font-weight="600">STEP 02</text>
+    <text x="289" y="70" text-anchor="middle" font-size="13" fill="#0f172a" font-weight="700">10분 내 배수율 판정</text>
+    <line x1="372" y1="54" x2="398" y2="54" stroke="#475569" stroke-width="1.8"/>
+    <polygon points="396,49 404,54 396,59" fill="#475569"/>
+
+    <rect x="404" y="22" width="166" height="64" rx="8" fill="#eef2ff" stroke="#3730a3" stroke-width="1.5"/>
+    <text x="487" y="50" text-anchor="middle" font-size="12" fill="#4338ca" font-weight="600">STEP 03</text>
+    <text x="487" y="70" text-anchor="middle" font-size="13" fill="#1e1b4b" font-weight="700">배수필터·호스 점검</text>
+    <line x1="570" y1="54" x2="596" y2="54" stroke="#475569" stroke-width="1.8"/>
+    <polygon points="594,49 602,54 594,59" fill="#475569"/>
+
+    <rect x="602" y="22" width="150" height="64" rx="8" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
+    <text x="677" y="50" text-anchor="middle" font-size="12" fill="#047857" font-weight="600">DECISION</text>
+    <text x="677" y="70" text-anchor="middle" font-size="13" fill="#064e3b" font-weight="700">탈수 재진입 또는 AS</text>
+  </svg>
+</figure>
+      <h2>핵심 코드·증상별 원인 및 1차 조치 요약표</h2>
+      <div class="fn-table-wrap">
+        <table class="fn-table">
+          <thead>
+            <tr>
+              <th>코드 / 발생 조건</th>
+              <th>시스템 판정 기준</th>
+              <th>주요 발생 원인</th>
+              <th>1차 자가 조치</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+  <td><strong>OE (또는 5C/5E)</strong></td>
+  <td>급수 후 설정 시간(통상 10분) 내 수위 주파수가 기준치까지 내려가지 않음</td>
+  <td>전면 하단 배수필터 이물 막힘, 배수호스 꺾임·결빙, 배수펌프 임펠러 고착</td>
+  <td>필터 청소 및 호스 높이(바닥 6cm 이하) 조정</td>
+</tr>
+<tr>
+  <td><strong>UE (또는 UB/uE)</strong></td>
+  <td>탈수 가속 전 세탁물 편심 하중이 허용 진동 임계치를 초과함</td>
+  <td>이불·방수 패드 단독 세탁, 세탁기 전면 수평 다리 유격, 댐퍼 마모</td>
+  <td>세탁물 분산 및 방수물 제외 후 단독 탈수 테스트</td>
+</tr>
+<tr>
+  <td><strong>OE 직후 UE 연쇄</strong></td>
+  <td>잔수가 남아 있는 상태에서 탈수 회전이 걸려 무게 중심이 급격히 흔들림</td>
+  <td>부분 막힘으로 느린 배수가 진행되다 탈수 타이밍과 충돌</td>
+  <td>비상 배수호스로 완전 배수 후 빈 통 탈수로 펌프 소음 확인</td>
+</tr>
+          </tbody>
+        </table>
+      </div>
+      <h2>1. 에러코드가 뜨는 내부 판정 메커니즘</h2>
+<p>드럼세탁기의 제어 보드는 탈수 모터에 고속 회전을 명령하기 직전 두 가지 안전 조건을 먼저 확인합니다. 첫째는 압력식 수위 센서(워터레벨 센서)가 측정한 통 내부 잔수량이 기준 수위 아래로 떨어졌는지 여부이고, 둘째는 저속 회전(약 90~110RPM) 구간에서 모터 전류 파형 변동폭이 허용 범위 안에 들어오는지 여부입니다.</p>
+<p>배수가 제시간에 끝나지 않으면 보드는 모터 과부하와 누수를 막기 위해 즉시 행정을 멈추고 OE(일부 제조사는 5C·5E) 코드를 띄웁니다. 반대로 물은 빠졌지만 젖은 빨래가 한쪽 벽면에 뭉쳐 회전축 전류가 출렁이면, 세탁기는 스스로 통을 좌우로 풀어주는 포풀기 동작을 2~3회 시도한 뒤에도 균형이 맞지 않을 때 UE(또는 UB) 코드를 표시합니다.</p>
+<h2>2. 분해 없이 15분 안에 끝내는 단계별 자가 점검</h2>
+<p>가장 먼저 전원을 끄기 전 세탁창 하단에 물이 고여 있는지 눈으로 확인해야 합니다. 물이 차 있는 상태에서 도어를 강제로 열면 침수가 발생하므로, 전면 좌측 또는 우측 하단 서비스 커버를 열고 검정색 비상 배수호스 마개를 뽑아 대야에 잔수를 완전히 받아냅니다. 겨울철 베란다 설치 환경이라면 배수호스 내부 결빙이 원인이므로 40~50도 미온수를 통에 붓고 20분간 해동한 뒤 배수 행정을 단독 실행합니다.</p>
+<p>잔수가 모두 빠졌다면 배수필터를 시계 반대 방향으로 돌려 분리합니다. 동전, 실핀, 머리카락 뭉치, 세탁망 조각이 임펠러 날개 앞을 막고 있으면 펌프 모터가 웅 하는 전자음만 내고 물을 밀어내지 못합니다. 필터 세척 후 손가락이나 면봉으로 안쪽 프로펠러가 걸림 없이 회전하는지 확인하고 재조립합니다.</p>
+<p>UE 코드가 단독으로 떴다면 세탁물 구성을 먼저 점검합니다. 방수 매트, 패딩, 발매트처럼 물을 머금거나 통풍이 되지 않는 소재는 원심력이 걸릴 때 물막을 형성해 외조 전체를 강하게 때립니다. 방수 소재는 드럼 탈수 대상에서 제외하고, 두꺼운 이불 한 장만 넣었을 때는 마른 대형 수건 2~3장을 함께 넣어 반대편 무게추 역할을 하게 하면 편심이 크게 줄어듭니다.</p>
+<h2>3. 빈 통 테스트를 통한 센서·부품 고장 판별 기준</h2>
+<p>세탁물을 모두 꺼낸 빈 통 상태에서 [탈수] 단독 코스를 실행했을 때의 반응으로 자가 해결 가능 여부를 명확히 가를 수 있습니다. 빈 통인데도 본체가 바닥에서 덜컹거리며 UE가 재발한다면 세탁기 네 모서리를 대각선으로 눌러 수평 다리 너트가 풀렸는지 확인해야 합니다. 수평이 완벽한데도 빈 통 탈수에서 진동과 금속 마찰음이 동반되면 하단 유압 댐퍼나 스파이더 축 마모이므로 출장 수리가 필요합니다.</p>
+<p>마찬가지로 필터와 배수호스가 완전히 뚫려 있는데도 헹굼물 배출 시 드르륵거리는 파열음이 나거나 아예 배수 모터 구동음이 들리지 않으면서 10분 뒤 OE가 뜬다면 배수펌프 단품 수명이 다한 상태입니다. 이때는 반복 재시도로 메인 PCB 트라이악 소자를 태우지 말고 전원 코드를 분리한 뒤 모델명과 에러코드를 함께 전달해 펌프 어셈블리 교체를 요청하는 것이 비용을 가장 아끼는 방법입니다.</p>
+
+    </article>
+  </div>
+</main>
+<footer class="fn-footer">
+  <div class="fn-wrap fn-footer-inner">
+    <div class="fn-footer-meta">
+      <strong>FaultNotes (faultnotes.com)</strong>
+      <p>가전·운영체제·네트워크·차량 표준 에러코드의 발생 메커니즘과 안전한 자가 점검 절차를 기록하는 기술 레퍼런스 노트입니다. 본 사이트의 문서는 제조사 공식 서비스 매뉴얼을 보조하는 참고 자료이며, 고전압·가스·주행 안전 관련 수리는 반드시 공인 자격을 갖춘 전문 정비소를 통해 진행하시기 바랍니다.</p>
+    </div>
+    <div class="fn-footer-links">
+      <a href="../about.html">사이트 소개·편집원칙</a>
+      <a href="../privacy.html">개인정보처리방침</a>
+      <a href="../terms.html">이용약관</a>
+      <a href="../contact.html">문의·오류제보</a>
+      <a href="../sitemap.xml">Sitemap</a>
+    </div>
+    <p class="fn-copy">© 2026–2027 FaultNotes. Contact: <a href="mailto:qordltkr124@gmail.com">qordltkr124@gmail.com</a></p>
+  </div>
+</footer>
+</body>
+</html>

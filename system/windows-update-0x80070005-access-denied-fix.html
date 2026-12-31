@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Windows 업데이트 0x80070005 접근 거부 오류 원인과 권한·서비스 복구 절차 | FaultNotes</title>
+  <meta name="description" content="보안 누적 패치나 기능 업데이트 설치 중 0x80070005(E_ACCESSDENIED) 코드로 롤백될 때 시스템 배포 폴더, 레지스트리 권한, 서드파티 보안 락을 순서대로 해제하는 기준입니다.">
+  <link rel="canonical" href="https://faultnotes.com/system/windows-update-0x80070005-access-denied-fix.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:site_name" content="FaultNotes">
+  <meta property="og:title" content="Windows 업데이트 0x80070005 접근 거부 오류 원인과 권한·서비스 복구 절차 | FaultNotes">
+  <meta property="og:description" content="보안 누적 패치나 기능 업데이트 설치 중 0x80070005(E_ACCESSDENIED) 코드로 롤백될 때 시스템 배포 폴더, 레지스트리 권한, 서드파티 보안 락을 순서대로 해제하는 기준입니다.">
+  <meta property="og:url" content="https://faultnotes.com/system/windows-update-0x80070005-access-denied-fix.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="stylesheet" href="../assets/css/fn-core.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8830524482034754" crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="fn-header">
+  <div class="fn-wrap fn-header-inner">
+    <a href="../index.html" class="fn-brand"><span class="fn-logo">FN</span><span>FaultNotes</span></a>
+    <nav class="fn-nav" aria-label="주요 카테고리">
+      <a href="../appliance/index.html">생활가전 코드</a><a href="../system/index.html">시스템·OS 오류</a><a href="../network/index.html">네트워크·통신</a><a href="../obd/index.html">차량 OBD-II</a>
+      <a href="../about.html">소개</a>
+    </nav>
+  </div>
+</header>
+<main class="fn-main">
+  <div class="fn-wrap">
+    <article class="fn-article">
+      <div class="fn-breadcrumb"><a href="../index.html">홈</a> / <a href="./index.html">시스템·OS 오류</a></div>
+      <span class="fn-badge">0x80070005</span>
+      <h1>Windows 업데이트 0x80070005 접근 거부 오류 원인과 권한·서비스 복구 절차</h1>
+      <div class="fn-meta">최종 검수일: 2026-12-31 · 분류: 시스템·OS 오류 · 문서 유형: 표준 원인·점검 매뉴얼</div>
+      <div class="fn-lead">보안 누적 패치나 기능 업데이트 설치 중 0x80070005(E_ACCESSDENIED) 코드로 롤백될 때 시스템 배포 폴더, 레지스트리 권한, 서드파티 보안 락을 순서대로 해제하는 기준입니다.</div>
+      <figure class="fn-diagram" aria-label="오류 발생 및 진단 흐름도">
+  <svg viewBox="0 0 760 110" role="img" xmlns="http://www.w3.org/2000/svg">
+    <rect x="8" y="22" width="166" height="64" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+    <text x="91" y="50" text-anchor="middle" font-size="12" fill="#64748b" font-weight="600">STEP 01</text>
+    <text x="91" y="70" text-anchor="middle" font-size="13" fill="#0f172a" font-weight="700">업데이트 패키지 검증</text>
+    <line x1="174" y1="54" x2="200" y2="54" stroke="#475569" stroke-width="1.8"/>
+    <polygon points="198,49 206,54 198,59" fill="#475569"/>
+
+    <rect x="206" y="22" width="166" height="64" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+    <text x="289" y="50" text-anchor="middle" font-size="12" fill="#64748b" font-weight="600">STEP 02</text>
+    <text x="289" y="70" text-anchor="middle" font-size="13" fill="#0f172a" font-weight="700">시스템 폴더 쓰기 요청</text>
+    <line x1="372" y1="54" x2="398" y2="54" stroke="#475569" stroke-width="1.8"/>
+    <polygon points="396,49 404,54 396,59" fill="#475569"/>
+
+    <rect x="404" y="22" width="166" height="64" rx="8" fill="#eef2ff" stroke="#3730a3" stroke-width="1.5"/>
+    <text x="487" y="50" text-anchor="middle" font-size="12" fill="#4338ca" font-weight="600">STEP 03</text>
+    <text x="487" y="70" text-anchor="middle" font-size="13" fill="#1e1b4b" font-weight="700">ACL·백신 잠금 충돌</text>
+    <line x1="570" y1="54" x2="596" y2="54" stroke="#475569" stroke-width="1.8"/>
+    <polygon points="594,49 602,54 594,59" fill="#475569"/>
+
+    <rect x="602" y="22" width="150" height="64" rx="8" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
+    <text x="677" y="50" text-anchor="middle" font-size="12" fill="#047857" font-weight="600">DECISION</text>
+    <text x="677" y="70" text-anchor="middle" font-size="13" fill="#064e3b" font-weight="700">서비스 재설정 및 복구</text>
+  </svg>
+</figure>
+      <h2>핵심 코드·증상별 원인 및 1차 조치 요약표</h2>
+      <div class="fn-table-wrap">
+        <table class="fn-table">
+          <thead>
+            <tr>
+              <th>코드 / 발생 조건</th>
+              <th>시스템 판정 기준</th>
+              <th>주요 발생 원인</th>
+              <th>1차 자가 조치</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+  <td><strong>0x80070005 (설치 0~20%)</strong></td>
+  <td>SoftwareDistribution 캐시 폴더 쓰기 권한 손상 또는 파일 잠금</td>
+  <td>이전 업데이트 강제 종료, 실시간 랜섬웨어 보호 기능의 폴더 차단</td>
+  <td>wuauserv·bits 중지 후 배포 캐시 폴더 이름 변경</td>
+</tr>
+<tr>
+  <td><strong>0x80070005 (설치 70~95%)</strong></td>
+  <td>컴포넌트 저장소(WinSxS) 또는 시스템 레지스트리 키 ACL 불일치</td>
+  <td>클리너 프로그램의 권한 변조, TrustedInstaller 소유권 누락</td>
+  <td>DISM RestoreHealth 및 SFC 시스템 무결성 복구</td>
+</tr>
+<tr>
+  <td><strong>스토어 앱 갱신 시 동반</strong></td>
+  <td>사용자 AppData 로컬 패키지 디렉터리 권한 누락</td>
+  <td>계정 프로필 마이그레이션 오류 또는 표준 계정 권한 제한</td>
+  <td>관리자 세션 전환 및 wsreset 패키지 캐시 초기화</td>
+</tr>
+          </tbody>
+        </table>
+      </div>
+      <h2>1. 0x80070005(E_ACCESSDENIED) 코드의 정확한 의미</h2>
+<p>Windows 운영체제에서 0x80070005 코드는 Win32 오류 5번(ERROR_ACCESS_DENIED)이 COM HRESULT 형식으로 변환된 값입니다. 네트워크 서버가 응답하지 않아서 생기는 통신 오류가 아니라, 로컬 디스크에 이미 내려받은 패치 파일을 시스템 디렉터리나 레지스트리에 기록하려는 순간 권한 거부 또는 파일 독점 잠금(File Lock)에 막혔다는 뜻입니다.</p>
+<p>따라서 공유기를 재부팅하거나 윈도우를 바로 포맷할 필요가 없습니다. 대부분의 현상은 업데이트 에이전트(TrustedInstaller 및 SYSTEM 계정)가 접근해야 할 캐시 폴더를 외부 백신 모듈이 감시 중이거나, 직전 패치 도중 비정상 종료로 인해 임시 트랜잭션 잠금이 풀리지 않아 발생합니다.</p>
+<h2>2. 업데이트 배포 캐시 및 암호화 서비스 초기화 순서</h2>
+<p>첫 단계는 로그인한 계정이 실제 관리자(Administrator) 그룹에 속해 있는지 확인한 뒤, 서드파티 백신의 실시간 폴더 보호(특히 제어된 폴더 액세스 및 랜섬웨어 방어 모듈)를 패치 완료 시점까지 일시 중지하는 것입니다. 보안 프로그램이 시스템 서비스의 DLL 교체를 무단 변조로 오판하면 정확히 설치 막바지에 0x80070005를 반환합니다.</p>
+<p>그다음 관리자 권한 터미널(명령 프롬프트)을 열고 Windows Update(wuauserv), 암호화 서비스(cryptSvc), 백그라운드 전송 서비스(bits), MSI 설치 관리자(msiserver) 네 가지 서비스를 차례로 중지합니다. 서비스가 멈춘 상태에서 C:\Windows\SoftwareDistribution 폴더와 C:\Windows\System32\catroot2 폴더의 이름을 각각 .old 접미사로 변경해 기존 잠긴 캐시를 격리한 뒤 네 서비스를 다시 시작하면 깨끗한 배포 폴더가 자동 재생성됩니다.</p>
+<h2>3. 컴포넌트 저장소 복구와 재발 방지 점검 기준</h2>
+<p>캐시 폴더 초기화 후에도 동일한 누적 업데이트 KB 번호에서 다시 롤백된다면 시스템 파일 저장소 자체의 권한 테이블이나 매니페스트가 손상된 상태입니다. 관리자 터미널에서 DISM /Online /Cleanup-Image /RestoreHealth 명령을 먼저 실행해 윈도우 이미지 원본 구성 요소를 정상본으로 교체하고, 완료 직후 sfc /scannow로 보호된 시스템 파일의 소유권과 해시를 검증한 뒤 재부팅합니다.</p>
+<p>기업용 PC나 도메인 가입 환경에서 그룹 정책(GPO) 또는 WSUS 사내 배포 서버가 걸려 있을 때도 로컬 수동 업데이트 시 0x80070005가 발생할 수 있습니다. 위 두 단계(배포 폴더 초기화 + DISM/SFC 무결성 복구)를 모두 통과했는데도 특정 패치만 거부된다면, Microsoft Update 카탈로그에서 해당 KB의 독립 실행형 설치 패키지(.msu)를 내려받아 클린 부팅 상태에서 실행했을 때의 세부 이벤트 뷰어(Setup 로그) 오류 대상을 확인하는 것이 가장 정확합니다.</p>
+
+    </article>
+  </div>
+</main>
+<footer class="fn-footer">
+  <div class="fn-wrap fn-footer-inner">
+    <div class="fn-footer-meta">
+      <strong>FaultNotes (faultnotes.com)</strong>
+      <p>가전·운영체제·네트워크·차량 표준 에러코드의 발생 메커니즘과 안전한 자가 점검 절차를 기록하는 기술 레퍼런스 노트입니다. 본 사이트의 문서는 제조사 공식 서비스 매뉴얼을 보조하는 참고 자료이며, 고전압·가스·주행 안전 관련 수리는 반드시 공인 자격을 갖춘 전문 정비소를 통해 진행하시기 바랍니다.</p>
+    </div>
+    <div class="fn-footer-links">
+      <a href="../about.html">사이트 소개·편집원칙</a>
+      <a href="../privacy.html">개인정보처리방침</a>
+      <a href="../terms.html">이용약관</a>
+      <a href="../contact.html">문의·오류제보</a>
+      <a href="../sitemap.xml">Sitemap</a>
+    </div>
+    <p class="fn-copy">© 2026–2027 FaultNotes. Contact: <a href="mailto:qordltkr124@gmail.com">qordltkr124@gmail.com</a></p>
+  </div>
+</footer>
+</body>
+</html>
