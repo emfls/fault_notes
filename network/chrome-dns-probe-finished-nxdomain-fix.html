@@ -15,6 +15,28 @@
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
   <link rel="stylesheet" href="../assets/css/fn-core.css">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8830524482034754" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "DNS_PROBE_FINISHED_NXDOMAIN 오류 원인과 공유기·OS DNS 캐시 초기화 절차",
+  "description": "특정 웹사이트 또는 전체 도메인 접속 시 도메인 이름 해석이 존재하지 않음(Non-Existent Domain)으로 반환될 때 브라우저·OS·공유기 계층별 격리 진단 순서를 정리합니다.",
+  "datePublished": "2026-12-31",
+  "dateModified": "2026-12-31",
+  "inLanguage": "ko-KR",
+  "articleSection": "네트워크·통신",
+  "author": {
+    "@type": "Organization",
+    "name": "FaultNotes Engineering Reference"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "FaultNotes",
+    "url": "https://faultnotes.com/"
+  },
+  "mainEntityOfPage": "https://faultnotes.com/network/chrome-dns-probe-finished-nxdomain-fix.html"
+}
+  </script>
 </head>
 <body>
 <header class="fn-header">
@@ -102,6 +124,17 @@
 <p>다른 기기는 정상인데 특정 PC에서만 NXDOMAIN이 뜬다면 먼저 VPN 클라이언트나 프록시 확장 프로그램을 완전히 종료합니다. 사내망 VPN을 썼던 PC는 연결 해제 뒤에도 네트워크 어댑터 속성(IPv4)에 사내 전용 사설 DNS 주소가 남아 외부 도메인을 찾지 못하는 경우가 흔하므로, IPv4 DNS 설정을 [자동으로 받기] 또는 공용 DNS로 되돌려야 합니다.</p>
 <p>이어서 Windows는 명령 프롬프트에서 ipconfig /flushdns를, macOS는 터미널에서 sudo dscacheutil -flushcache와 sudo killall -HUP mDNSResponder를 실행해 OS 리졸버 캐시를 비웁니다. 마지막으로 크롬·엣지 주소창의 net-internals DNS 메뉴에서 호스트 캐시를 비우고, 시스템의 hosts 파일(Windows는 drivers\etc\hosts, macOS는 /etc/hosts)에 해당 도메인이 수동으로 묶여 있지 않은지 확인하면 재발 없이 복구됩니다.</p>
 
+    
+      <section class="fn-related" aria-label="관련 에러코드 진단 노트">
+        <h2>같은 분야(네트워크·통신) 연관 에러코드 진단 노트</h2>
+        <ul class="fn-related-list">
+          <li><a href="./chrome-err-connection-timed-out-mtu-firewall-fix.html"><strong>[NETWORK]</strong> Chrome ERR_CONNECTION_TIMED_OUT, 방화벽과 공유기 MTU를 구분하는 비교법</a></li>
+          <li><a href="./chrome-err-ssl-protocol-error-tls-time-fix.html"><strong>[ERR_SSL]</strong> ERR_SSL_PROTOCOL_ERROR 원인과 시스템 시각·TLS 버전·QUIC 프로토콜 충돌 초기화</a></li>
+          <li><a href="./chrome-err-too-many-redirects-cookie-hsts-loop-fix.html"><strong>[NETWORK]</strong> ERR_TOO_MANY_REDIRECTS, 로그인 쿠키와 HTTPS 리디렉션 루프 구별하기</a></li>
+          <li><a href="./http-502-504-bad-gateway-timeout-origin-isolation.html"><strong>[NETWORK]</strong> HTTP 502·504 차이와 프록시·원본 서버 장애 구간 찾는 순서</a></li>
+          <li><a href="./index.html">네트워크·통신 전체 목록 보기 →</a></li>
+        </ul>
+      </section>
     </article>
   </div>
 </main>
@@ -116,6 +149,8 @@
       <a href="../privacy.html">개인정보처리방침</a>
       <a href="../terms.html">이용약관</a>
       <a href="../contact.html">문의·오류제보</a>
+      <a href="../sitemap.html">전체 문서 목차</a>
+      <a href="../rss.xml">RSS</a>
       <a href="../sitemap.xml">Sitemap</a>
     </div>
     <p class="fn-copy">© 2026–2027 FaultNotes. Contact: <a href="mailto:qordltkr124@gmail.com">qordltkr124@gmail.com</a></p>

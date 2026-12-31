@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>엔진경고등 P0171 뱅크1 희박 연소 코드 원인과 흡기 도둑공기·MAF 센서·연료압 진단 기준 | FaultNotes</title>
+  <meta name="description" content="연료보다 공기가 많다고 판단할 때 뜨는 P0171의 뜻을 설명하고, 연료 보정값으로 흡기 누설, MAF 센서, 연료압 문제를 구분하는 순서를 정리합니다.">
+  <link rel="canonical" href="https://faultnotes.com/obd/obd2-p0171-system-too-lean-bank1-diagnosis.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:site_name" content="FaultNotes">
+  <meta property="og:title" content="엔진경고등 P0171 뱅크1 희박 연소 코드 원인과 흡기 도둑공기·MAF 센서·연료압 진단 기준 | FaultNotes">
+  <meta property="og:description" content="연료보다 공기가 많다고 판단할 때 뜨는 P0171의 뜻을 설명하고, 연료 보정값으로 흡기 누설, MAF 센서, 연료압 문제를 구분하는 순서를 정리합니다.">
+  <meta property="og:url" content="https://faultnotes.com/obd/obd2-p0171-system-too-lean-bank1-diagnosis.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="stylesheet" href="../assets/css/fn-core.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8830524482034754" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "엔진경고등 P0171 뱅크1 희박 연소 코드 원인과 흡기 도둑공기·MAF 센서·연료압 진단 기준",
+  "description": "연료보다 공기가 많다고 판단할 때 뜨는 P0171의 뜻을 설명하고, 연료 보정값으로 흡기 누설, MAF 센서, 연료압 문제를 구분하는 순서를 정리합니다.",
+  "datePublished": "2026-12-31",
+  "dateModified": "2026-12-31",
+  "inLanguage": "ko-KR",
+  "articleSection": "차량 OBD-II",
+  "author": {
+    "@type": "Organization",
+    "name": "FaultNotes Engineering Reference"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "FaultNotes",
+    "url": "https://faultnotes.com/"
+  },
+  "mainEntityOfPage": "https://faultnotes.com/obd/obd2-p0171-system-too-lean-bank1-diagnosis.html"
+}
+  </script>
+</head>
+<body>
+<header class="fn-header">
+  <div class="fn-wrap fn-header-inner">
+    <a href="../index.html" class="fn-brand"><span class="fn-logo">FN</span><span>FaultNotes</span></a>
+    <nav class="fn-nav" aria-label="주요 카테고리">
+      <a href="../appliance/index.html">생활가전 코드</a><a href="../system/index.html">시스템·OS 오류</a><a href="../network/index.html">네트워크·통신</a><a href="../obd/index.html">차량 OBD-II</a>
+      <a href="../about.html">소개</a>
+    </nav>
+  </div>
+</header>
+<main class="fn-main">
+  <div class="fn-wrap">
+    <article class="fn-article">
+      <div class="fn-breadcrumb"><a href="../index.html">홈</a> / <a href="./index.html">차량 OBD-II</a></div>
+      <span class="fn-badge">P0171</span>
+      <h1>엔진경고등 P0171 뱅크1 희박 연소 코드 원인과 흡기 도둑공기·MAF 센서·연료압 진단 기준</h1>
+      <div class="fn-meta">최종 검수일: 2026-12-31 · 분류: 차량 OBD-II · 문서 유형: 표준 원인·점검 매뉴얼</div>
+      <div class="fn-lead">연료보다 공기가 많다고 판단할 때 뜨는 P0171의 뜻을 설명하고, 연료 보정값으로 흡기 누설, MAF 센서, 연료압 문제를 구분하는 순서를 정리합니다.</div>
+      <figure class="fn-diagram" aria-label="오류 발생 및 진단 흐름도">
+  <svg viewBox="0 0 760 110" role="img" xmlns="http://www.w3.org/2000/svg">
+    <rect x="8" y="22" width="166" height="64" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+    <text x="91" y="50" text-anchor="middle" font-size="12" fill="#64748b" font-weight="600">STEP 01</text>
+    <text x="91" y="70" text-anchor="middle" font-size="13" fill="#0f172a" font-weight="700">코드·프리즈 저장</text>
+    <line x1="174" y1="54" x2="200" y2="54" stroke="#475569" stroke-width="1.8"/>
+    <polygon points="198,49 206,54 198,59" fill="#475569"/>
+
+    <rect x="206" y="22" width="166" height="64" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+    <text x="289" y="50" text-anchor="middle" font-size="12" fill="#64748b" font-weight="600">STEP 02</text>
+    <text x="289" y="70" text-anchor="middle" font-size="13" fill="#0f172a" font-weight="700">공회전 보정값 확인</text>
+    <line x1="372" y1="54" x2="398" y2="54" stroke="#475569" stroke-width="1.8"/>
+    <polygon points="396,49 404,54 396,59" fill="#475569"/>
+
+    <rect x="404" y="22" width="166" height="64" rx="8" fill="#eef2ff" stroke="#3730a3" stroke-width="1.5"/>
+    <text x="487" y="50" text-anchor="middle" font-size="12" fill="#4338ca" font-weight="600">STEP 03</text>
+    <text x="487" y="70" text-anchor="middle" font-size="13" fill="#1e1b4b" font-weight="700">2,500rpm 값과 비교</text>
+    <line x1="570" y1="54" x2="596" y2="54" stroke="#475569" stroke-width="1.8"/>
+    <polygon points="594,49 602,54 594,59" fill="#475569"/>
+
+    <rect x="602" y="22" width="150" height="64" rx="8" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
+    <text x="677" y="50" text-anchor="middle" font-size="12" fill="#047857" font-weight="600">DECISION</text>
+    <text x="677" y="70" text-anchor="middle" font-size="13" fill="#064e3b" font-weight="700">누설·연료압 정비</text>
+  </svg>
+</figure>
+      <h2>핵심 코드·증상별 원인 및 1차 조치 요약표</h2>
+      <div class="fn-table-wrap">
+        <table class="fn-table">
+          <thead>
+            <tr>
+              <th>코드 / 발생 조건</th>
+              <th>시스템 판정 기준</th>
+              <th>주요 발생 원인</th>
+              <th>1차 자가 조치</th>
+            </tr>
+          </thead>
+          <tbody>
+<tr>
+  <td><strong>공회전에서만 보정값이 높음</strong></td>
+  <td>회전수를 올리면 보정값이 정상에 가까워짐</td>
+  <td>진공 호스 균열, 흡기 매니폴드 개스킷 누설</td>
+  <td>호스 빠짐과 갈라짐을 눈으로 확인</td>
+</tr>
+<tr>
+  <td><strong>회전수를 올릴수록 높아짐</strong></td>
+  <td>실제보다 적은 공기량이나 부족한 연료로 계산됨</td>
+  <td>MAF 센서 오염, 연료 필터 막힘, 펌프 약화</td>
+  <td>에어필터·덕트 확인 후 연료압 측정</td>
+</tr>
+<tr>
+  <td><strong>P0171과 P0174가 함께 발생</strong></td>
+  <td>양쪽 뱅크가 모두 희박함</td>
+  <td>MAF 센서, 공통 흡기 누설, 연료압 저하</td>
+  <td>양쪽에 공통인 부품부터 점검</td>
+</tr>
+          </tbody>
+        </table>
+      </div>
+      <h2>1. P0171이 켜지는 원리</h2>
+<p>엔진 제어 장치는 산소센서를 보며 연료량을 계속 고칩니다. 배기가스에 산소가 많으면 연료를 더 뿜고, 이 보정이 허용 범위를 넘은 채 이어지면 P0171을 저장합니다. 뱅크1은 1번 실린더가 있는 쪽입니다. 직렬 4기통은 보통 뱅크가 하나뿐입니다.</p>
+<p>보정값은 단기(STFT)와 장기(LTFT)로 나뉩니다. 둘을 더한 값이 0에 가까우면 정상이고, 플러스가 클수록 연료를 더 넣고 있다는 뜻입니다. 대체로 10%를 넘게 유지되면 원인을 찾아볼 만하고, 코드가 켜지는 기준은 25% 안팎인 차가 많습니다. 정확한 기준은 차종별 정비 지침을 따릅니다.</p>
+<p>산소센서는 결과를 알려 주는 부품입니다. 희박 코드가 떴다고 산소센서부터 바꾸면 원인이 그대로 남는 일이 많습니다.</p>
+<p>희박하다는 것은 반드시 공기가 더 들어왔다는 뜻이 아닙니다. 연료가 덜 나와도, 센서가 공기량을 적게 알려 줘도 같은 코드가 뜹니다. 산소센서 앞쪽 배기관이 새면 바깥 공기가 섞여 희박한 것처럼 보이기도 합니다. 그래서 부품을 고르기 전에 어느 조건에서 값이 커지는지를 먼저 봅니다.</p>
+<h2>2. 스캐너로 보정값을 비교하는 순서</h2>
+<p>코드를 지우기 전에 프리즈 프레임을 저장합니다. 코드가 뜬 순간의 회전수, 속도, 냉각수 온도가 남아 있어 같은 조건을 다시 만들 수 있습니다. 엔진을 충분히 데운 뒤 공회전에서 STFT와 LTFT를 적습니다.</p>
+<p>이어서 안전한 곳에 세우고 변속기를 P에 둔 채 2,500rpm을 유지하며 값을 다시 봅니다. 공회전에서 높던 값이 크게 내려가면 흡기 누설 쪽입니다. 새는 공기의 양은 비슷한데 전체 공기량이 늘어 영향이 줄기 때문입니다.</p>
+<p>반대로 값이 그대로이거나 올라가면 공기량을 적게 재는 MAF 센서나 연료 공급 부족을 의심합니다. 언덕이나 가속에서 힘이 떨어진다면 연료압 점검을 먼저 합니다.</p>
+<p>스캐너에서 MAF 값도 함께 봅니다. 데워진 엔진의 공회전에서는 초당 그램 값이 배기량(리터)과 비슷한 수준인 차가 많습니다. 2.0리터 엔진이 이보다 뚜렷하게 낮은 값을 보이면 센서 오염이나 센서 뒤쪽 누설을 의심할 수 있습니다. 차종마다 차이가 있으므로 이 값 하나로 센서 고장을 확정하지는 마세요.</p>
+<p>측정할 때는 에어컨을 끄고, 바퀴를 고정한 환기되는 장소에서 하세요. 닫힌 차고에서 시동을 걸어 두면 배기가스에 중독될 수 있습니다.</p>
+<h2>3. 부품별 확인과 정비소에 맡길 기준</h2>
+<p>흡기 누설은 시동을 끄고 진공 호스, 에어클리너 뒤쪽 덕트, PCV 호스를 손으로 살피는 것부터 합니다. 최근 필터를 갈았다면 덕트가 덜 끼워졌는지 봅니다. 가연성 스프레이를 뿌려 찾는 방법은 뜨거운 엔진에서 불이 날 수 있으므로, 정비소의 연기 누설 검사를 권합니다.</p>
+<p>MAF 센서는 전용 세정제로만 닦고 완전히 말린 뒤 끼웁니다. 가는 열선을 손이나 면봉으로 건드리면 망가집니다. 청소 뒤 보정값이 내려가지 않는다면 센서를 사기 전에 누설과 연료압을 먼저 확인합니다.</p>
+<p>연료 라인에는 높은 압력이 걸려 있어 직접 풀면 안 됩니다. 경고등이 깜빡이거나 엔진이 심하게 떨리면 실화로 촉매가 상할 수 있으니 운행을 줄이고 바로 점검받으세요. 정비 뒤에는 코드를 지우고 며칠 달린 다음 LTFT가 0 근처로 돌아왔는지 확인해야 끝난 것입니다.</p>
+<p>연료압은 게이지로 재거나 스캐너에 나오는 목표 압력과 실제 압력을 비교합니다. 공회전에서는 맞다가 가속할 때 실제 압력이 처진다면 펌프나 필터 쪽입니다. 정비소에는 코드 번호만 말하지 말고 공회전과 2,500rpm에서 적은 보정값을 함께 보여 주세요. 부품을 차례로 바꿔 보는 수리를 줄일 수 있습니다.</p>
+
+    
+      <section class="fn-related" aria-label="관련 에러코드 진단 노트">
+        <h2>같은 분야(차량 OBD-II) 연관 에러코드 진단 노트</h2>
+        <ul class="fn-related-list">
+          <li><a href="./obd2-p0300-random-multiple-cylinder-misfire-diagnosis.html"><strong>[P0300]</strong> 엔진경고등 P0300 다기통 임의 실화 코드 원인과 점화코일·인젝터·연료압 판별 기준</a></li>
+          <li><a href="./obd2-p0401-egr-flow-insufficient-carbon-clog-diagnosis.html"><strong>[OBD]</strong> P0401 EGR 유량 부족, 밸브가 움직여도 카본 막힘이 남는 이유</a></li>
+          <li><a href="./obd2-p0420-catalyst-system-efficiency-diagnosis.html"><strong>[P0420]</strong> 엔진경고등 P0420 촉매 시스템 효율 저하 코드 원인과 산소센서 판별 기준</a></li>
+          <li><a href="./obd2-p0455-p0442-evap-emission-leak-gas-cap-diagnosis.html"><strong>[OBD]</strong> P0455·P0442 증발가스 누설, 주유구 캡과 퍼지 밸브를 가르는 단서</a></li>
+          <li><a href="./index.html">차량 OBD-II 전체 목록 보기 →</a></li>
+        </ul>
+      </section>
+    </article>
+  </div>
+</main>
+<footer class="fn-footer">
+  <div class="fn-wrap fn-footer-inner">
+    <div class="fn-footer-meta">
+      <strong>FaultNotes (faultnotes.com)</strong>
+      <p>가전·운영체제·네트워크·차량 표준 에러코드의 발생 메커니즘과 안전한 자가 점검 절차를 기록하는 기술 레퍼런스 노트입니다. 본 사이트의 문서는 제조사 공식 서비스 매뉴얼을 보조하는 참고 자료이며, 고전압·가스·주행 안전 관련 수리는 반드시 공인 자격을 갖춘 전문 정비소를 통해 진행하시기 바랍니다.</p>
+    </div>
+    <div class="fn-footer-links">
+      <a href="../about.html">사이트 소개·편집원칙</a>
+      <a href="../privacy.html">개인정보처리방침</a>
+      <a href="../terms.html">이용약관</a>
+      <a href="../contact.html">문의·오류제보</a>
+      <a href="../sitemap.html">전체 문서 목차</a>
+      <a href="../rss.xml">RSS</a>
+      <a href="../sitemap.xml">Sitemap</a>
+    </div>
+    <p class="fn-copy">© 2026–2027 FaultNotes. Contact: <a href="mailto:qordltkr124@gmail.com">qordltkr124@gmail.com</a></p>
+  </div>
+</footer>
+</body>
+</html>

@@ -3,15 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>네트워크·통신 진단 아카이브 | FaultNotes</title>
-  <meta name="description" content="브라우저 연결 실패 코드(DNS·SSL·HTTP), 공유기 DHCP·NAT 할당 오류 및 패킷 경로 점검">
+  <title>네트워크·통신 진단 아카이브 (7편) | FaultNotes</title>
+  <meta name="description" content="브라우저 연결 실패 코드(DNS·SSL·HTTP), 와이파이 169.254 APIPA·공유기 DHCP·NAT 할당 오류 및 패킷 경로 점검">
   <link rel="canonical" href="https://faultnotes.com/network/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ko_KR">
   <meta property="og:site_name" content="FaultNotes">
-  <meta property="og:title" content="네트워크·통신 진단 아카이브 | FaultNotes">
-  <meta property="og:description" content="브라우저 연결 실패 코드(DNS·SSL·HTTP), 공유기 DHCP·NAT 할당 오류 및 패킷 경로 점검">
+  <meta property="og:title" content="네트워크·통신 진단 아카이브 (7편) | FaultNotes">
+  <meta property="og:description" content="브라우저 연결 실패 코드(DNS·SSL·HTTP), 와이파이 169.254 APIPA·공유기 DHCP·NAT 할당 오류 및 패킷 경로 점검">
   <meta property="og:url" content="https://faultnotes.com/network/">
+  <link rel="alternate" type="application/rss+xml" title="FaultNotes RSS" href="https://faultnotes.com/rss.xml">
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
   <link rel="stylesheet" href="../assets/css/fn-core.css">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8830524482034754" crossorigin="anonymous"></script>
@@ -22,7 +23,7 @@
     <a href="../index.html" class="fn-brand"><span class="fn-logo">FN</span><span>FaultNotes</span></a>
     <nav class="fn-nav" aria-label="주요 카테고리">
       <a href="../appliance/index.html">생활가전 코드</a><a href="../system/index.html">시스템·OS 오류</a><a href="../network/index.html">네트워크·통신</a><a href="../obd/index.html">차량 OBD-II</a>
-      <a href="../about.html">소개</a>
+      <a href="../sitemap.html">전체 목차</a><a href="../about.html">소개</a>
     </nav>
   </div>
 </header>
@@ -30,15 +31,45 @@
   <div class="fn-wrap">
     <section class="fn-hero">
       <div class="fn-breadcrumb"><a href="../index.html">홈</a> / 네트워크·통신</div>
-      <h1>네트워크·통신 진단 아카이브</h1>
-      <p>브라우저 연결 실패 코드(DNS·SSL·HTTP), 공유기 DHCP·NAT 할당 오류 및 패킷 경로 점검</p>
+      <h1>네트워크·통신 진단 아카이브 <span class="fn-count-pill">총 7편</span></h1>
+      <p>브라우저 연결 실패 코드(DNS·SSL·HTTP), 와이파이 169.254 APIPA·공유기 DHCP·NAT 할당 오류 및 패킷 경로 점검</p>
     </section>
     <section class="fn-list">
       <article class="fn-card">
-  <span class="fn-badge">NXDOMAIN</span>
-  <h2><a href="./chrome-dns-probe-finished-nxdomain-fix.html">DNS_PROBE_FINISHED_NXDOMAIN 오류 원인과 공유기·OS DNS 캐시 초기화 절차</a></h2>
-  <p>특정 웹사이트 또는 전체 도메인 접속 시 도메인 이름 해석이 존재하지 않음(Non-Existent Domain)으로 반환될 때 브라우저·OS·공유기 계층별 격리 진단 순서를 정리합니다.</p>
-</article>
+        <span class="fn-badge">NXDOMAIN</span>
+        <h2><a href="./chrome-dns-probe-finished-nxdomain-fix.html">DNS_PROBE_FINISHED_NXDOMAIN 오류 원인과 공유기·OS DNS 캐시 초기화 절차</a></h2>
+        <p>특정 웹사이트 또는 전체 도메인 접속 시 도메인 이름 해석이 존재하지 않음(Non-Existent Domain)으로 반환될 때 브라우저·OS·공유기 계층별 격리 진단 순서를 정리합니다.</p>
+      </article>
+      <article class="fn-card">
+        <span class="fn-badge">NETWORK</span>
+        <h2><a href="./chrome-err-connection-timed-out-mtu-firewall-fix.html">Chrome ERR_CONNECTION_TIMED_OUT, 방화벽과 공유기 MTU를 구분하는 비교법</a></h2>
+        <p>특정 사이트에서만 연결 시간이 초과될 때는 기기와 회선을 하나씩 바꿔 봅니다. 첫 연결부터 실패하는지, 작은 응답은 받지만 큰 파일에서만 멈추는지에 따라 확인할 네트워크 구간이 달라집니다.</p>
+      </article>
+      <article class="fn-card">
+        <span class="fn-badge">ERR_SSL</span>
+        <h2><a href="./chrome-err-ssl-protocol-error-tls-time-fix.html">ERR_SSL_PROTOCOL_ERROR 원인과 시스템 시각·TLS 버전·QUIC 프로토콜 충돌 초기화</a></h2>
+        <p>크롬에서 안전한 연결을 만들지 못할 때 뜨는 ERR_SSL_PROTOCOL_ERROR의 원인을 사이트·PC·네트워크로 나누고, 시각과 TLS, QUIC 설정을 점검하는 순서를 정리합니다.</p>
+      </article>
+      <article class="fn-card">
+        <span class="fn-badge">NETWORK</span>
+        <h2><a href="./chrome-err-too-many-redirects-cookie-hsts-loop-fix.html">ERR_TOO_MANY_REDIRECTS, 로그인 쿠키와 HTTPS 리디렉션 루프 구별하기</a></h2>
+        <p>로그인 후에만 되돌아오면 해당 사이트의 세션 범위를 확인합니다. 새 창과 다른 기기에서도 같은 두 주소가 반복되면 주소 통합 규칙과 프록시의 SSL 모드를 순서대로 비교하는 편이 빠릅니다.</p>
+      </article>
+      <article class="fn-card">
+        <span class="fn-badge">NETWORK</span>
+        <h2><a href="./http-502-504-bad-gateway-timeout-origin-isolation.html">HTTP 502·504 차이와 프록시·원본 서버 장애 구간 찾는 순서</a></h2>
+        <p>502는 게이트웨이가 다음 서버에서 유효한 응답을 받지 못한 경우, 504는 필요한 응답을 제때 받지 못한 경우입니다. 응답을 만든 지점과 지연이 시작된 지점은 다를 수 있어 요청 한 건의 시간을 맞춰 봐야 합니다.</p>
+      </article>
+      <article class="fn-card">
+        <span class="fn-badge">NETWORK</span>
+        <h2><a href="./router-nat-type-3-strict-upnp-double-nat-fix.html">게임기 NAT Type 3·Strict, 이중 공유기와 통신사 NAT 구분하기</a></h2>
+        <p>다운로드는 빠른데 특정 친구의 방에만 들어가지 못한다면 공유기가 몇 번 주소를 변환하는지 확인합니다. 집 안의 이중 NAT와 통신사의 주소 공유는 같은 설정으로 해결되지 않습니다.</p>
+      </article>
+      <article class="fn-card">
+        <span class="fn-badge">169.254.x.x / APIPA</span>
+        <h2><a href="./wifi-dhcp-ip-assignment-failed-169-254-apipa-fix.html">와이파이 IP 할당 실패 및 169.254.x.x(APIPA) 자체 할당 주소 원인과 공유기 DHCP 복구 절차</a></h2>
+        <p>무선·유선 네트워크 연결 후 인터넷 없음 상태와 함께 IPv4 주소가 169.254.x.x(RFC 3927 링크 로컬 APIPA)로 잡힐 때 DHCP DORA 핸드셰이크 실패 지점을 단말·스위치·공유기 계층별로 격리하고 복구하는 절차를 정리합니다.</p>
+      </article>
     </section>
   </div>
 </main>
@@ -53,6 +84,8 @@
       <a href="../privacy.html">개인정보처리방침</a>
       <a href="../terms.html">이용약관</a>
       <a href="../contact.html">문의·오류제보</a>
+      <a href="../sitemap.html">전체 문서 목차</a>
+      <a href="../rss.xml">RSS</a>
       <a href="../sitemap.xml">Sitemap</a>
     </div>
     <p class="fn-copy">© 2026–2027 FaultNotes. Contact: <a href="mailto:qordltkr124@gmail.com">qordltkr124@gmail.com</a></p>

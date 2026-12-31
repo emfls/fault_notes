@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Windows 업데이트 0x800f0922 설치 실패 원인과 EFI 시스템 예약 파티션 용량·.NET 서비스 복구 | FaultNotes</title>
+  <meta name="description" content="Windows 누적 보안 패치 및 기능 업데이트가 95~99% 구간에서 0x800f0922(CBS_E_INSTALLERS_FAILED) 코드로 롤백될 때 EFI 시스템 파티션 여유 공간 확보, App Readiness 서비스 활성화, .NET 구성 요소 복구 순서를 정리합니다.">
+  <link rel="canonical" href="https://faultnotes.com/system/windows-update-0x800f0922-efi-partition-servicing-fix.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:site_name" content="FaultNotes">
+  <meta property="og:title" content="Windows 업데이트 0x800f0922 설치 실패 원인과 EFI 시스템 예약 파티션 용량·.NET 서비스 복구 | FaultNotes">
+  <meta property="og:description" content="Windows 누적 보안 패치 및 기능 업데이트가 95~99% 구간에서 0x800f0922(CBS_E_INSTALLERS_FAILED) 코드로 롤백될 때 EFI 시스템 파티션 여유 공간 확보, App Readiness 서비스 활성화, .NET 구성 요소 복구 순서를 정리합니다.">
+  <meta property="og:url" content="https://faultnotes.com/system/windows-update-0x800f0922-efi-partition-servicing-fix.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="stylesheet" href="../assets/css/fn-core.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8830524482034754" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Windows 업데이트 0x800f0922 설치 실패 원인과 EFI 시스템 예약 파티션 용량·.NET 서비스 복구",
+  "description": "Windows 누적 보안 패치 및 기능 업데이트가 95~99% 구간에서 0x800f0922(CBS_E_INSTALLERS_FAILED) 코드로 롤백될 때 EFI 시스템 파티션 여유 공간 확보, App Readiness 서비스 활성화, .NET 구성 요소 복구 순서를 정리합니다.",
+  "datePublished": "2026-12-31",
+  "dateModified": "2026-12-31",
+  "inLanguage": "ko-KR",
+  "articleSection": "시스템·OS 오류",
+  "author": {
+    "@type": "Organization",
+    "name": "FaultNotes Engineering Reference"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "FaultNotes",
+    "url": "https://faultnotes.com/"
+  },
+  "mainEntityOfPage": "https://faultnotes.com/system/windows-update-0x800f0922-efi-partition-servicing-fix.html"
+}
+  </script>
+</head>
+<body>
+<header class="fn-header">
+  <div class="fn-wrap fn-header-inner">
+    <a href="../index.html" class="fn-brand"><span class="fn-logo">FN</span><span>FaultNotes</span></a>
+    <nav class="fn-nav" aria-label="주요 카테고리">
+      <a href="../appliance/index.html">생활가전 코드</a><a href="../system/index.html">시스템·OS 오류</a><a href="../network/index.html">네트워크·통신</a><a href="../obd/index.html">차량 OBD-II</a>
+      <a href="../about.html">소개</a>
+    </nav>
+  </div>
+</header>
+<main class="fn-main">
+  <div class="fn-wrap">
+    <article class="fn-article">
+      <div class="fn-breadcrumb"><a href="../index.html">홈</a> / <a href="./index.html">시스템·OS 오류</a></div>
+      <span class="fn-badge">0x800f0922</span>
+      <h1>Windows 업데이트 0x800f0922 설치 실패 원인과 EFI 시스템 예약 파티션 용량·.NET 서비스 복구</h1>
+      <div class="fn-meta">최종 검수일: 2026-12-31 · 분류: 시스템·OS 오류 · 문서 유형: 표준 원인·점검 매뉴얼</div>
+      <div class="fn-lead">누적 업데이트 다운로드가 끝난 뒤 재부팅 커밋 단계(95~99%)에서 변경 내용을 취소하며 0x800f0922 오류를 반환한다면, C 드라이브 여유 공간이 아니라 100MB 크기의 숨김 EFI 시스템 파티션 용량 고갈 또는 CBS 고급 설치 관리자(.NET·App Readiness) 실행 실패를 우선 격리해야 합니다.</div>
+      <figure class="fn-diagram" aria-label="0x800f0922 CBS 설치 실패 진단 흐름도">
+        <svg viewBox="0 0 760 110" role="img" xmlns="http://www.w3.org/2000/svg">
+          <rect x="8" y="22" width="166" height="64" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+          <text x="91" y="50" text-anchor="middle" font-size="12" fill="#64748b" font-weight="600">STEP 01</text>
+          <text x="91" y="70" text-anchor="middle" font-size="13" fill="#0f172a" font-weight="700">CBS 커밋 중 롤백 감지</text>
+          <line x1="174" y1="54" x2="200" y2="54" stroke="#475569" stroke-width="1.8"/>
+          <polygon points="198,49 206,54 198,59" fill="#475569"/>
+
+          <rect x="206" y="22" width="166" height="64" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+          <text x="289" y="50" text-anchor="middle" font-size="12" fill="#64748b" font-weight="600">STEP 02</text>
+          <text x="289" y="70" text-anchor="middle" font-size="13" fill="#0f172a" font-weight="700">EFI 여유 용량(20MB+) 확인</text>
+          <line x1="372" y1="54" x2="398" y2="54" stroke="#475569" stroke-width="1.8"/>
+          <polygon points="396,49 404,54 396,59" fill="#475569"/>
+
+          <rect x="404" y="22" width="166" height="64" rx="8" fill="#eef2ff" stroke="#3730a3" stroke-width="1.5"/>
+          <text x="487" y="50" text-anchor="middle" font-size="12" fill="#4338ca" font-weight="600">STEP 03</text>
+          <text x="487" y="70" text-anchor="middle" font-size="13" fill="#1e1b4b" font-weight="700">AppReadiness·.NET 점검</text>
+          <line x1="570" y1="54" x2="596" y2="54" stroke="#475569" stroke-width="1.8"/>
+          <polygon points="594,49 602,54 594,59" fill="#475569"/>
+
+          <rect x="602" y="22" width="150" height="64" rx="8" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
+          <text x="677" y="50" text-anchor="middle" font-size="12" fill="#047857" font-weight="600">DECISION</text>
+          <text x="677" y="70" text-anchor="middle" font-size="13" fill="#064e3b" font-weight="700">DISM 정합성 복구·재설치</text>
+        </svg>
+      </figure>
+      <h2>핵심 코드·증상별 원인 및 1차 조치 요약표</h2>
+      <div class="fn-table-wrap">
+        <table class="fn-table">
+          <thead>
+            <tr>
+              <th>발생 시점 / 대상 패치</th>
+              <th>CBS 내부 판정 기준</th>
+              <th>주요 발생 원인</th>
+              <th>1차 표준 조치</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>재부팅 후 96~99% 롤백</strong></td>
+              <td>부트 매니저·Secure Boot DBX 갱신 중 디스크 쓰기 공간 부족 발생</td>
+              <td>100MB EFI 시스템 파티션 내 제조사 BIOS 백업·다국어 폰트 누적으로 여유 15MB 미만</td>
+              <td>관리자 mountvol 마운트 후 불필요 부트 폰트·구형 BIOS 로그 정리</td>
+            </tr>
+            <tr>
+              <td><strong>.NET 누적 패치 단독 실패</strong></td>
+              <td>CBS 고급 인스톨러가 .NET 런타임 기능 트리 등록 중 비정상 종료</td>
+              <td>Windows 기능(.NET 3.5/4.8) 레지스트리 손상 또는 App Readiness 서비스 사용 안 함</td>
+              <td>App Readiness 수동 전환 및 optionalfeatures에서 .NET 재활성화</td>
+            </tr>
+            <tr>
+              <td><strong>다운로드 직후 즉시 0x800f0922</strong></td>
+              <td>원격 구성 요소 저장소 서명 검증 또는 가상 스위치 바인딩 타임아웃</td>
+              <td>상시 연결된 서드파티 VPN 터널 간섭, Hyper-V 가상 어댑터 트랜잭션 충돌</td>
+              <td>VPN 연결 종료 후 DISM RestoreHealth 및 sfc 순차 실행</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <h2>1. CBS_E_INSTALLERS_FAILED(0x800f0922) 코드의 내부 판정 원리</h2>
+      <p>Windows 구성 요소 기반 서비싱(Component-Based Servicing, CBS) 아키텍처에서 16진수 코드 0x800f0922는 심볼명 CBS_E_INSTALLERS_FAILED로 정의됩니다. 이는 업데이트 패키지(.msu 또는 .cab) 자체의 다운로드가 깨진 오류(예: 0x8007000d)와 달리, 파일 압축 해제까지는 정상 통과했으나 실제 시스템 영역에 변경분을 반영하는 커밋 인스톨러(Advanced Installer) 하나 이상이 실패 코드를 반환했음을 의미합니다.</p>
+      <p>정확한 실패 지점은 C:\Windows\Logs\CBS\CBS.log 파일에서 Error 또는 0x800f0922 문자열을 검색해 즉시 특정할 수 있습니다. 실무에서 가장 높은 비중을 차지하는 원인은 최신 Windows 10·11 보안 패치가 UEFI 부팅 로더와 Secure Boot 취약점 차단 목록(DBX)을 함께 갱신할 때, 기본 크기가 100MB에 불과한 FAT32 형식의 EFI 시스템 파티션(ESP)에 최소 20~30MB의 여유 공간이 남아 있지 않아 부트 파일 복사가 중단되는 현상입니다. 특히 메인보드 제조사의 자동 펌웨어 업데이트 도구가 EFI\HP, EFI\Dell, EFI\ASUS 하위 폴더에 수십 메가바이트의 BIOS 백업 이미지를 남겨 둔 PC에서 집중적으로 재현됩니다.</p>
+      <h2>2. EFI 시스템 파티션 여유 용량 확보 및 서비스 계층 복구 절차</h2>
+      <p>첫 번째 점검은 EFI 파티션의 실제 잔여 용량을 확인하는 것입니다. 디스크 관리(diskmgmt.msc)에서는 FAT32 EFI 파티션의 실제 사용량이 100% 비어 있는 것처럼 잘못 표시되는 경우가 많으므로, 반드시 관리자 권한 명령 프롬프트(cmd)를 열어 확인해야 합니다. 관리자 콘솔에서 mountvol Y: /s 명령을 실행하면 숨겨져 있던 EFI 파티션에 임시 드라이브 문자 Y:가 부여됩니다. 이어서 Y:를 입력해 이동한 뒤 dir 명령으로 마지막 줄의 남음(bytes free) 수치를 확인합니다. 여유 공간이 20MB(약 20,971,520바이트) 미만이라면 cd EFI\Microsoft\Boot\Fonts 경로로 이동해 부팅 복구 화면용 다국어 비트맵 폰트(del *.*)를 정리하거나, 제조사 폴더 내 오래된 BIOS 캡슐 백업 파일만 선별 정리해 약 15~30MB의 안전 여유분을 확보할 수 있습니다. 단, Bootmgfw.efi와 BCD 저장소 본체는 부팅 필수 파일이므로 절대 삭제해서는 안 되며, 점검이 끝나면 C:로 복귀한 뒤 mountvol Y: /d 명령으로 마운트를 안전하게 해제합니다.</p>
+      <p>두 번째 점검은 App Readiness 서비스와 VPN 어댑터 격리입니다. 일부 최적화 스크립트나 보안 하드닝 도구에 의해 서비스 콘솔(services.msc)의 App Readiness 항목이 사용 안 함(Disabled)으로 잠겨 있으면, 사용자 로그인 준비 단계에서 실행되는 CBS 설치 관리자가 타임아웃과 함께 0x800f0922를 반환합니다. services.msc에서 App Readiness의 시작 유형을 수동(Manual)으로 되돌리고 적용한 뒤, 실행 중인 기업용·개인용 VPN 클라이언트와 프록시 터널을 일시 종료해 Microsoft 인증서 체인 확인 경로가 우회되지 않도록 정리합니다.</p>
+      <p>세 번째 점검은 .NET Framework 기능 상태와 구성 요소 저장소 정합성 복구입니다. 실행 창(Win + R)에 optionalfeatures.exe를 입력해 Windows 기능 켜기/끄기 창을 열고 .NET Framework 3.5 및 .NET Framework 4.8 고급 서비스 항목이 비정상 비활성화되어 있지 않은지 확인합니다. 이어서 관리자 명령 프롬프트에서 DISM /Online /Cleanup-Image /RestoreHealth 명령을 먼저 완주시켜 WinSxS 저장소의 손상된 매니페스트를 교체한 뒤, sfc /scannow로 보호된 시스템 파일을 검증하고 PC를 재부팅합니다.</p>
+      <h2>3. 반복 롤백 시 파티션 확장 및 인플레이스 업그레이드 판단 기준</h2>
+      <p>부트 폰트 정리만으로 확보되는 용량은 약 13~15MB 수준이므로, 듀얼 부팅 로더(GRUB 등)나 대용량 OEM 진단 파티션 데이터가 EFI 영역의 85% 이상을 영구 점유하고 있는 환경에서는 다음 달 정기 누적 패치에서 다시 0x800f0922가 재발할 수 있습니다. 이 경우 전체 디스크 백업을 먼저 수행한 뒤, C 드라이브 앞단에서 미할당 공간을 떼어 EFI 시스템 파티션을 Microsoft 권장 여유 기준인 260MB~500MB로 확장하는 구조적 조치가 필요합니다.</p>
+      <p>만약 EFI 여유 공간이 50MB 이상 충분하고 DISM·SFC가 모두 무결성 이상 없음으로 통과했는데도 특정 KB 패치만 계속 0x800f0922로 롤백된다면, 과거 강제 종료로 인해 레지스트리의 Component Based Servicing 하위 패키지 상태 트리가 꼬인 상태입니다. 이때는 SoftwareDistribution 폴더 초기화만으로는 해결되지 않으므로, 현재 설치된 OS 빌드와 동일한 공식 Windows ISO 이미지를 마운트해 개인 파일과 앱을 유지하는 인플레이스 복구 설치(In-place Upgrade)를 실행하면 서비싱 스택과 부트 매니저가 한 번에 최신 상태로 재구축됩니다.</p>
+    
+      <section class="fn-related" aria-label="관련 에러코드 진단 노트">
+        <h2>같은 분야(시스템·OS 오류) 연관 에러코드 진단 노트</h2>
+        <ul class="fn-related-list">
+          <li><a href="./macos-external-disk-error-49244-fsck-fix.html"><strong>[49244]</strong> macOS 외장디스크 마운트 오류 49244 원인과 fsck_apfs 백그라운드 검사 대기·해제 절차</a></li>
+          <li><a href="./macos-gatekeeper-app-damaged-quarantine-xattr-fix.html"><strong>[SYSTEM]</strong> macOS ‘앱이 손상되었습니다’ 경고, 격리 속성과 코드 서명을 읽는 법</a></li>
+          <li><a href="./windows-app-0xc000007b-vc-redist-bitness-mismatch.html"><strong>[SYSTEM]</strong> 응용 프로그램 0xc000007b 실행 오류, DLL 비트 수와 VC++ 런타임 복구</a></li>
+          <li><a href="./windows-bsod-critical-process-died-recovery.html"><strong>[0x000000EF]</strong> 블루스크린 CRITICAL_PROCESS_DIED 원인과 안전모드·시스템 이미지·부트 복구 절차</a></li>
+          <li><a href="./index.html">시스템·OS 오류 전체 목록 보기 →</a></li>
+        </ul>
+      </section>
+    </article>
+  </div>
+</main>
+<footer class="fn-footer">
+  <div class="fn-wrap fn-footer-inner">
+    <div class="fn-footer-meta">
+      <strong>FaultNotes (faultnotes.com)</strong>
+      <p>가전·운영체제·네트워크·차량 표준 에러코드의 발생 메커니즘과 안전한 자가 점검 절차를 기록하는 기술 레퍼런스 노트입니다. 본 사이트의 문서는 제조사 공식 서비스 매뉴얼을 보조하는 참고 자료이며, 고전압·가스·주행 안전 관련 수리는 반드시 공인 자격을 갖춘 전문 정비소를 통해 진행하시기 바랍니다.</p>
+    </div>
+    <div class="fn-footer-links">
+      <a href="../about.html">사이트 소개·편집원칙</a>
+      <a href="../privacy.html">개인정보처리방침</a>
+      <a href="../terms.html">이용약관</a>
+      <a href="../contact.html">문의·오류제보</a>
+      <a href="../sitemap.html">전체 문서 목차</a>
+      <a href="../rss.xml">RSS</a>
+      <a href="../sitemap.xml">Sitemap</a>
+    </div>
+    <p class="fn-copy">© 2026–2027 FaultNotes. Contact: <a href="mailto:qordltkr124@gmail.com">qordltkr124@gmail.com</a></p>
+  </div>
+</footer>
+</body>
+</html>

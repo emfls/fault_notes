@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>응용 프로그램 0xc000007b 실행 오류, DLL 비트 수와 VC++ 런타임 복구 | FaultNotes</title>
+	<meta name="description" content="게임 런처는 열리는데 실행 버튼을 누른 다음 0xc000007b가 뜬다면 실제로 실패한 실행 파일부터 찾습니다. 64비트 Windows에서도 32비트 구성 요소에 맞는 패키지가 별도로 필요할 수 있습니다.">
+	<link rel="canonical" href="https://faultnotes.com/system/windows-app-0xc000007b-vc-redist-bitness-mismatch.html">
+	<meta property="og:type" content="article">
+	<meta property="og:locale" content="ko_KR">
+	<meta property="og:site_name" content="FaultNotes">
+	<meta property="og:title" content="응용 프로그램 0xc000007b 실행 오류, DLL 비트 수와 VC++ 런타임 복구 | FaultNotes">
+	<meta property="og:description" content="게임 런처는 열리는데 실행 버튼을 누른 다음 0xc000007b가 뜬다면 실제로 실패한 실행 파일부터 찾습니다. 64비트 Windows에서도 32비트 구성 요소에 맞는 패키지가 별도로 필요할 수 있습니다.">
+	<meta property="og:url" content="https://faultnotes.com/system/windows-app-0xc000007b-vc-redist-bitness-mismatch.html">
+	<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+	<link rel="stylesheet" href="../assets/css/fn-core.css">
+	<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8830524482034754" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "응용 프로그램 0xc000007b 실행 오류, DLL 비트 수와 VC++ 런타임 복구",
+  "description": "게임 런처는 열리는데 실행 버튼을 누른 다음 0xc000007b가 뜬다면 실제로 실패한 실행 파일부터 찾습니다. 64비트 Windows에서도 32비트 구성 요소에 맞는 패키지가 별도로 필요할 수 있습니다.",
+  "datePublished": "2026-12-31",
+  "dateModified": "2026-12-31",
+  "inLanguage": "ko-KR",
+  "articleSection": "시스템·OS 오류",
+  "author": {
+    "@type": "Organization",
+    "name": "FaultNotes Engineering Reference"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "FaultNotes",
+    "url": "https://faultnotes.com/"
+  },
+  "mainEntityOfPage": "https://faultnotes.com/system/windows-app-0xc000007b-vc-redist-bitness-mismatch.html"
+}
+  </script>
+</head>
+<body>
+<header class="fn-header">
+	<div class="fn-wrap fn-header-inner">
+		<a href="../index.html" class="fn-brand"><span class="fn-logo">FN</span><span>FaultNotes</span></a>
+		<nav class="fn-nav" aria-label="주요 카테고리">
+			<a href="../appliance/index.html">생활가전 코드</a><a href="../system/index.html">시스템·OS 오류</a><a href="../network/index.html">네트워크·통신</a><a href="../obd/index.html">차량 OBD-II</a>
+			<a href="../about.html">소개</a>
+		</nav>
+	</div>
+</header>
+<main class="fn-main">
+	<div class="fn-wrap">
+		<article class="fn-article" id="note" style="overflow-wrap:anywhere">
+<div class="fn-breadcrumb"><a href="../index.html">홈</a> / <a href="./index.html">시스템·OS 오류</a></div>
+<span class="fn-badge" style="overflow-wrap:anywhere;max-width:100%">0xc000007b</span>
+<h1>응용 프로그램 0xc000007b 실행 오류, DLL 비트 수와 VC++ 런타임 복구</h1>
+<div class="fn-meta">작성일 <time datetime="2026-12-31">2026-12-31</time> · 시스템·OS 오류 · 진단 노트</div>
+<div class="fn-lead">게임 런처는 열리는데 실행 버튼을 누른 다음 0xc000007b가 뜬다면 실제로 실패한 실행 파일부터 찾습니다. 64비트 Windows에서도 32비트 구성 요소에 맞는 패키지가 별도로 필요할 수 있습니다.</div>
+<figure class="fn-diagram" aria-label="진단 순서" tabindex="0"><svg viewBox="0 0 760 110" role="img" aria-label="실패한 EXE 식별 → 비트 수 대조 → 공식 패키지 복구 → 실행 경로 재검증" xmlns="http://www.w3.org/2000/svg"><g transform="translate(6 18)">
+	<rect width="172" height="74" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+	<text x="86" y="27" text-anchor="middle" font-size="13" font-weight="600" fill="#334155">STEP 01</text>
+	<text x="86" y="53" text-anchor="middle" font-size="15" fill="#334155" font-weight="700">실패한 EXE 식별</text>
+</g>
+<path d="M178 55h16m-6-5 6 5-6 5" fill="none" stroke="#475569" stroke-width="2"/>
+<g transform="translate(198 18)">
+	<rect width="172" height="74" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+	<text x="86" y="27" text-anchor="middle" font-size="13" font-weight="600" fill="#334155">STEP 02</text>
+	<text x="86" y="53" text-anchor="middle" font-size="15" fill="#334155" font-weight="700">비트 수 대조</text>
+</g>
+<path d="M370 55h16m-6-5 6 5-6 5" fill="none" stroke="#475569" stroke-width="2"/>
+<g transform="translate(390 18)">
+	<rect width="172" height="74" rx="8" fill="#eef2ff" stroke="#3730a3" stroke-width="1.5"/>
+	<text x="86" y="27" text-anchor="middle" font-size="13" font-weight="600" fill="#3730a3">STEP 03</text>
+	<text x="86" y="53" text-anchor="middle" font-size="15" fill="#3730a3" font-weight="700">공식 패키지 복구</text>
+</g>
+<path d="M562 55h16m-6-5 6 5-6 5" fill="none" stroke="#475569" stroke-width="2"/>
+<g transform="translate(582 18)">
+	<rect width="172" height="74" rx="8" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
+	<text x="86" y="27" text-anchor="middle" font-size="13" font-weight="600" fill="#047857">DECISION</text>
+	<text x="86" y="53" text-anchor="middle" font-size="15" fill="#047857" font-weight="700">실행 경로 재검증</text>
+</g></svg></figure>
+<div class="fn-table-wrap" role="region" aria-label="증상별 점검표" tabindex="0">
+<table class="fn-table" style="min-width:610px"><caption style="text-align:left;font-weight:700;padding-bottom:10px">증상별 원인과 첫 조치</caption>
+<thead><tr><th scope="col">발생 조건</th><th scope="col">판정 단서</th><th scope="col">가능한 원인</th><th scope="col">먼저 할 일</th></tr></thead><tbody>
+<tr><th scope="row">런처만 정상</th><td>자식 프로세스가 시작 직후 종료</td><td>본체와 런처의 아키텍처 차이</td><td>오류 창의 EXE 이름 확인</td></tr>
+<tr><th scope="row">플러그인 추가 후</th><td>기본 구성에서는 정상</td><td>다른 비트 수의 확장 모듈</td><td>공식 관리 화면에서 확장 해제</td></tr>
+<tr><th scope="row">한 앱만 실패</th><td>최근 패치 직후부터 발생</td><td>앱 폴더 내 모듈 불일치</td><td>설치 관리자의 파일 검사 사용</td></tr>
+<tr><th scope="row">여러 프로그램 실패</th><td>같은 런타임에 의존</td><td>재배포 패키지 손상 가능</td><td>필요한 버전과 아키텍처 복구</td></tr>
+</tbody></table></div>
+<h2>1. 0xc000007b가 지목하는 실행 이미지 문제</h2>
+<p>Windows는 프로그램을 시작할 때 실행 파일과 연결된 라이브러리를 메모리에 올립니다. 이때 읽는 파일의 형식과 대상 프로세서 정보가 로더가 기대한 조건과 다르면 앱 창이 뜨기도 전에 중단될 수 있습니다. 0xc000007b의 이름은 STATUS_INVALID_IMAGE_FORMAT입니다. 여기서 이미지는 사진 파일이 아니라 실행할 코드가 담긴 파일을 뜻합니다.</p>
+<p>놓치기 쉬운 조합은 64비트 운영체제와 그 위에서 돌아가는 32비트 프로그램입니다. 64비트 Windows는 WOW64 환경을 통해 32비트 앱을 실행할 수 있습니다. 그러나 일반적인 x86 프로세스가 실행 코드로 불러올 DLL은 여전히 x86용이어야 합니다. x64용 재배포 패키지만 설치했다고 두 환경의 요구 사항이 모두 충족되지는 않습니다.</p>
+<p>오류 창에 ‘파일을 찾을 수 없습니다’가 표시되는 경우도 구분합니다. 필요한 파일을 아예 못 찾은 상황과 파일을 찾았지만 읽어 들일 형식이 맞지 않는 상황은 대응이 다릅니다. 오류 번호에 붙은 0의 개수와 마지막 두 자리를 원문대로 남겨 두는 이유입니다.</p>
+<p>예를 들어 런처가 32비트이고 실제 게임은 64비트인 구성을 생각해 보세요. 런처에서 계정 로그인과 업데이트까지 성공해도 게임이 불러오는 플러그인이 32비트로 잘못 설치되면 시작 단계에서 막힙니다. 어느 실행 파일이 실패했는지에 따라 확인할 폴더와 설치 패키지가 바뀝니다.</p>
+<p>오류 대화상자 제목에 표시된 실행 파일 이름과 시각을 적습니다. 신뢰성 기록 보기에서 같은 시간의 응용 프로그램 실패 항목을 선택해 경로와 모듈 이름을 확인합니다. 로더가 아주 일찍 멈추면 기록이 없을 수도 있습니다. 이때는 임의로 DLL 이름을 추측하지 말고 제품이 요구하는 구성 요소 목록을 먼저 찾습니다.</p>
+<h2>2. 프로그램 자체 검사와 재배포 패키지 복구 순서</h2>
+<p>한 앱만 실패했다면 실행 중인 런처를 완전히 종료하고 저장 데이터와 사용자 설정을 백업합니다. 최근 설치한 확장이나 화면 표시 도구가 있으면 제공된 관리 기능으로 잠시 제외합니다. 이어서 게임 플랫폼의 설치 파일 확인이나 앱 설치 관리자의 복구 기능을 한 번 실행합니다. 복구 과정에서 변경한 파일이 원래 상태로 돌아갈 수 있습니다.</p>
+<p>실행이 가능한 보조 프로그램이라면 작업 관리자의 세부 정보에서 플랫폼 열을 확인할 수 있습니다. 아예 켜지지 않는 본체는 공급사의 다운로드 페이지와 설치 로그를 대조합니다. 폴더 이름에 x86이라고 적혀 있어도 하위 폴더에 서로 다른 실행 파일을 함께 배포하는 경우가 있습니다.</p>
+<p>파일을 직접 옮겨 설치한 프로그램이라면 원래 설치 관리자에서 제공하던 필수 구성 요소 등록이 빠질 수 있습니다. 복사한 폴더와 정식 설치 경로를 구별해 둡니다.</p>
+<p>설정의 설치된 앱에서 Microsoft Visual C++ Redistributable을 검색합니다. 프로그램 요구 사항에 맞는 항목의 버전과 x86 또는 x64 표시를 기록합니다. 수정 메뉴에 복구가 있으면 그 기능을 먼저 사용합니다. 항목이 없을 때는 Microsoft 공식 배포 페이지나 제품이 제공한 필수 구성 요소 설치 프로그램으로 보충합니다.</p>
+<p>같은 v14 계열에서도 앱을 빌드한 도구보다 오래된 런타임은 요구 버전에 미달할 수 있습니다. 반대로 Visual C++ 2013처럼 이전 계열을 쓰는 앱은 최신 v14만으로 해결되지 않습니다. 목록에 연도가 여럿 보인다는 이유로 오래된 항목을 모두 지우면 다른 프로그램까지 실행되지 않을 수 있습니다.</p>
+<h2>3. 복구 효과를 확인하고 잘못된 DLL 교체를 피하는 법</h2>
+<p>설치 관리자가 재시작을 요구하면 먼저 재시작합니다. 이전과 같은 런처, 같은 계정, 같은 실행 옵션으로 한 번 확인하세요. 바로가기와 공식 런처의 결과가 다르다면 바로가기의 대상 경로가 예전에 복사해 둔 다른 설치본을 가리키는지 살펴봅니다. 같은 이름의 실행 파일 두 개가 서로 다른 모듈을 읽을 수 있습니다.</p>
+<p>64비트 Windows의 System32와 SysWOW64는 이름만 보고 파일을 바꾸기 쉬운 곳입니다. 일반적인 x64 환경에서 전자는 64비트 시스템 구성 요소를, 후자는 32비트 구성 요소를 담습니다. 경로 재지정도 개입하므로 개인이 두 폴더의 DLL을 맞바꾸거나 인터넷에서 받은 파일을 덮어쓰지 않습니다.</p>
+<p>문제가 남으면 어떤 복구에서 결과가 바뀌었는지 표처럼 적습니다. ‘확장 제외 후 실패, 설치 검사 후 성공, 확장 복구 후 다시 실패’라면 해당 확장의 지원 버전을 확인할 근거가 됩니다. 오류가 다른 번호로 바뀌었다면 새 메시지에 나온 파일명과 코드를 따로 기록해 공급사에 전달합니다.</p>
+<aside class="fn-meta" aria-label="근거 자료"><strong>참고 자료</strong> · <a href="https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-erref/596a1078-e883-4972-9bbc-49e60bebca55">Microsoft NTSTATUS</a> · <a href="https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist?view=msvc-170&amp;viewFallbackFrom=ms">Microsoft VC++ 배포 패키지</a> · <a href="https://learn.microsoft.com/en-us/windows/desktop/WinProg64/running-32-bit-applications">Microsoft WOW64</a></aside>
+
+      <section class="fn-related" aria-label="관련 에러코드 진단 노트">
+        <h2>같은 분야(시스템·OS 오류) 연관 에러코드 진단 노트</h2>
+        <ul class="fn-related-list">
+          <li><a href="./windows-bsod-critical-process-died-recovery.html"><strong>[0x000000EF]</strong> 블루스크린 CRITICAL_PROCESS_DIED 원인과 안전모드·시스템 이미지·부트 복구 절차</a></li>
+          <li><a href="./windows-bsod-whea-uncorrectable-error-hardware-check.html"><strong>[SYSTEM]</strong> WHEA_UNCORRECTABLE_ERROR 0x124, NVMe·CPU·메모리 오류를 나눠 보는 기준</a></li>
+          <li><a href="./windows-update-0x80070005-access-denied-fix.html"><strong>[0x80070005]</strong> Windows 업데이트 0x80070005 접근 거부 오류 원인과 권한·서비스 복구 절차</a></li>
+          <li><a href="./windows-update-0x80070020-sharing-violation-fix.html"><strong>[SYSTEM]</strong> Windows 업데이트 0x80070020, 파일 잠금을 클린 부팅으로 좁히는 방법</a></li>
+          <li><a href="./index.html">시스템·OS 오류 전체 목록 보기 →</a></li>
+        </ul>
+      </section>
+    </article>
+	</div>
+</main>
+<footer class="fn-footer">
+	<div class="fn-wrap fn-footer-inner">
+		<div class="fn-footer-meta">
+			<strong>FaultNotes (faultnotes.com)</strong>
+			<p>가전·운영체제·네트워크·차량 표준 에러코드의 발생 메커니즘과 안전한 자가 점검 절차를 기록하는 기술 레퍼런스 노트입니다. 본 사이트의 문서는 제조사 공식 서비스 매뉴얼을 보조하는 참고 자료이며, 고전압·가스·주행 안전 관련 수리는 반드시 공인 자격을 갖춘 전문 정비소를 통해 진행하시기 바랍니다.</p>
+		</div>
+    <div class="fn-footer-links">
+      <a href="../about.html">사이트 소개·편집원칙</a>
+      <a href="../privacy.html">개인정보처리방침</a>
+      <a href="../terms.html">이용약관</a>
+      <a href="../contact.html">문의·오류제보</a>
+      <a href="../sitemap.html">전체 문서 목차</a>
+      <a href="../rss.xml">RSS</a>
+      <a href="../sitemap.xml">Sitemap</a>
+    </div>
+		<p class="fn-copy">© 2026–2027 FaultNotes. Contact: <a href="mailto:qordltkr124@gmail.com">qordltkr124@gmail.com</a></p>
+	</div>
+</footer>
+</body>
+</html>

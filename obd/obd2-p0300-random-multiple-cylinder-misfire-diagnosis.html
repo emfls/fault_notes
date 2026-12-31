@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>엔진경고등 P0300 다기통 임의 실화 코드 원인과 점화코일·인젝터·연료압 판별 기준 | FaultNotes</title>
+  <meta name="description" content="OBD-II 표준 P0300(Random/Multiple Cylinder Misfire) 점등 및 경고등 점멸 시 크랭크축 각속도 판정 원리, 연료 보정값(STFT·LTFT)을 활용한 흡기 누설·연료압·점화 계통 분리 진단 기준을 정리합니다.">
+  <link rel="canonical" href="https://faultnotes.com/obd/obd2-p0300-random-multiple-cylinder-misfire-diagnosis.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:site_name" content="FaultNotes">
+  <meta property="og:title" content="엔진경고등 P0300 다기통 임의 실화 코드 원인과 점화코일·인젝터·연료압 판별 기준 | FaultNotes">
+  <meta property="og:description" content="OBD-II 표준 P0300(Random/Multiple Cylinder Misfire) 점등 및 경고등 점멸 시 크랭크축 각속도 판정 원리, 연료 보정값(STFT·LTFT)을 활용한 흡기 누설·연료압·점화 계통 분리 진단 기준을 정리합니다.">
+  <meta property="og:url" content="https://faultnotes.com/obd/obd2-p0300-random-multiple-cylinder-misfire-diagnosis.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="stylesheet" href="../assets/css/fn-core.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8830524482034754" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "엔진경고등 P0300 다기통 임의 실화 코드 원인과 점화코일·인젝터·연료압 판별 기준",
+  "description": "OBD-II 표준 P0300(Random/Multiple Cylinder Misfire) 점등 및 경고등 점멸 시 크랭크축 각속도 판정 원리, 연료 보정값(STFT·LTFT)을 활용한 흡기 누설·연료압·점화 계통 분리 진단 기준을 정리합니다.",
+  "datePublished": "2026-12-31",
+  "dateModified": "2026-12-31",
+  "inLanguage": "ko-KR",
+  "articleSection": "차량 OBD-II",
+  "author": {
+    "@type": "Organization",
+    "name": "FaultNotes Engineering Reference"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "FaultNotes",
+    "url": "https://faultnotes.com/"
+  },
+  "mainEntityOfPage": "https://faultnotes.com/obd/obd2-p0300-random-multiple-cylinder-misfire-diagnosis.html"
+}
+  </script>
+</head>
+<body>
+<header class="fn-header">
+  <div class="fn-wrap fn-header-inner">
+    <a href="../index.html" class="fn-brand"><span class="fn-logo">FN</span><span>FaultNotes</span></a>
+    <nav class="fn-nav" aria-label="주요 카테고리">
+      <a href="../appliance/index.html">생활가전 코드</a><a href="../system/index.html">시스템·OS 오류</a><a href="../network/index.html">네트워크·통신</a><a href="../obd/index.html">차량 OBD-II</a>
+      <a href="../about.html">소개</a>
+    </nav>
+  </div>
+</header>
+<main class="fn-main">
+  <div class="fn-wrap">
+    <article class="fn-article">
+      <div class="fn-breadcrumb"><a href="../index.html">홈</a> / <a href="./index.html">차량 OBD-II</a></div>
+      <span class="fn-badge">P0300</span>
+      <h1>엔진경고등 P0300 다기통 임의 실화 코드 원인과 점화코일·인젝터·연료압 판별 기준</h1>
+      <div class="fn-meta">최종 검수일: 2026-12-31 · 분류: 차량 OBD-II · 문서 유형: 표준 원인·점검 매뉴얼</div>
+      <div class="fn-lead">단일 실린더 코드(P0301~P0306) 없이 P0300 단독 또는 다수 실린더에 걸쳐 실화가 기록될 때는 점화플러그·코일 전량을 무작정 교체하기 전에 엔진 전체가 공유하는 공기 계량(흡기 누설), 연료 레일 압력, 밸브 타이밍 데이터를 먼저 대조해야 중복 수리비를 막을 수 있습니다.</div>
+      <figure class="fn-diagram" aria-label="OBD-II P0300 다기통 실화 원인 격리 흐름도">
+        <svg viewBox="0 0 760 110" role="img" xmlns="http://www.w3.org/2000/svg">
+          <rect x="8" y="22" width="166" height="64" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+          <text x="91" y="50" text-anchor="middle" font-size="12" fill="#64748b" font-weight="600">STEP 01</text>
+          <text x="91" y="70" text-anchor="middle" font-size="13" fill="#0f172a" font-weight="700">점등 vs 점멸 안전 판정</text>
+          <line x1="174" y1="54" x2="200" y2="54" stroke="#475569" stroke-width="1.8"/>
+          <polygon points="198,49 206,54 198,59" fill="#475569"/>
+
+          <rect x="206" y="22" width="166" height="64" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+          <text x="289" y="50" text-anchor="middle" font-size="12" fill="#64748b" font-weight="600">STEP 02</text>
+          <text x="289" y="70" text-anchor="middle" font-size="13" fill="#0f172a" font-weight="700">프리즈프레임·연료보정</text>
+          <line x1="372" y1="54" x2="398" y2="54" stroke="#475569" stroke-width="1.8"/>
+          <polygon points="396,49 404,54 396,59" fill="#475569"/>
+
+          <rect x="404" y="22" width="166" height="64" rx="8" fill="#eef2ff" stroke="#3730a3" stroke-width="1.5"/>
+          <text x="487" y="50" text-anchor="middle" font-size="12" fill="#4338ca" font-weight="600">STEP 03</text>
+          <text x="487" y="70" text-anchor="middle" font-size="13" fill="#1e1b4b" font-weight="700">흡기누설 vs 연료압 분리</text>
+          <line x1="570" y1="54" x2="596" y2="54" stroke="#475569" stroke-width="1.8"/>
+          <polygon points="594,49 602,54 594,59" fill="#475569"/>
+
+          <rect x="602" y="22" width="150" height="64" rx="8" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
+          <text x="677" y="50" text-anchor="middle" font-size="12" fill="#047857" font-weight="600">DECISION</text>
+          <text x="677" y="70" text-anchor="middle" font-size="13" fill="#064e3b" font-weight="700">압축압력·정밀 정비</text>
+        </svg>
+      </figure>
+      <h2>핵심 코드·증상별 원인 및 1차 조치 요약표</h2>
+      <div class="fn-table-wrap">
+        <table class="fn-table">
+          <thead>
+            <tr>
+              <th>발생 조건 / 스캔 데이터</th>
+              <th>ECU 내부 판정 기준</th>
+              <th>주요 발생 원인</th>
+              <th>1차 표준 진단 방향</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>공회전 시에만 떨림 + LTFT +15%↑</strong></td>
+              <td>저RPM 구간에서만 희박 혼합기로 인해 불규칙 각속도 저하가 감지됨</td>
+              <td>흡기 매니폴드 가스켓 틈새, PCV 호스 균열, 브레이크 부스터 진공 누설</td>
+              <td>2,500RPM 가속 시 연료보정 정상화 여부 확인 및 스모크 누설 점검</td>
+            </tr>
+            <tr>
+              <td><strong>언덕·급가속 시 실화 + 고부하 희박</strong></td>
+              <td>고부하 연료 요구량을 따라가지 못해 전 기통 동시 연소 불량 발생</td>
+              <td>저압·고압 연료펌프 압력 저하, 연료필터 막힘, 수분 혼입 불량 연료</td>
+              <td>연료 레일 목표 압력 대비 실측 압력(bar/kPa) 강하 로그 측정</td>
+            </tr>
+            <tr>
+              <td><strong>연료보정 정상(±5%) + 냉간 시동 실화</strong></td>
+              <td>혼합비는 정상이나 기계적 충진 효율 또는 점화·센서 동기화가 흔들림</td>
+              <td>GDI 흡기밸브 카본 퇴적, 점화 메인 접지 불량, 크랭크축 센서(CKP) 신호 노이즈</td>
+              <td>실린더별 실화 카운터(Mode $06) 비교 및 흡기 카본·점화 파형 점검</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <h2>1. ECU가 P0300 다기통 임의 실화를 감지하는 크랭크축 각속도 원리</h2>
+      <p>엔진 제어기(ECU/PCM)는 실린더 내부에 별도의 화염 센서를 두고 실화를 판단하지 않고, 크랭크축 포지션 센서(CKP)가 읽어들인 릴럭터 휠(톱니 원판)의 미세 각속도 변화를 실시간 미분해 연소 성공 여부를 판정합니다. 정상 폭발 행정에서는 피스톤이 크랭크축을 강하게 밀어 순간 회전 속도가 가속되지만, 점화나 연소가 누락되면 해당 각도 구간에서 회전 속도가 미세하게 감속됩니다.</p>
+      <p>기준 회전수(통상 1,000회전 단위 블록) 동안 감속 이벤트가 배출가스 허용 기준(약 1.5~2% 이상)을 넘으면서 특정 한 기통에만 고정되지 않고 여러 실린더에 불규칙하게 분산될 때 SAE J2012 표준 코드 P0300이 저장됩니다. 만약 실화 빈도가 급증해 미연소 생가스가 배기 매니폴드로 쏟아져 삼원촉매를 녹일 위험 임계치(통상 10~15% 이상)에 도달하면 계기판 엔진경고등이 단순 점등이 아니라 빠르게 깜빡이는 점멸(Flashing MIL) 상태로 전환됩니다.</p>
+      <h2>2. 스캐너 라이브 데이터(프리즈 프레임·STFT·LTFT) 기반 원인 격리 순서</h2>
+      <p>가장 먼저 확인해야 할 안전 수칙은 계기판 엔진경고등의 점멸 여부입니다. 경고등이 깜빡이면서 차체가 심하게 떨리고 배기구에서 매운 생휘발유 냄새가 난다면, 계속 주행할 경우 수초~수분 내 고가의 삼원촉매 담체가 과열 용손되어 P0420 촉매 손상까지 2차 피해가 번집니다. 점멸 상태에서는 즉시 가속 페달 부하를 줄여 안전한 곳에 정차한 뒤 견인 입고하는 것이 원칙입니다. 경고등이 점멸하지 않고 고정 점등된 상태라면 OBD-II 스캐너로 프리즈 프레임(Freeze Frame)과 연료 보정값(STFT 단기 연료보정, LTFT 장기 연료보정)을 읽어 원인을 좁힙니다.</p>
+      <p>핵심 분기점은 공회전(약 700~800RPM)과 무부하 2,500RPM 유지 시의 LTFT 변화입니다. 공회전에서 LTFT가 +12%~+25% 이상 큰 양수(희박 보정)를 보이다가 가속 페달을 밟아 2,500RPM으로 올렸을 때 0~+5% 근처로 정상화된다면 전형적인 흡기 진공 누설입니다. 스로틀 바디 뒤쪽으로 계량되지 않은 도둑 공기가 유입되어 공회전 혼합비를 묽게 만들었기 때문이므로 점화코일이 아니라 PCV 밸브 호스, 퍼지 솔레노이드 밸브, 흡기 매니폴드 가스켓 찢어짐을 먼저 찾아야 합니다.</p>
+      <p>반대로 공회전에서는 비교적 멀쩡하다가 오르막길 주행이나 급가속 고부하 구간에서만 LTFT가 급격히 양수로 치솟으며 P0300이 찍힌다면 연료 공급 유량 부족입니다. 직분사(GDI) 엔진이라면 스캐너에서 고압 연료펌프 목표 압력과 실측 레일 압력이 가속 중 벌어지는지 확인하고, 최근 주유 직후 증상이 시작되었다면 연료 내 수분 혼입 여부도 함께 점검합니다. 반대로 LTFT가 -15% 이하의 큰 음수(농후 보정)를 나타낸다면 인젝터 후적(누유)이나 고압펌프 씰 누유로 엔진오일에 연료가 섞여 증발 가스가 과다 유입되는 상태일 가능성이 높습니다.</p>
+      <h2>3. 부품 일괄 교체를 막는 기계적·전기적 최종 판별 기준</h2>
+      <p>연료 보정값(STFT·LTFT 합산)이 ±5% 이내로 정상이고 진공 누설과 연료압도 기준치 안에 들어오는데 주로 아침 냉간 시동 직후 1~2분간만 잔떨림과 함께 P0300이 누적된다면, 직분사(GDI) 엔진 특유의 흡기밸브 뒷면 카본 슬러지 퇴적을 우선 의심해야 합니다. 밸브 우산 부위에 두껍게 쌓인 다공성 카본이 냉간 시 분사 연료를 스펀지처럼 흡수하고 공기 와류를 방해해 다기통 실화를 유발하므로, 호두껍질 블라스팅(월넛 크러싱) 등 흡기 클리닝 전후 Mode $06 실화 카운터 감소폭을 비교하는 것이 정석입니다.</p>
+      <p>전기 계통에서는 개별 점화플러그 하나가 불량일 때 보통 P0301처럼 단일 기통 코드가 먼저 뜨므로, 다기통 P0300에서는 전체 코일이 공통으로 묶여 있는 실린더 헤드 점화 하네스 메인 접지(Ground) 볼트 부식, 알터네이터 리플 노이즈, 또는 플라이휠·클러치·CKP 센서 교체 직후 크랭크축 각속도 편차 재학습(Crankshaft Variation Relearn) 미실시 여부를 반드시 확인해야 합니다. 멀티미터로 각 인젝터 솔레노이드 코일 저항(포트분사 통상 11~16Ω, 고압 직분사 피에조·저저항 타입은 제조사 기준치)과 이그니션 코일 1차 전원 전압(배터리 전압 대비 0.5V 이상 전압 강하 유무)을 대조하면 배선 하네스 열화로 인한 간헐적 다기통 실화를 정확히 가려낼 수 있습니다.</p>
+      <p>마지막으로 주행거리가 10만km 이상 누적된 차량에서 냉간·열간 구분 없이 특정 인접 두 기통을 중심으로 실화 카운터가 동반 상승한다면 실린더 압축압력 게이지 및 리크다운(Leak-down) 테스트를 통해 배기밸브 시트 마모, 헤드 가스켓 기통 간 누설, 또는 타이밍 체인 늘어남(캠-크랭크 위상차 편차)을 먼저 배제해야 불필요한 점화코일·인젝터 전량 교체 비용을 예방할 수 있습니다.</p>
+    
+      <section class="fn-related" aria-label="관련 에러코드 진단 노트">
+        <h2>같은 분야(차량 OBD-II) 연관 에러코드 진단 노트</h2>
+        <ul class="fn-related-list">
+          <li><a href="./obd2-p0401-egr-flow-insufficient-carbon-clog-diagnosis.html"><strong>[OBD]</strong> P0401 EGR 유량 부족, 밸브가 움직여도 카본 막힘이 남는 이유</a></li>
+          <li><a href="./obd2-p0420-catalyst-system-efficiency-diagnosis.html"><strong>[P0420]</strong> 엔진경고등 P0420 촉매 시스템 효율 저하 코드 원인과 산소센서 판별 기준</a></li>
+          <li><a href="./obd2-p0455-p0442-evap-emission-leak-gas-cap-diagnosis.html"><strong>[OBD]</strong> P0455·P0442 증발가스 누설, 주유구 캡과 퍼지 밸브를 가르는 단서</a></li>
+          <li><a href="./obd2-p0562-system-voltage-low-alternator-battery-test.html"><strong>[OBD]</strong> P0562 시스템 저전압, 배터리·알터네이터·접지 전압강하 구분법</a></li>
+          <li><a href="./index.html">차량 OBD-II 전체 목록 보기 →</a></li>
+        </ul>
+      </section>
+    </article>
+  </div>
+</main>
+<footer class="fn-footer">
+  <div class="fn-wrap fn-footer-inner">
+    <div class="fn-footer-meta">
+      <strong>FaultNotes (faultnotes.com)</strong>
+      <p>가전·운영체제·네트워크·차량 표준 에러코드의 발생 메커니즘과 안전한 자가 점검 절차를 기록하는 기술 레퍼런스 노트입니다. 본 사이트의 문서는 제조사 공식 서비스 매뉴얼을 보조하는 참고 자료이며, 고전압·가스·주행 안전 관련 수리는 반드시 공인 자격을 갖춘 전문 정비소를 통해 진행하시기 바랍니다.</p>
+    </div>
+    <div class="fn-footer-links">
+      <a href="../about.html">사이트 소개·편집원칙</a>
+      <a href="../privacy.html">개인정보처리방침</a>
+      <a href="../terms.html">이용약관</a>
+      <a href="../contact.html">문의·오류제보</a>
+      <a href="../sitemap.html">전체 문서 목차</a>
+      <a href="../rss.xml">RSS</a>
+      <a href="../sitemap.xml">Sitemap</a>
+    </div>
+    <p class="fn-copy">© 2026–2027 FaultNotes. Contact: <a href="mailto:qordltkr124@gmail.com">qordltkr124@gmail.com</a></p>
+  </div>
+</footer>
+</body>
+</html>

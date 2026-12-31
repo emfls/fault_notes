@@ -138,3 +138,9 @@ a:hover { text-decoration: underline; }
   .fn-article, .fn-hero { padding: 22px 18px; }
   .fn-article h1, .fn-hero h1 { font-size: 1.38rem; }
 }
+
+.fn-related { margin-top: 34px; padding-top: 18px; border-top: 1px solid var(--fn-line); }
+.fn-related h2 { margin-top: 0; border-top: 0; padding-top: 0; font-size: 1.12rem; }
+.fn-related-list { margin: 10px 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 8px; }
+.fn-related-list li { color: var(--fn-muted); font-size: 0.94rem; }
+.fn-count-pill { display: inline-block; margin-left: 8px; padding: 2px 8px; border-radius: 999px; background: var(--fn-accent-soft); color: var(--fn-accent); font-size: 0.8rem; font-weight: 700; vertical-align: middle; }

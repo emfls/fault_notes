@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>macOS ‘앱이 손상되었습니다’ 경고, 격리 속성과 코드 서명을 읽는 법 | FaultNotes</title>
+	<meta name="description" content="다운로드한 앱의 com.apple.quarantine 속성은 어디서 온 파일인지 판단하는 단서입니다. 경고 문구, 배포처, 서명 확인 결과를 구분하면 파일을 다시 받을지 개발자에게 문의할지 결정할 수 있습니다.">
+	<link rel="canonical" href="https://faultnotes.com/system/macos-gatekeeper-app-damaged-quarantine-xattr-fix.html">
+	<meta property="og:type" content="article">
+	<meta property="og:locale" content="ko_KR">
+	<meta property="og:site_name" content="FaultNotes">
+	<meta property="og:title" content="macOS ‘앱이 손상되었습니다’ 경고, 격리 속성과 코드 서명을 읽는 법 | FaultNotes">
+	<meta property="og:description" content="다운로드한 앱의 com.apple.quarantine 속성은 어디서 온 파일인지 판단하는 단서입니다. 경고 문구, 배포처, 서명 확인 결과를 구분하면 파일을 다시 받을지 개발자에게 문의할지 결정할 수 있습니다.">
+	<meta property="og:url" content="https://faultnotes.com/system/macos-gatekeeper-app-damaged-quarantine-xattr-fix.html">
+	<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+	<link rel="stylesheet" href="../assets/css/fn-core.css">
+	<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8830524482034754" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "macOS ‘앱이 손상되었습니다’ 경고, 격리 속성과 코드 서명을 읽는 법",
+  "description": "다운로드한 앱의 com.apple.quarantine 속성은 어디서 온 파일인지 판단하는 단서입니다. 경고 문구, 배포처, 서명 확인 결과를 구분하면 파일을 다시 받을지 개발자에게 문의할지 결정할 수 있습니다.",
+  "datePublished": "2026-12-31",
+  "dateModified": "2026-12-31",
+  "inLanguage": "ko-KR",
+  "articleSection": "시스템·OS 오류",
+  "author": {
+    "@type": "Organization",
+    "name": "FaultNotes Engineering Reference"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "FaultNotes",
+    "url": "https://faultnotes.com/"
+  },
+  "mainEntityOfPage": "https://faultnotes.com/system/macos-gatekeeper-app-damaged-quarantine-xattr-fix.html"
+}
+  </script>
+</head>
+<body>
+<header class="fn-header">
+	<div class="fn-wrap fn-header-inner">
+		<a href="../index.html" class="fn-brand"><span class="fn-logo">FN</span><span>FaultNotes</span></a>
+		<nav class="fn-nav" aria-label="주요 카테고리">
+			<a href="../appliance/index.html">생활가전 코드</a><a href="../system/index.html">시스템·OS 오류</a><a href="../network/index.html">네트워크·통신</a><a href="../obd/index.html">차량 OBD-II</a>
+			<a href="../about.html">소개</a>
+		</nav>
+	</div>
+</header>
+<main class="fn-main">
+	<div class="fn-wrap">
+		<article class="fn-article" id="note" style="overflow-wrap:anywhere">
+<div class="fn-breadcrumb"><a href="../index.html">홈</a> / <a href="./index.html">시스템·OS 오류</a></div>
+<span class="fn-badge" style="overflow-wrap:anywhere;max-width:100%">Gatekeeper / xattr</span>
+<h1>macOS ‘앱이 손상되었습니다’ 경고, 격리 속성과 코드 서명을 읽는 법</h1>
+<div class="fn-meta">작성일 <time datetime="2026-12-31">2026-12-31</time> · 시스템·OS 오류 · 진단 노트</div>
+<div class="fn-lead">다운로드한 앱의 com.apple.quarantine 속성은 어디서 온 파일인지 판단하는 단서입니다. 경고 문구, 배포처, 서명 확인 결과를 구분하면 파일을 다시 받을지 개발자에게 문의할지 결정할 수 있습니다.</div>
+<figure class="fn-diagram" aria-label="진단 순서" tabindex="0"><svg viewBox="0 0 760 110" role="img" aria-label="경고 원문 확인 → 배포처 대조 → 속성·서명 읽기 → 재설치 또는 중단" xmlns="http://www.w3.org/2000/svg"><g transform="translate(6 18)">
+	<rect width="172" height="74" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+	<text x="86" y="27" text-anchor="middle" font-size="13" font-weight="600" fill="#334155">STEP 01</text>
+	<text x="86" y="53" text-anchor="middle" font-size="15" fill="#334155" font-weight="700">경고 원문 확인</text>
+</g>
+<path d="M178 55h16m-6-5 6 5-6 5" fill="none" stroke="#475569" stroke-width="2"/>
+<g transform="translate(198 18)">
+	<rect width="172" height="74" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+	<text x="86" y="27" text-anchor="middle" font-size="13" font-weight="600" fill="#334155">STEP 02</text>
+	<text x="86" y="53" text-anchor="middle" font-size="15" fill="#334155" font-weight="700">배포처 대조</text>
+</g>
+<path d="M370 55h16m-6-5 6 5-6 5" fill="none" stroke="#475569" stroke-width="2"/>
+<g transform="translate(390 18)">
+	<rect width="172" height="74" rx="8" fill="#eef2ff" stroke="#3730a3" stroke-width="1.5"/>
+	<text x="86" y="27" text-anchor="middle" font-size="13" font-weight="600" fill="#3730a3">STEP 03</text>
+	<text x="86" y="53" text-anchor="middle" font-size="15" fill="#3730a3" font-weight="700">속성·서명 읽기</text>
+</g>
+<path d="M562 55h16m-6-5 6 5-6 5" fill="none" stroke="#475569" stroke-width="2"/>
+<g transform="translate(582 18)">
+	<rect width="172" height="74" rx="8" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
+	<text x="86" y="27" text-anchor="middle" font-size="13" font-weight="600" fill="#047857">DECISION</text>
+	<text x="86" y="53" text-anchor="middle" font-size="15" fill="#047857" font-weight="700">재설치 또는 중단</text>
+</g></svg></figure>
+<div class="fn-table-wrap" role="region" aria-label="증상별 점검표" tabindex="0">
+<table class="fn-table" style="min-width:610px"><caption style="text-align:left;font-weight:700;padding-bottom:10px">증상별 원인과 첫 조치</caption>
+<thead><tr><th scope="col">발생 조건</th><th scope="col">판정 단서</th><th scope="col">가능한 원인</th><th scope="col">먼저 할 일</th></tr></thead><tbody>
+<tr><th scope="row">개발자 확인 불가</th><td>신원 확인이 충분하지 않음</td><td>서명·공증 상태 확인 필요</td><td>공식 최신 배포본 확인</td></tr>
+<tr><th scope="row">앱이 손상됨</th><td>무결성 문제 가능</td><td>변경된 번들·전송 오류</td><td>실행 중단 후 원본 재확보</td></tr>
+<tr><th scope="row">악성 소프트웨어 경고</th><td>보안 정책이 실행 차단</td><td>유해 코드·인증 취소 가능</td><td>예외 허용 없이 보안 담당자 문의</td></tr>
+<tr><th scope="row">격리 속성만 존재</th><td>다운로드 경로 정보가 남음</td><td>정상 다운로드에도 붙는 속성</td><td>속성을 지우지 않고 서명 확인</td></tr>
+</tbody></table></div>
+<h2>1. ‘손상됨’과 ‘확인할 수 없음’을 분리해 읽기</h2>
+<p>Finder에서 앱 아이콘이 정상으로 보여도 내부 실행 파일이나 리소스가 배포 후 달라졌을 수 있습니다. macOS 앱은 여러 파일을 묶은 번들이며 서명은 실행 코드와 봉인된 리소스의 일치 여부를 확인하는 데 쓰입니다. 아이콘, 표시 이름, 압축 파일명만으로 개발자의 신원을 판별할 수 없습니다.</p>
+<p>Gatekeeper가 개발자를 확인할 수 없다는 안내와 앱이 손상돼 열 수 없다는 안내는 처리 순서가 다릅니다. 전자는 개발자를 식별하는 서명이나 공증 여부부터 확인할 사안입니다. 후자는 파일이 잘못 전달됐거나 서명 이후 수정됐을 가능성을 조사해야 합니다. ‘컴퓨터를 손상시킵니다’처럼 유해성을 명시하는 경고에서는 실행 시도를 멈춥니다.</p>
+<p>먼저 경고창의 문장을 그대로 기록합니다. 방금 내려받은 DMG를 여는 순간인지, DMG에서 응용 프로그램 폴더로 복사한 앱을 처음 여는 순간인지 구분하세요. 디스크 이미지 자체를 읽지 못하는 상황과 이미지 안의 앱이 정책 검사를 통과하지 못한 상황은 검사 대상부터 달라집니다.</p>
+<p>같은 앱을 다른 경로에서 실행한 적이 있다면 Dock 아이콘의 옵션에서 Finder에 표시해 실제 항목을 확인합니다. 다운로드 폴더에 있던 구버전을 계속 실행하면서 응용 프로그램 폴더의 신버전만 새로 설치하는 경우가 있습니다. 두 사본의 버전과 위치를 알면 재설치 전후를 정확하게 비교할 수 있습니다.</p>
+<h2>2. xattr과 codesign으로 변경 없이 확인하는 범위</h2>
+<p>개발사 공식 주소를 직접 확인하고 자신의 macOS 버전과 칩을 지원하는 배포본인지 확인합니다. 개발자가 SHA-256 값을 공개했다면 터미널에서 shasum -a 256 다음에 공백을 두고 다운로드한 원본 파일을 끌어 놓아 경로를 입력합니다. 비교 대상이 DMG인지 ZIP인지도 일치해야 합니다. 값이 다르면 파일을 열지 않습니다.</p>
+<p>확장 속성의 이름만 보려면 터미널에 xattr과 공백을 입력하고 검사할 앱을 끌어 놓습니다. 출력에 com.apple.quarantine이 있으면 내려받은 항목에 격리 정보가 남아 있다는 뜻입니다. 정식 앱에도 붙을 수 있고, 이 속성이 없어도 안전한 파일이라는 보증은 없습니다. 원본 주소나 사용자 경로가 담긴 상세 출력 전체를 공개할 필요는 없습니다.</p>
+<p>검사할 대상은 DMG 아이콘과 그 안의 앱 중 경고창에서 지목한 항목입니다. 디스크 이미지에 대한 결과와 복사해 놓은 앱에 대한 결과는 별개입니다. 경로에 공백이 들어 있다면 Finder에서 끌어 넣은 경로를 그대로 사용해 파일명 일부가 다른 인수로 분리되지 않게 합니다.</p>
+<p>서명 확인은 codesign --verify --deep --strict --verbose=2 뒤에 공백을 놓고 해당 앱 경로를 넣어 실행합니다. 이 명령은 번들을 다시 서명하지 않습니다. 출력에 봉인된 리소스가 없거나 잘못됐다는 문구가 있으면 어느 하위 구성 요소가 지목됐는지 적습니다. 정상 종료는 검사한 서명이 유효하다는 범위까지만 해석합니다.</p>
+<p>표시된 개발자 정보를 보려면 codesign -dv --verbose=4 뒤에 같은 경로를 넣고 Identifier와 TeamIdentifier를 찾습니다. 개발사가 공개한 정보 또는 관리자가 보유한 정상 배포 기록과 비교하세요. 서명 검증 성공, Apple 공증, 현재 기기의 실행 정책은 서로 다른 판단 항목입니다. 하나가 맞는다고 나머지까지 보장되지는 않습니다.</p>
+<h2>3. 재다운로드로 끝낼 때와 예외를 허용하지 않을 때</h2>
+<p>변경된 파일이 의심되면 기존 사본을 실행하지 않은 채 공식 배포처에서 새 설치본을 받습니다. 동기화 폴더나 메신저로 전달한 앱 번들 대신 배포사가 제공한 포장 그대로 내려받아 안내한 방식으로 복사합니다. 앱 옆에 임의의 패치나 번역 파일을 넣기 전 상태로 비교해야 합니다.</p>
+<p>‘확인되지 않은 개발자’ 안내만 있고 개발자 신원과 파일 출처를 따로 검증한 경우에 한해 Apple이 안내하는 개인정보 보호 및 보안의 앱별 허용 절차를 검토합니다. 회사 기기는 관리 정책이 우선입니다. 손상, 서명 불일치, 악성 경고가 남아 있는 상황에서 격리 속성을 일괄 삭제하거나 시스템 전체 검사를 끄지 않습니다.</p>
+<p>정상 배포본에서도 반복되면 macOS 버전과 칩 종류, 앱 버전, 다운로드 형식, 실패 단계와 서명 진단의 마지막 문장을 개발자에게 보냅니다. 새 빌드가 필요할 수 있는 사안이므로 보안 예외를 반복해서 만드는 대신 정식 배포본의 수정 여부를 확인하세요.</p>
+<aside class="fn-meta" aria-label="근거 자료"><strong>참고 자료</strong> · <a href="https://support.apple.com/en-us/102445">Apple 앱 보안 경고</a> · <a href="https://developer.apple.com/library/archive/documentation/Security/Conceptual/CodeSigningGuide/Procedures/Procedures.html">Apple 코드 서명 검사</a></aside>
+
+      <section class="fn-related" aria-label="관련 에러코드 진단 노트">
+        <h2>같은 분야(시스템·OS 오류) 연관 에러코드 진단 노트</h2>
+        <ul class="fn-related-list">
+          <li><a href="./windows-app-0xc000007b-vc-redist-bitness-mismatch.html"><strong>[SYSTEM]</strong> 응용 프로그램 0xc000007b 실행 오류, DLL 비트 수와 VC++ 런타임 복구</a></li>
+          <li><a href="./windows-bsod-critical-process-died-recovery.html"><strong>[0x000000EF]</strong> 블루스크린 CRITICAL_PROCESS_DIED 원인과 안전모드·시스템 이미지·부트 복구 절차</a></li>
+          <li><a href="./windows-bsod-whea-uncorrectable-error-hardware-check.html"><strong>[SYSTEM]</strong> WHEA_UNCORRECTABLE_ERROR 0x124, NVMe·CPU·메모리 오류를 나눠 보는 기준</a></li>
+          <li><a href="./windows-update-0x80070005-access-denied-fix.html"><strong>[0x80070005]</strong> Windows 업데이트 0x80070005 접근 거부 오류 원인과 권한·서비스 복구 절차</a></li>
+          <li><a href="./index.html">시스템·OS 오류 전체 목록 보기 →</a></li>
+        </ul>
+      </section>
+    </article>
+	</div>
+</main>
+<footer class="fn-footer">
+	<div class="fn-wrap fn-footer-inner">
+		<div class="fn-footer-meta">
+			<strong>FaultNotes (faultnotes.com)</strong>
+			<p>가전·운영체제·네트워크·차량 표준 에러코드의 발생 메커니즘과 안전한 자가 점검 절차를 기록하는 기술 레퍼런스 노트입니다. 본 사이트의 문서는 제조사 공식 서비스 매뉴얼을 보조하는 참고 자료이며, 고전압·가스·주행 안전 관련 수리는 반드시 공인 자격을 갖춘 전문 정비소를 통해 진행하시기 바랍니다.</p>
+		</div>
+    <div class="fn-footer-links">
+      <a href="../about.html">사이트 소개·편집원칙</a>
+      <a href="../privacy.html">개인정보처리방침</a>
+      <a href="../terms.html">이용약관</a>
+      <a href="../contact.html">문의·오류제보</a>
+      <a href="../sitemap.html">전체 문서 목차</a>
+      <a href="../rss.xml">RSS</a>
+      <a href="../sitemap.xml">Sitemap</a>
+    </div>
+		<p class="fn-copy">© 2026–2027 FaultNotes. Contact: <a href="mailto:qordltkr124@gmail.com">qordltkr124@gmail.com</a></p>
+	</div>
+</footer>
+</body>
+</html>
